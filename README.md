@@ -1,26 +1,28 @@
 # Chemistry 11 & Physics 11 Mind Maps (BC Curriculum)
 
-An interactive, deployable study tool for BC Chemistry 11 and Physics 11 students featuring a **visual mind map graph**, **topic list**, and **active recall practice** — all in one responsive web app.
+Study BC Grade 11 science in English or Simplified Chinese. Both courses include an interactive mind map, topic explanations and self-rated recall practice.
 
-Use the course selector to switch between **Chemistry 11** (8 units, 15 topics, 46 points) and **Physics 11** (8 units, 16 topics, 54 points). Bookmark `?course=physics` to open Physics directly. Progress and reset are separate for each course.
+| Course | Units | Topics | Key points |
+|---|---:|---:|---:|
+| Chemistry 11 · 十一年级化学 | 8 | 15 | 46 |
+| Physics 11 · 十一年级物理 | 8 | 16 | 54 |
+| **Total** | **16** | **31** | **100** |
 
-Select **中文** in the header for Simplified Chinese or **English** to switch back. Both languages share your progress on this browser.
+Choose a course in the header. Chemistry opens by default. To start with Physics next time, bookmark the page with `?course=physics` in the URL. Select **中文** or **English** to switch languages without changing your scores.
 
-点击页面顶部的 **中文** 切换到简体中文，点击 **English** 切回英文。通过课程菜单选择十一年级化学（15 个主题、46 个知识点）或十一年级物理（16 个主题、54 个知识点）。两门课的学习进度分别保存，重置时互不影响。浏览器会记住语言选择，两种语言共用学习进度。
+在顶部菜单选择 **十一年级化学** 或 **十一年级物理**，点击 **中文** 或 **English** 切换语言。浏览器会记住语言选择。每门课的中英文版本共用学习进度，重置一门课不会影响另一门课。
 
-## ✨ Features
+## How to study
 
-| View | Purpose |
-|------|---------|
-| **🧠 Mind Map** | Interactive zoomable/panable graph showing the selected course’s units, topics and key points. Select a unit to explore key points or a topic to practice. Hide labels to test your memory. |
-| **📋 Topics List** | Traditional expandable sidebar navigation. Browse topics → view key points → read full explanations. |
-| **🎯 Recall Mode** | Active recall practice: key points masked → reveal → rate "Knew it" / "Needs review". Tracks mastery per key point. |
+1. **Mind Map:** Select a unit to explore its topics. Hide labels, try to name each item, then select it to check. Select a visible topic or key point to practise, or the centre node to practise the whole unit or course.
+2. **Topics List:** Expand a unit, select a topic and choose **View Details** to read a full explanation.
+3. **Recall Mode:** Pick a topic or **Shuffle** the current course. Answer from memory, reveal the explanation and choose **Knew it** or **Needs review**. At the end, retry points you missed in that session.
 
-### Learning Science Built In
-- **Active recall** — Research shows self-testing > re-reading
-- **Spatial memory** — Mind map layout leverages visual-spatial encoding
-- **Progress tracking** — localStorage persistence across sessions
-- **Spaced repetition ready** — "Needs review" items flagged for review
+Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to close practice or return from a unit to the overview. The layout adapts to narrow screens and follows your device’s light or dark theme.
+
+### Progress and privacy
+
+The ring shows the percentage of the current course’s key points last rated **Knew it**. The reset button clears only the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them. There is no automatic review schedule or progress import/export interface.
 
 ## 🚀 Quick Start (Local)
 
@@ -30,17 +32,11 @@ npm install          # one-time setup
 npm run dev          # starts http://localhost:3000
 ```
 
-## 🌐 Deploy (Any Static Host)
+Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:3000/?course=physics) on the local server. Serve the app over HTTP rather than opening `index.html` directly because it uses JavaScript modules.
 
-| Platform | Steps |
-|----------|-------|
-| **Netlify (drag-drop)** | Drag folder to [netlify.com/drop](https://app.netlify.com/drop) |
-| **Netlify (git)** | Push to GitHub → connect repo at netlify.com |
-| **Vercel** | `npx vercel` |
-| **GitHub Pages** | Settings → Pages → Source: `main` / `/root` |
-| **Firebase/Cloudflare/S3** | Upload index.html, styles.css and all JS modules |
+## Static deployment
 
-No build step required — pure static files (HTML/CSS/JS).
+No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js` and `physics.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
 
 ## 📁 Project Structure
 
@@ -63,7 +59,7 @@ mind-map-study/
 | Unit | Topics | Key Points |
 |------|--------|------------|
 | Matter & Atomic Structure | 2 | 9 |
-| Periodic Table & Bonding | 2 | 7 |
+| Periodic Table & Chemical Bonding | 2 | 7 |
 | The Mole & Stoichiometry | 2 | 6 |
 | Solutions & Solubility | 2 | 5 |
 | Gases & Gas Laws | 1 | 4 |
@@ -74,55 +70,28 @@ mind-map-study/
 
 ## Physics 11 (54 Key Points)
 
-The eight study units are Vectors & Graphs, Motion, Forces & Newton’s Laws, Forces in Systems, Work & Energy, Electric Circuits, Waves, and Sound & Resonance. Each has two topics. The organization is a study aid, not an official sequence.
+| Unit | Topics | Key Points |
+|------|-------:|-----------:|
+| Vectors & Graphs | 2 | 6 |
+| Motion | 2 | 6 |
+| Forces & Newton’s Laws | 2 | 6 |
+| Forces in Systems | 2 | 8 |
+| Work & Energy | 2 | 8 |
+| Electric Circuits | 2 | 7 |
+| Waves | 2 | 7 |
+| Sound & Resonance | 2 | 6 |
+| **Total** | **16** | **54** |
+
+The unit order is a study aid, not an official teaching sequence.
 
 References: [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
 
 > ⚠️ Both courses need teacher review against the official curriculum before classroom use.
 
-## 🛠 Customization
+## Contributing
 
-### Edit Content
-For Physics, edit the bilingual `unit`, `topic` and `point` entries in `physics.js`. Keep IDs stable so saved scores continue to work. For Chemistry, update `course-zh.js` alongside `chemistry` in `app.js`:
-```js
-{
-  branches: [
-    {
-      id: "unique-id",
-      title: "Unit Name",
-      icon: "🔬",
-      topics: [
-        { id: "topic-id", title: "Topic", keyPoints: [
-          { id: "kp1", title: "Key Point", answer: "Full explanation..." }
-        ]}
-      ]
-    }
-  ]
-}
-```
+See [AGENTS.md](AGENTS.md) for course data formats, translation conventions, storage keys and the manual test checklist. Keep key point IDs stable so existing scores remain attached to the right prompts.
 
-### Theming
-Adjust CSS custom properties in `styles.css`:
-```css
-:root {
-  --accent: #your-brand-color;
-  --bg-primary: #your-bg;
-  /* ...etc */
-}
-```
+## License
 
-## 🧪 Tech Stack
-
-- **Vanilla ES Modules** — No framework or build step
-- **SVG-based graph** — Stable layout, zoom/pan, recall markers on topics and key points
-- **localStorage** — Progress persists offline, no backend needed
-- **CSS Custom Properties** — Light/dark auto-switch, easy theming
-- **Accessible** — ARIA, keyboard nav, reduced motion, focus management
-
-## 📄 License
-
-MIT — Free for educational use.
-
----
-
-**Built for BC students** • Active recall + spatial memory = better retention
+MIT — free for educational use.

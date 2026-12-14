@@ -6,29 +6,25 @@
 
 ## Project Overview
 
-**What**: Interactive study tool for BC Chemistry 11 and Physics 11 students
-**Stack**: Vanilla HTML/CSS/JS (ES modules), no build step, static hosting  
-**Views**: Mind Map Graph · Topics List · Recall Mode (active recall)  
-**Data**: Chemistry: 8 units → 15 topics → 46 points. Physics: 8 units → 16 topics → 54 points.
-**Progress**: Separate localStorage keys (`chem11-progress`, `physics11-progress`); shared `chem11-language` preference.
+Read `app.js` first. This is a static BC Grade 11 study app with English and Simplified Chinese versions of the Mind Map, Topics List and Recall Mode. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or build step.
 
----
+| Course | Entry URL | Units | Topics | Key points | Progress key |
+|---|---|---:|---:|---:|---|
+| Chemistry 11 | `/` | 8 | 15 | 46 | `chem11-progress` |
+| Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
+| **Total** | | **16** | **31** | **100** | |
 
-## Quick Commands
+## Quick commands
+
+Run from the repository root with Node.js and npm installed:
 
 ```bash
-cd /Users/blakeyu/gitworkspace/ai-test/mind-map-study
-
-# Local development
-npm run dev          # → http://localhost:3000
-
-# Deploy (pick one)
-# Netlify: drag folder to netlify.com/drop
-# Vercel:  npx vercel
-# GitHub Pages: enable in repo settings
+npm ci            # install locked development dependencies
+npm run dev       # http://localhost:3000/
+git diff --check  # whitespace checks for unstaged changes
 ```
 
----
+`npm test` and `npm run build` are placeholders, not verification. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -36,46 +32,38 @@ npm run dev          # → http://localhost:3000
 |------|---------|
 | `index.html` | Single-page app with 3 tab panels (graph/list/recall) |
 | `styles.css` | Complete styling: CSS custom properties, light/dark, responsive, SVG graph styles |
-| `app.js` | `COURSE_DATA`, tabs, topics list, shared practice dialog, progress persistence |
+| `app.js` | English `chemistry` data, course selection, tabs, topics list, shared practice dialog, progress persistence |
 | `physics.js` | Bilingual Physics 11 data. `?course=physics` selects Physics; otherwise `app.js` defaults to Chemistry. |
 | `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
-| `course-zh.js` | Simplified Chinese titles and explanations keyed by the original IDs |
+| `course-zh.js` | Simplified Chinese Chemistry titles and explanations keyed by ID |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server |
 | `netlify.toml` | Netlify headers, caching, security config |
 | `README.md` | User-facing docs |
-| `.claude/memory/project-mind-map-study.md` | Project memory for session continuity |
 
 ---
 
 ## Architecture
 
-### Data Flow
-```
-COURSE_DATA (app.js) → renderSidebar() / createMap() → user interaction → state.progress → localStorage
+### Course selection and state
+
+- `app.js` selects `COURSE_DATA` from `[chemistry, physics]` using the `course` query parameter. Missing or unrecognized IDs fall back to Chemistry. The `#course` change handler navigates to a new URL, removing `course` for Chemistry. `pageshow` restores the selector on history navigation.
+- `topics` and `points` are flattened from the selected course. Counts, headings, map nodes, recall queues and reset prompts must use that course, not fixed totals. `createMap(COURSE_DATA, state, practice)` receives the full course object.
+- `state.currentBranch`, `currentTopic` and `currentKeyPoint` track list navigation. Only ratings and language are persisted in localStorage. Do not rename the keys in the table above or the shared language key.
+
+### Storage and localization
+
+Each progress key holds a JSON object mapping key point IDs to the most recent rating. Missing IDs are unstudied. Examples:
+
+```text
+chem11-progress     {"kp1":"known","kp5":"unknown"}
+physics11-progress  {"direction":"known","components":"unknown"}
+chem11-language     zh-Hans
 ```
 
-### State Object (`app.js`)
-```js
-state = {
-  currentBranch: null,
-  currentTopic: null,
-  currentKeyPoint: null,
-  progress: {} // { kpId: 'known'|'unknown' }
-}
-```
+`known` means **Knew it**, `unknown` means **Needs review**. `saveProgress()` writes to `COURSE_DATA.progressKey`; `updateProgress()` refreshes the ring, list, recall scores and map. Reset must only clear the active course. The retry queue is local to a practice session.
 
-### Progress Schema
-```js
-// localStorage: 'chem11-progress'
-{
-  "kp1": "known",
-  "kp5": "unknown",
-  // ... up to 46 keys
-}
-```
-
----
+`i18n.js` shares `chem11-language` (`en` or `zh-Hans`, default English) across both courses. Use `t(en, zh)` for dynamic UI strings and `title(item)` / `answer(point)` for content. Static text uses `data-zh` on text-only elements; use `data-zh-label` and `data-zh-title` for accessible names and tooltips. The language callback rerenders course headings, open details, recall topics and map labels.
 
 ## Views & Components
 
@@ -94,97 +82,24 @@ state = {
 
 ---
 
-## CSS Custom Properties (Theming)
+## Editing content and UI
 
-All colors/spacing in `:root` — override for branding:
-
-```css
-:root {
-  --accent: #2563eb;        /* Primary brand color */
-  --accent-light: #dbeafe;  /* Primary 10% */
-  --success: #059669;       /* Known/correct */
-  --danger: #dc2626;        /* Unknown/error */
-  --bg-primary: #f8f9fb;    /* Page background */
-  --bg-secondary: #fff;     /* Card/sidebar background */
-  --text-primary: #1a1a2e;  /* Headings */
-  --text-secondary: #4a4a6a;/* Body text */
-  --radius-md: 10px;        /* Card radius */
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-}
-```
-
-Dark mode auto-switches via `@media (prefers-color-scheme: dark)`.
-
----
-
-## Adding/Editing Content
-
-Edit Physics via `unit`, `topic` and `point` in `physics.js`. For Chemistry, edit `chemistry` in `app.js`:
-
-```js
-const chemistry = {
-  branches: [
-    {
-      id: "unique-branch-id",
-      title: "Unit Name",
-      icon: "🔬",           // emoji or text
-      topics: [
-        {
-          id: "unique-topic-id",
-          title: "Topic Title",
-          keyPoints: [
-            { id: "kp1", title: "Key Point Title", answer: "Full explanation..." }
-          ]
-        }
-      ]
-    }
-  ]
-};
-```
-
-**Rules**:
-- `id` fields must be unique across entire dataset
-- Update `course-zh.js` for Chemistry. Physics entries store `zh` and `answerZh` inline. Both languages share the selected course’s progress.
-- `keyPoints.id` used as localStorage keys — don't change after deployment
-- Answers support plain text + newlines (rendered as `white-space: pre-wrap`)
-
----
-
-## Common Tasks
-
-### Add a New Unit
-1. Add branch object to `COURSE_DATA.branches`
-2. Run `npm run dev` → verify graph renders
-3. Check progress ring counts update
-
-### Modify a Key Point Answer
-1. Find `keyPoints` array in `app.js`
-2. Edit `answer` string
-3. No cache invalidation needed (static content)
-
-### Reset All Progress (dev)
-```js
-// In browser console:
-localStorage.removeItem('chem11-progress')
-location.reload()
-```
-
-### Export Progress (for backup feature)
-```js
-// In browser console:
-console.log(JSON.stringify(JSON.parse(localStorage.getItem('chem11-progress')), null, 2))
-```
-
----
+- **Chemistry:** Edit `chemistry.branches` in `app.js`. Units have `id`, `title`, `icon` and `topics`; topics have `id`, `title` and `keyPoints`. Points have `id`, `title` and `answer`. Update `titles[id]` for units/topics and `explanations[id] = [titleZh, answerZh]` for points in `course-zh.js`.
+- **Physics:** Edit `physics.branches` in `physics.js` using `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`. Both languages live together. Missing translations fall back to English, so check Chinese content explicitly.
+- Keep IDs unique and stable. Never reuse a saved point ID for a different concept. Use trusted plain text, not external HTML; several renderers use `innerHTML`.
+- When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update the counts in both documentation files after content changes.
+- Style with CSS custom properties in `styles.css`. Preserve dark mode, reduced motion, keyboard focus and accessible names. Keep CSS self-contained.
 
 ## Testing Checklist
 
-Before deploying, verify:
+Use a fresh browser profile for reset tests. Verify both languages and courses:
 
-- [ ] Switch courses, check counts and confirm resetting one course preserves the other
+- [ ] Load `/`, `/?course=physics` and an unknown course. Verify titles, counts, selector and browser Back/Forward.
+- [ ] Switch languages with a detail open. Check explanations, labels, tooltips and language persistence after reload.
+- [ ] Rate points in both courses, reset one and verify the other course’s ratings survive.
 - [ ] Graph loads, nodes clickable, zoom/pan works
 - [ ] Sidebar expands/collapses, topics navigate to content
-- [ ] Recall mode: mask → reveal → rate → progress updates
+- [ ] Recall: topic and shuffle → reveal → rate → retry missed points → verify counts in all views
 - [ ] Progress persists after reload (localStorage)
 - [ ] Dark mode works (toggle OS theme)
 - [ ] Mobile: sidebar stacks, graph zoom works touch
@@ -195,13 +110,7 @@ Before deploying, verify:
 
 ## Deployment Notes
 
-- **No build step** — `netlify.toml` publishes `.` (root)
-- **SPA fallback** configured but not needed (no client routing)
-- **Cache headers**: HTML no-cache, assets 1yr immutable
-- **Security headers**: X-Frame-Options, CSP-ready
-- **Works on**: Netlify, Vercel, GitHub Pages, Cloudflare Pages, Firebase, S3+CloudFront
-
----
+`netlify.toml` publishes the repository root with no compilation. For manual deployments use the runtime file list in `README.md`; `.gitignore` does not filter a manual folder upload. Netlify sets a long immutable cache rule for assets with unversioned filenames. Check for stale JS/CSS after deployment. Verify both course URLs on the deployed origin, which has separate browser storage from localhost.
 
 ## Known Issues / TODOs
 
@@ -210,17 +119,6 @@ Before deploying, verify:
 | No spaced repetition scheduler | High (v2) |
 | No export/import progress UI | Medium |
 | Teacher review flags on content | Low |
-
----
-
-## Agent Conventions
-
-- **Read `app.js` first** — course data and app logic live here; graph interaction lives in `map.js`
-- **CSS is self-contained** — no external dependencies
-- **No TypeScript** — vanilla JS with JSDoc comments where helpful
-- **ES modules** — `type="module"` on script tag
-- **localStorage keys**: `chem11-progress` and `physics11-progress` (do not change)
-- **Accessibility**: All interactive elements have ARIA labels, focus styles, keyboard support
 
 ---
 
