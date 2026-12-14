@@ -6,7 +6,13 @@
 
 The map helps students find a topic. What we do not yet know is whether students can explain the connections, remember them a week later and use them to solve an unfamiliar problem. **A 100% progress ring currently means every point was last self-rated “Knew it.” It does not mean the student solved a single problem correctly.**
 
-## Where to resume
+## Prototype update: Chemistry map connections
+
+The first experiment chosen was **inline relationships**, ahead of graded Physics practice. The initial separate Connections view was hard to discover. Its implementation is preserved in a local Git stash, not a shipped feature. The second prototype expands ↗ nodes directly in the original tree. It reuses 18 bilingual relationship questions across 16 concepts and eight units. No student pilot has been run.
+
+Try **Chemical Bonding ↗ → Intermolecular forces → Boiling point**. Observe whether students find the links unaided, can explain the arrow direction and can apply the idea to a new pair of substances. Compare this with the standalone design before expanding coverage. Questions are for reflection, not graded evidence of mastery.
+
+## Original graded practice proposal
 
 1. Read `app.js` (`practice`, `saveProgress`, `updateProgress`), `map.js` (`showLabels`, `refresh`), and the `net` point in `physics.js`. Run `npm run dev`, open `/?course=physics`, and try **Forces & Newton’s Laws → Newton’s Three Laws** in both languages.
 2. Confirm the first prototype's scope with the project owner. Suggested starting point: the `net` example below, not a new question bank for all 100 points.

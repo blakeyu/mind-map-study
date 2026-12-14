@@ -1632,3 +1632,52 @@ body {
 @media(max-width:360px) {
   .course-picker { font-size:14px; min-width:0; }
 }
+
+/* Linked Chemistry leaves unfold into a branch inside the pan/zoom plane. */
+.leaf.linked::after { content:'↗'; margin-left:auto; font-size:18px; color:var(--accent-strong); }
+.map-node.related { border:2px solid var(--ink); box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 13%,transparent); }
+.map-node.selected { background:var(--accent-light); border:2px solid var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent); }
+.inline-links { position:absolute; left:14px; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:20px; padding:14px 24px; box-shadow:var(--shadow-md); font:500 17px/1.35 system-ui; color:var(--text-primary); }
+.inline-links button { cursor:pointer; }
+.link-head,.link-question { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.link-head strong { z-index:1; position:absolute; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#334a92,#18234b); color:white; border-radius:14px; padding:11px 24px; font-size:21px; text-align:center; }
+.link-fan { display:flex; justify-content:center; padding:24px 0 12px; position:relative; }
+.link-fan::before,.link-stem::before,.link-stem::after { content:''; position:absolute; background:var(--border-strong); }
+.link-fan::before { width:2px; height:24px; top:0; left:50%; }
+.link-stem { position:relative; width:25%; display:flex; flex-direction:column; align-items:center; gap:16px; padding:16px 6px 0; }
+.link-stem::before { top:0; left:0; width:100%; height:2px; }
+.link-stem:first-child::before { left:50%; width:50%; }
+.link-stem:last-child::before { width:50%; }
+.link-stem:only-child::before { display:none; }
+.link-stem::after { top:0; height:100%; width:2px; left:50%; background:var(--ink); }
+.link-target,.link-verb { position:relative; z-index:1; color:var(--text-primary); font:inherit; border:1.5px solid var(--ink); background:var(--bg-card); }
+.link-verb { border-radius:22px; padding:6px 14px; font-size:16px; }
+.link-verb[aria-pressed=true] { color:white; background:#304fc3; border-color:#304fc3; }
+.link-target { padding:10px 6px; width:100%; border-radius:14px; font-weight:700; background:color-mix(in srgb,var(--ink) 9%,var(--bg-card)); }
+.link-target small,.link-question small { display:block; color:color-mix(in srgb,var(--ink,var(--accent)) 60%,var(--text-primary)); font-size:14px; font-weight:600; margin-bottom:4px; }
+.link-target:hover,.link-verb:hover { box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 18%,transparent); }
+.link-question { padding:12px 16px; background:var(--bg-tertiary); border-radius:12px; }
+.link-prompts { display:grid; }
+.link-prompts > div { grid-area:1 / 1; visibility:hidden; }
+.link-prompts > .active { visibility:visible; }
+.link-question .btn { flex:none; }
+#link-explanation { margin:auto; padding:26px; width:min(92vw,530px); background:var(--bg-card); border:1px solid var(--border); color:var(--text-primary); border-radius:18px; }
+#link-explanation::backdrop { background:#0d173f66; }
+#link-explanation p { margin:16px 0; line-height:1.6; }
+.graph-container { container-type:inline-size; }
+@container (width < 930px) {
+  .inline-links { padding:10px; font-size:15px; }
+  .link-head { flex-wrap:wrap; gap:8px; }
+  .link-head strong { position:static; transform:none; order:1; width:100%; font-size:17px; padding:9px; }
+  .link-fan { display:block; padding:0 0 6px; }
+  .link-fan::before { display:none; }
+  .link-stem { width:100%; padding:8px 0 0 14px; flex-direction:row; gap:8px; }
+  .link-stem::before,.link-stem:first-child::before,.link-stem:last-child::before,.link-stem:only-child::before { display:block; width:2px; height:100%; left:4px; }
+  .link-stem:last-child::before { height:calc(50% + 5px); }
+  .link-stem::after { top:calc(50% + 4px); left:4px; width:95%; height:2px; }
+  .link-verb { flex:0 0 40%; font-size:14px; padding:7px 3px; }
+  .link-target { padding:6px 4px; font-size:14px; }
+  .link-target small { font-size:11px; }
+  .link-question { display:block; padding:10px; }
+  .link-question .btn { margin-top:8px; }
+}
