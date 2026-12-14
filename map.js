@@ -1,3 +1,5 @@
+import { t, title, score } from './i18n.js';
+
 // Stable positions and matching icons keep each unit recognizable during practice.
 const styles = [
   ['#5865df', '<ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(-60)"/><circle r="1"/>'],
@@ -42,6 +44,7 @@ export function createMap(branches, state, practice) {
   }
 
   function draw() {
+    el('map-title').textContent = unit ? title(unit) : t('Course overview', '课程概览');
     compact = viewport.clientWidth < 930;
     leaves.length = 0;
     plane.replaceChildren();
@@ -57,8 +60,8 @@ export function createMap(branches, state, practice) {
     const root = { x: compact ? 190 : unit ? 150 : width / 2, y: compact ? 50 : height / 2 };
     const points = unit ? unit.topics.flatMap(t => t.keyPoints) : branches.flatMap(b => b.topics.flatMap(t => t.keyPoints));
     const hub = node('hub', root, unit ? 250 : 204, `${icon(unit ? branches.indexOf(unit) % styles.length : 0)}
-      <strong>${unit ? unit.title : 'Chemistry 11'}</strong><span>${unit ? 'Practice unit →' : `${branches.length} units · ${total} topics`}</span>`, () => practice(points));
-    hub.title = unit ? 'Practice this unit' : 'Practice the whole course';
+      <strong>${unit ? title(unit) : t('Chemistry 11', '十一年级化学')}</strong><span>${unit ? t('Practice unit →', '练习本单元 →') : t(`${branches.length} units · ${total} topics`, `${branches.length} 个单元 · ${total} 个主题`)}</span>`, () => practice(points));
+    hub.title = unit ? t('Practice this unit', '练习本单元') : t('Practice the whole course', '练习全部知识点');
     let cursor = compact ? 110 : 0;
     if (compact) connect(root, {x:18,y:root.y}, 'var(--border-strong)');
     groups.forEach((group, i) => {
@@ -75,7 +78,7 @@ export function createMap(branches, state, practice) {
         connect({x:18,y:root.y}, {x:18,y:parent.y}, 'var(--border-strong)');
         connect({x:18,y:parent.y}, parent, color);
       } else connect(root, parent, color, true);
-      const button = node('branch', parent, 248, `${icon(index)}<span><small>${unit ? 'TOPIC' : `UNIT ${String(i + 1).padStart(2,'0')}`}</small>${group.title}</span>`,
+      const button = node('branch', parent, 248, `${icon(index)}<span><small>${unit ? t('TOPIC', '主题') : t(`UNIT ${String(i + 1).padStart(2,'0')}`, `第 ${i + 1} 单元`)}</small>${title(group)}</span>`,
         () => unit ? practice(children) : navigate(group));
       button.style.setProperty('--ink', color);
       children.forEach((child, j) => {
@@ -86,7 +89,7 @@ export function createMap(branches, state, practice) {
         const leaf = node('leaf', pos, compact ? 294 : unit ? 354 : 232, '', () => {
           if (leaf.classList.contains('concealed')) {
             leaf.classList.remove('concealed');
-            leaf.textContent = child.title;
+            leaf.textContent = title(child);
           } else practice(child.keyPoints || [child]);
         });
         leaf.style.setProperty('--ink', color);
@@ -104,19 +107,22 @@ export function createMap(branches, state, practice) {
     unit = target;
     hidden = false;
     back.classList.toggle('hidden', !unit);
-    el('map-title').textContent = unit ? unit.title : 'Course overview';
     draw();
     (unit ? back : mask).focus();
   }
   function showLabels() {
     const label = unit ? 'key points' : 'topics';
-    mask.querySelector('span').textContent = `${hidden ? 'Show' : 'Hide'} ${label}`;
+    const zhLabel = unit ? '知识点' : '主题';
+    mask.querySelector('span').textContent = t(`${hidden ? 'Show' : 'Hide'} ${label}`, `${hidden ? '显示' : '隐藏'}${zhLabel}`);
     mask.setAttribute('aria-pressed', hidden);
-    el('map-hint').textContent = hidden ? `Name the ${label} from memory, then select each one to check.` : unit ?
-      'Choose a topic to practice or a key point to test yourself.' : 'Select a unit to explore its key points or a topic to practice recall.';
+    el('map-hint').textContent = hidden
+      ? t(`Name the ${label} from memory, then select each one to check.`, `先回忆各个${zhLabel}的名称，再逐一点击核对。`)
+      : unit
+        ? t('Choose a topic to practice or a key point to test yourself.', '选择一个主题开始练习，或选择单个知识点自测。')
+        : t('Select a unit to explore its key points or a topic to practice recall.', '选择单元查看知识点，或选择主题开始回忆练习。');
     leaves.forEach(({leaf, child}, i) => {
       leaf.classList.toggle('concealed', hidden);
-      leaf.textContent = hidden ? `Reveal ${unit ? 'key point' : 'topic'} ${i+1}` : child.title;
+      leaf.textContent = hidden ? t(`Reveal ${unit ? 'key point' : 'topic'} ${i+1}`, `显示${zhLabel} ${i+1}`) : title(child);
     });
   }
   function refresh() {
@@ -126,7 +132,7 @@ export function createMap(branches, state, practice) {
       const count = scores.filter(s => s === 'known').length;
       leaf.dataset.status = scores.includes('unknown') ? 'review' : count === items.length ? 'known' : count ? 'partial' : 'new';
       leaf.style.setProperty('--known', `${count / items.length * 100}%`);
-      leaf.title = `${count}/${items.length} known · ${scores.includes('unknown') ? 'Needs review' : 'Practice recall'}`;
+      leaf.title = `${score(count, items.length)} · ${scores.includes('unknown') ? t('Needs review', '待复习') : t('Practice recall', '回忆练习')}`;
     });
   }
   mask.onclick = () => { hidden = !hidden; showLabels(); };
@@ -201,5 +207,5 @@ export function createMap(branches, state, practice) {
     if (compact !== (viewport.clientWidth < 930)) draw();
     else fit();
   }).observe(viewport);
-  return { refresh };
+  return { refresh, translate: draw };
 }

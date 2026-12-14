@@ -37,6 +37,8 @@ npm run dev          # → http://localhost:3000
 | `index.html` | Single-page app with 3 tab panels (graph/list/recall) |
 | `styles.css` | Complete styling: CSS custom properties, light/dark, responsive, SVG graph styles |
 | `app.js` | `COURSE_DATA`, tabs, topics list, shared practice dialog, progress persistence |
+| `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
+| `course-zh.js` | Simplified Chinese titles and explanations keyed by the original IDs |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server |
 | `netlify.toml` | Netlify headers, caching, security config |
@@ -141,6 +143,7 @@ const COURSE_DATA = {
 
 **Rules**:
 - `id` fields must be unique across entire dataset
+- Update `course-zh.js` alongside English course edits. Both languages share `chem11-progress`.
 - `keyPoints.id` used as localStorage keys — don't change after deployment
 - Answers support plain text + newlines (rendered as `white-space: pre-wrap`)
 

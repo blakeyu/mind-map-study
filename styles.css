@@ -1607,3 +1607,18 @@ body {
   .map-bottom { justify-content:center; flex-wrap:wrap; gap:5px; }
   .map-key { padding:5px 10px; font-size:11px; }
 }
+
+#language { min-width: 4.5rem; white-space: nowrap; }
+@media (min-width:930px) and (max-width:1060px) {
+  #known-count { display:none; }
+  .header-left { gap:12px; }
+}
+@media (max-width:480px) {
+  .header-right { gap:4px; }
+  .header h1 { gap:4px; font-size:16px; }
+  .header .badge { display:none; }
+  #language { min-width:0; padding:8px; }
+}
+@media (max-width:360px) {
+  .header .brand { display:none; }
+}

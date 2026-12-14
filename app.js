@@ -395,6 +395,7 @@ const COURSE_DATA = {
 // State Management
 // ========================================
 
+import { t, title, answer, score, setupLanguage } from './i18n.js';
 import { createMap } from './map.js';
 
 const byId = id => document.getElementById(id);
@@ -461,7 +462,7 @@ function renderSidebar() {
         <div class="nav-branch">
           <button aria-expanded="false" class="nav-branch-header" data-branch="${branch.id}">
             <span class="nav-branch-icon">${branch.icon}</span>
-            <span class="nav-branch-title">${branch.title}</span>
+            <span class="nav-branch-title">${title(branch)}</span>
             <span class="nav-branch-count">${completedCount}/${totalKeyPoints}</span>
           </button>
           <ul class="nav-topics" id="topics-${branch.id}">
@@ -474,7 +475,7 @@ function renderSidebar() {
 
       html += `
         <li><button class="nav-topic ${isActive ? 'active' : ''}" data-topic="${topic.id}" data-branch="${branch.id}">
-          <span>${topic.title}</span>
+          <span>${title(topic)}</span>
           <span class="nav-topic-progress ${kpKnown === kpTotal && kpTotal > 0 ? 'complete' : ''}">${kpKnown}/${kpTotal}</span>
         </button></li>
       `;
@@ -530,7 +531,7 @@ function showTopic(branchId, topicId) {
   document.querySelector(`.nav-topic[data-topic="${topicId}"]`)?.classList.add('active');
 
   // Render topic view
-  elements.topicTitle.textContent = topic.title;
+  elements.topicTitle.textContent = title(topic);
   renderKeyPoints(topic);
 
   // Switch views
@@ -547,11 +548,11 @@ function renderKeyPoints(topic) {
     html += `
       <article class="key-point-card">
         <div class="key-point-header">
-          <span class="key-point-number">KP ${index + 1}</span>
-          <h3 class="key-point-title">${kp.title}</h3>
+          <span class="key-point-number">${t('KP', '知识点')} ${index + 1}</span>
+          <h3 class="key-point-title">${title(kp)}</h3>
         </div>
-        <p class="key-point-preview">${kp.answer}</p>
-        <button class="btn btn-primary btn-sm" data-keypoint="${kp.id}">View Details</button>
+        <p class="key-point-preview">${answer(kp)}</p>
+        <button class="btn btn-primary btn-sm" data-keypoint="${kp.id}">${t('View Details', '查看详情')}</button>
       </article>`;
   });
   elements.keyPoints.innerHTML = html;
@@ -582,8 +583,8 @@ function showKeyPointDetail(kpId) {
   state.currentKeyPoint = kpId;
 
   elements.detailContent.innerHTML = `
-    <h3>${kp.title}</h3>
-    <div class="answer">${kp.answer}</div>
+    <h3>${title(kp)}</h3>
+    <div class="answer">${answer(kp)}</div>
   `;
 
   elements.topicView.classList.add('hidden');
@@ -606,6 +607,14 @@ const known = items => items.filter(p => state.progress[p.id] === 'known').lengt
 const dialog = byId('practice');
 const card = byId('card-body');
 loadProgress();
+setupLanguage(() => {
+  const { currentBranch, currentTopic, currentKeyPoint } = state;
+  if (currentTopic) showTopic(currentBranch, currentTopic);
+  if (currentKeyPoint) showKeyPointDetail(currentKeyPoint);
+  renderRecallTopics();
+  map.translate();
+  updateProgress();
+});
 const map = createMap(COURSE_DATA.branches, state, practice);
 
 function updateProgress() {
@@ -616,7 +625,7 @@ function updateProgress() {
   const ring = document.querySelector('.progress-ring');
   ring.setAttribute('aria-valuenow', count);
   ring.setAttribute('aria-valuemax', points.length);
-  byId('known-count').textContent = `${count} / ${points.length} known`;
+  byId('known-count').textContent = score(count, points.length);
   byId('stat-mastered').textContent = count;
   renderSidebar();
   topics.forEach(topic => {
@@ -633,20 +642,20 @@ function practice(items) {
   function next() {
     const point = items[index];
     if (!point) {
-      card.innerHTML = `<h2 id="question">${items.length - missed.length} of ${items.length} known</h2>
-        <div class="card-actions">${missed.length ? '<button class="btn btn-secondary" id="retry">Review missed points</button>' : ''}
-        <button class="btn btn-primary" id="done">Back to study</button></div>`;
+      card.innerHTML = `<h2 id="question">${score(items.length - missed.length, items.length)}</h2>
+        <div class="card-actions">${missed.length ? `<button class="btn btn-secondary" id="retry">${t('Review missed points', '重练待复习的知识点')}</button>` : ''}
+        <button class="btn btn-primary" id="done">${t('Back to study', '返回学习')}</button></div>`;
       if (missed.length) byId('retry').onclick = () => practice(missed);
       byId('done').onclick = () => dialog.close();
     } else {
       const topic = topics.find(t => t.keyPoints.includes(point));
-      card.innerHTML = `<small>${topic.title} · ${index + 1} / ${items.length}</small>
-        <h2 id="question">${point.title}</h2><p>Explain this in your own words before you check.</p>
-        <div class="card-actions"><button class="btn btn-primary">Reveal answer</button></div>`;
+      card.innerHTML = `<small>${title(topic)} · ${index + 1} / ${items.length}</small>
+        <h2 id="question">${title(point)}</h2><p>${t('Explain this in your own words before you check.', '先用自己的话解释这个知识点，再核对答案。')}</p>
+        <div class="card-actions"><button class="btn btn-primary">${t('Reveal answer', '查看答案')}</button></div>`;
       card.querySelector('button').onclick = () => {
-        card.querySelector('p').textContent = point.answer;
-        card.querySelector('.card-actions').innerHTML = `<button class="btn btn-secondary" data-score="unknown">Needs review</button>
-          <button class="btn btn-primary" data-score="known">Knew it</button>`;
+        card.querySelector('p').textContent = answer(point);
+        card.querySelector('.card-actions').innerHTML = `<button class="btn btn-secondary" data-score="unknown">${t('Needs review', '待复习')}</button>
+          <button class="btn btn-primary" data-score="known">${t('Knew it', '已掌握')}</button>`;
         card.querySelectorAll('[data-score]').forEach(btn => btn.onclick = () => {
           state.progress[point.id] = btn.dataset.score;
           if (btn.dataset.score === 'unknown') missed.push(point);
@@ -665,18 +674,22 @@ function practice(items) {
 
 byId('close-card').onclick = () => dialog.close();
 byId('reset-btn').onclick = () => {
-  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  if (!confirm(t('Reset all progress? This cannot be undone.', '确定要重置全部学习进度吗？此操作无法撤销。'))) return;
   state.progress = {};
   saveProgress();
   updateProgress();
 };
-topics.forEach(topic => {
-  const btn = document.createElement('button');
-  btn.className = 'recall-topic-header';
-  btn.innerHTML = `${topic.title}<span id="score-${topic.id}"></span>`;
-  btn.onclick = () => practice(topic.keyPoints);
-  byId('recall-nav').append(btn);
-});
+function renderRecallTopics() {
+  byId('recall-nav').replaceChildren();
+  topics.forEach(topic => {
+    const btn = document.createElement('button');
+    btn.className = 'recall-topic-header';
+    btn.innerHTML = `${title(topic)}<span id="score-${topic.id}"></span>`;
+    btn.onclick = () => practice(topic.keyPoints);
+    byId('recall-nav').append(btn);
+  });
+}
+renderRecallTopics();
 byId('recall-shuffle').onclick = () => {
   const shuffled = [...points];
   for (let i = shuffled.length - 1; i > 0; i--) {

@@ -1,0 +1,38 @@
+import { titles, explanations } from './course-zh.js';
+
+const key = 'chem11-language';
+let chinese = false;
+try {
+  chinese = localStorage.getItem(key) === 'zh-Hans';
+} catch { /* Use English when storage is unavailable. */ }
+
+export const t = (en, zh) => chinese ? zh : en;
+export const title = item => t(item.title, titles[item.id] ?? explanations[item.id]?.[0] ?? item.title);
+export const answer = point => t(point.answer, explanations[point.id]?.[1] ?? point.answer);
+export const score = (count, total) => t(`${count} / ${total} known`, `已掌握 ${count} / ${total}`);
+
+export function setupLanguage(onChange) {
+  const button = document.getElementById('language');
+  // Capture the original English once, including accessible names and tooltips.
+  const bindings = [];
+  for (const [data, property] of [['zh', 'textContent'], ['zhLabel', 'ariaLabel'], ['zhTitle', 'title']]) {
+    for (const element of document.querySelectorAll('[data-zh], [data-zh-label], [data-zh-title]')) {
+      if (element.dataset[data]) bindings.push([element, property, element[property], element.dataset[data]]);
+    }
+  }
+  function render() {
+    document.documentElement.lang = t('en', 'zh-Hans');
+    button.lang = t('zh-Hans', 'en');
+    button.textContent = t('中文', 'English');
+    for (const [element, property, en, zh] of bindings) element[property] = t(en, zh);
+  }
+  button.onclick = () => {
+    chinese = !chinese;
+    render();
+    try {
+      localStorage.setItem(key, document.documentElement.lang);
+    } catch { /* The selection still applies for this session. */ }
+    onChange();
+  };
+  render();
+}
