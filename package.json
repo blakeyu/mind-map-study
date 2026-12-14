@@ -1,0 +1,15 @@
+{
+  "name": "chemistry-mind-map-study",
+  "version": "1.0.0",
+  "description": "Interactive Chemistry 11 mind map study tool with active recall",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site - no build needed'",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": ["education", "chemistry", "study-tool", "active-recall"],
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

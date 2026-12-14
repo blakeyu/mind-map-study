@@ -1,0 +1,30 @@
+[build]
+  # No build step needed - pure static site
+  command = "echo 'Static site - no build required'"
+  publish = "."
+
+[[headers]]
+  # Cache static assets
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  # Don't cache HTML (always check for updates)
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  # Security headers
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[redirects]]
+  # SPA-style fallback (not needed for this app, but good practice)
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,205 @@
+// Stable positions and matching icons keep each unit recognizable during practice.
+const styles = [
+  ['#5865df', '<ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(-60)"/><circle r="1"/>'],
+  ['#8d51ce', '<path d="M-10 9V-9h5v6H5v-6h5V9ZM-5-3V9M0-3V9M5-3V9M-10 3h20"/>'],
+  ['#008e82', '<path d="M0-9V9M-6 9H6M-8-5H8M-8-5l-4 9h8zM8-5l-4 9h8z"/>'],
+  ['#1685d0', '<path d="M0-10C-2-6-8 0-8 3a8 8 0 0 0 16 0C8 0 2-6 0-10ZM-4 3q0 3 3 4"/>'],
+  ['#d47b13', '<path d="M-10-4H0a3 3 0 1 0-3-3M-10 1H7a3 3 0 1 0-3-3M-8 6h9a3 3 0 1 1-3 3"/>'],
+  ['#de5756', '<path d="M2-11-8 2H0l-2 9L8-2H0Z"/>'],
+  ['#259358', '<path d="M0-9 8-4V5L0 10-8 5V-4ZM-5-2v5M0 6l5-3M5-2 0-5"/>'],
+  ['#ce4588', '<path d="M-4-10H4M-2-10v7L-9 8q-1 2 2 2H7q3 0 2-2L2-3v-7M-5 3H5"/>']
+];
+const icon = i => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${styles[i][1]}</svg>`;
+const el = id => document.getElementById(id);
+
+export function createMap(branches, state, practice) {
+  const viewport = el('graph-container');
+  const plane = el('map-plane');
+  const mask = el('mask');
+  const back = el('map-back');
+  const leaves = [];
+  let unit = null, hidden = false, compact;
+  let width, height, base, zoom = 1, x = 0, y = 0;
+  let links;
+
+  function node(kind, center, w, content, action) {
+    const button = document.createElement('button');
+    button.className = `map-node ${kind}`;
+    button.style.cssText = `left:${center.x}px;top:${center.y}px;width:${w}px`;
+    button.innerHTML = content;
+    button.onclick = action;
+    plane.append(button);
+    return button;
+  }
+
+  function connect(a, b, color, thick = false) {
+    const mid = (a.x + b.x) / 2;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M${a.x} ${a.y} C${mid} ${a.y} ${mid} ${b.y} ${b.x} ${b.y}`);
+    path.setAttribute('stroke', color);
+    path.setAttribute('stroke-width', thick ? 4 : 2.5);
+    links.append(path);
+  }
+
+  function draw() {
+    compact = viewport.clientWidth < 930;
+    leaves.length = 0;
+    plane.replaceChildren();
+    links = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    links.setAttribute('aria-hidden', 'true');
+    plane.append(links);
+    const groups = unit ? unit.topics : branches;
+    const total = groups.flatMap(group => group.keyPoints || group.topics).length;
+    width = compact ? 380 : unit ? 1150 : 1480;
+    height = compact ? 110 + groups.length * 105 + total * 66 : unit ? Math.max(400, total * 76) : Math.ceil(groups.length / 2) * 158;
+    plane.style.width = `${width}px`;
+    plane.style.height = `${height}px`;
+    const root = { x: compact ? 190 : unit ? 150 : width / 2, y: compact ? 50 : height / 2 };
+    const points = unit ? unit.topics.flatMap(t => t.keyPoints) : branches.flatMap(b => b.topics.flatMap(t => t.keyPoints));
+    const hub = node('hub', root, unit ? 250 : 204, `${icon(unit ? branches.indexOf(unit) % styles.length : 0)}
+      <strong>${unit ? unit.title : 'Chemistry 11'}</strong><span>${unit ? 'Practice unit →' : `${branches.length} units · ${total} topics`}</span>`, () => practice(points));
+    hub.title = unit ? 'Practice this unit' : 'Practice the whole course';
+    let cursor = compact ? 110 : 0;
+    if (compact) connect(root, {x:18,y:root.y}, 'var(--border-strong)');
+    groups.forEach((group, i) => {
+      const children = unit ? group.keyPoints : group.topics;
+      const index = (unit ? branches.indexOf(unit) : i) % styles.length;
+      const [color] = styles[index];
+      const left = i < Math.ceil(groups.length / 2);
+      const row = left ? i : i - Math.ceil(groups.length / 2);
+      const step = height / total;
+      const parent = compact ? { x: 164, y: cursor + 49 } : unit ?
+        { x: 547, y: cursor + step * children.length / 2 } :
+        { x: left ? 414 : width - 414, y: 79 + row * 158 };
+      if (compact) {
+        connect({x:18,y:root.y}, {x:18,y:parent.y}, 'var(--border-strong)');
+        connect({x:18,y:parent.y}, parent, color);
+      } else connect(root, parent, color, true);
+      const button = node('branch', parent, 248, `${icon(index)}<span><small>${unit ? 'TOPIC' : `UNIT ${String(i + 1).padStart(2,'0')}`}</small>${group.title}</span>`,
+        () => unit ? practice(children) : navigate(group));
+      button.style.setProperty('--ink', color);
+      children.forEach((child, j) => {
+        const pos = compact ? {x:224, y:cursor + 132 + j * 66} : unit ?
+          { x: 962, y: cursor + step * (j + .5) } :
+          { x: left ? 126 : width - 126, y: parent.y + (j - (children.length - 1) / 2) * 65 };
+        connect(compact ? {x:68, y:parent.y} : parent, pos, color);
+        const leaf = node('leaf', pos, compact ? 294 : unit ? 354 : 232, '', () => {
+          if (leaf.classList.contains('concealed')) {
+            leaf.classList.remove('concealed');
+            leaf.textContent = child.title;
+          } else practice(child.keyPoints || [child]);
+        });
+        leaf.style.setProperty('--ink', color);
+        leaves.push({leaf, child});
+      });
+      if (compact) cursor += 105 + children.length * 66;
+      else if (unit) cursor += children.length * step;
+    });
+    showLabels();
+    refresh();
+    fit();
+  }
+
+  function navigate(target) {
+    unit = target;
+    hidden = false;
+    back.classList.toggle('hidden', !unit);
+    el('map-title').textContent = unit ? unit.title : 'Course overview';
+    draw();
+    (unit ? back : mask).focus();
+  }
+  function showLabels() {
+    const label = unit ? 'key points' : 'topics';
+    mask.querySelector('span').textContent = `${hidden ? 'Show' : 'Hide'} ${label}`;
+    mask.setAttribute('aria-pressed', hidden);
+    el('map-hint').textContent = hidden ? `Name the ${label} from memory, then select each one to check.` : unit ?
+      'Choose a topic to practice or a key point to test yourself.' : 'Select a unit to explore its key points or a topic to practice recall.';
+    leaves.forEach(({leaf, child}, i) => {
+      leaf.classList.toggle('concealed', hidden);
+      leaf.textContent = hidden ? `Reveal ${unit ? 'key point' : 'topic'} ${i+1}` : child.title;
+    });
+  }
+  function refresh() {
+    leaves.forEach(({leaf, child}) => {
+      const items = child.keyPoints || [child];
+      const scores = items.map(item => state.progress[item.id]);
+      const count = scores.filter(s => s === 'known').length;
+      leaf.dataset.status = scores.includes('unknown') ? 'review' : count === items.length ? 'known' : count ? 'partial' : 'new';
+      leaf.style.setProperty('--known', `${count / items.length * 100}%`);
+      leaf.title = `${count}/${items.length} known · ${scores.includes('unknown') ? 'Needs review' : 'Practice recall'}`;
+    });
+  }
+  mask.onclick = () => { hidden = !hidden; showLabels(); };
+  back.onclick = () => navigate(null);
+
+  function move() {
+    const scale = base * zoom;
+    x = Math.min(viewport.clientWidth - 80, Math.max(80 - width * scale, x));
+    y = Math.min(viewport.clientHeight - 60, Math.max(60 - height * scale, y));
+    plane.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+    el('zoom-level').textContent = `${Math.round(zoom * 100)}%`;
+  }
+  function fit() {
+    zoom = 1;
+    base = Math.min(viewport.clientWidth / width, compact ? 1 : viewport.clientHeight / height, 1.15);
+    x = (viewport.clientWidth - width * base) / 2;
+    y = compact ? 0 : (viewport.clientHeight - height * base) / 2;
+    move();
+  }
+  function scaleBy(factor, cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2) {
+    const next = Math.min(3, Math.max(.5, zoom * factor));
+    x = cx + (x - cx) * next / zoom;
+    y = cy + (y - cy) * next / zoom;
+    zoom = next;
+    move();
+  }
+  el('zoom-in').onclick = () => scaleBy(1.2);
+  el('zoom-out').onclick = () => scaleBy(1/1.2);
+  el('zoom-reset').onclick = fit;
+  viewport.onwheel = e => {
+    e.preventDefault();
+    if (compact && !e.ctrlKey) { y -= e.deltaY; move(); return; }
+    const rect = viewport.getBoundingClientRect();
+    scaleBy(Math.exp(-e.deltaY * .002), e.clientX - rect.left, e.clientY - rect.top);
+  };
+  let drag, moved;
+  viewport.onpointerdown = e => {
+    if (!e.isPrimary || e.button) return;
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY};
+    moved = false;
+  };
+  viewport.onpointermove = e => {
+    if (drag?.id !== e.pointerId || !e.buttons) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx,dy) < 5) return;
+    viewport.setPointerCapture(e.pointerId);
+    moved = true;
+    x += dx; y += dy;
+    drag.x = e.clientX; drag.y = e.clientY;
+    move();
+  };
+  window.addEventListener('pointerup', e => { if (drag?.id === e.pointerId) drag = null; });
+  viewport.onpointercancel = () => { drag = null; };
+  viewport.addEventListener('click', e => { if (moved && e.detail) e.stopPropagation(); }, true);
+  plane.onfocusin = e => {
+    const rect = e.target.getBoundingClientRect(), bounds = viewport.getBoundingClientRect();
+    if (rect.top < bounds.top || rect.bottom > bounds.bottom || rect.left < bounds.left || rect.right > bounds.right) {
+      x = bounds.width / 2 - e.target.offsetLeft * base * zoom;
+      y = bounds.height / 2 - e.target.offsetTop * base * zoom;
+      move();
+    }
+  };
+  document.addEventListener('keydown', e => {
+    if (!viewport.clientWidth || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape' && unit) navigate(null);
+    if (e.key === '+' || e.key === '=') scaleBy(1.2);
+    if (e.key === '-') scaleBy(1/1.2);
+    if (e.key === '0') fit();
+  });
+  new ResizeObserver(() => {
+    if (!viewport.clientWidth) return;
+    if (compact !== (viewport.clientWidth < 930)) draw();
+    else fit();
+  }).observe(viewport);
+  return { refresh };
+}
