@@ -52,8 +52,20 @@
       <section role="tabpanel" id="panel-graph" class="panel active" aria-labelledby="tab-graph">
         <div class="map-heading">
           <div><button id="map-back" class="btn btn-back hidden" data-zh="← 返回课程导图">← Course map</button><h2 id="map-title" data-zh="课程概览">Course overview</h2><p id="map-hint"></p></div>
+          <button class="btn btn-secondary hidden" id="connections" data-zh="知识网络">Connections</button>
           <button class="btn btn-secondary" id="mask" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM3 3l18 18"/><circle cx="12" cy="12" r="3"/></svg><span>Hide topics</span></button>
         </div>
+        <section id="network" class="hidden" aria-labelledby="network-title">
+          <button class="btn btn-back" id="close-network" data-zh="← 返回思维导图">← Back to map</button>
+          <div class="network-header">
+            <h2 id="network-title" data-zh="知识网络">Connections</h2>
+            <button id="hide-links" class="btn btn-secondary" aria-pressed="false"></button>
+            <select id="concept" aria-label="Focus concept" data-zh-label="中心概念"></select>
+          </div>
+          <p data-zh="沿箭头阅读。选择关系词来解释联系，或选择概念继续探索。">Read along the arrows. Select a link to explain it, or a concept to explore further.</p>
+          <div id="web"></div>
+          <section id="link-card" aria-live="polite"></section>
+        </section>
         <div class="graph-container" id="graph-container">
           <div id="map-plane"></div>
         </div>

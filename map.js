@@ -219,5 +219,5 @@ export function createMap(course, state, practice) {
     if (compact !== (viewport.clientWidth < 930)) draw();
     else fit();
   }).observe(viewport);
-  return { refresh, translate: draw };
+  return { refresh, translate: draw, get unit() { return unit; } };
 }

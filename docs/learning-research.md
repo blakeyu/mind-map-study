@@ -6,7 +6,13 @@
 
 The map helps students find a topic. What we do not yet know is whether students can explain the connections, remember them a week later and use them to solve an unfamiliar problem. **A 100% progress ring currently means every point was last self-rated “Knew it.” It does not mean the student solved a single problem correctly.**
 
-## Where to resume
+## Prototype update after the initial review
+
+The first experiment chosen was **Chemistry 11 → Mind Map → Connections**, not graded Physics practice. The prototype covers 16 focus concepts, 18 directional links and all eight Chemistry units. Each link has a bilingual prompt and a revealable explanation. Hiding relationship labels supports verbal recall, not grading or map reconstruction. The self-rating limitations below still apply.
+
+For the next review, try following molecular polarity → intermolecular forces → boiling point. Can students explain the direction of each link and apply the explanation to a different pair of substances? Check with a teacher before testing with students. No pilot results yet.
+
+## Original practice proposal
 
 1. Read `app.js` (`practice`, `saveProgress`, `updateProgress`), `map.js` (`showLabels`, `refresh`), and the `net` point in `physics.js`. Run `npm run dev`, open `/?course=physics`, and try **Forces & Newton’s Laws → Newton’s Three Laws** in both languages.
 2. Confirm the first prototype's scope with the project owner. Suggested starting point: the `net` example below, not a new question bank for all 100 points.

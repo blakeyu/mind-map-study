@@ -1632,3 +1632,58 @@ body {
 @media(max-width:360px) {
   .course-picker { font-size:14px; min-width:0; }
 }
+
+/* Chemistry: a focused neighbourhood instead of every cross-link at once. */
+#connections { margin-left:auto; color:var(--accent-strong); background:var(--accent-light); padding:11px 16px; border-radius:12px; }
+#connections::before { content:'⤨'; font-size:18px; line-height:1; }
+#panel-graph.network-open > :not(#network) { display:none; }
+#network { overflow:auto; padding:4px max(8px, (100% - 1000px)/2) 24px; }
+#close-network { color:var(--accent-strong); padding:4px 0; }
+.network-header, #web, .connection-row { display:flex; align-items:center; justify-content:space-between; }
+.network-header { flex-wrap:wrap; gap:8px; margin:8px 0; }
+#hide-links { margin-left:auto; }
+#hide-links[aria-pressed=true] { background:var(--accent-light); color:var(--accent-strong); }
+#concept { background:var(--bg-card); color:inherit; padding:10px; font:inherit; font-weight:600; border:1px solid var(--border-strong); border-radius:10px; max-width:100%; }
+#network > p { color:var(--text-secondary); font-size:14px; }
+#web { margin:24px auto; --wire:var(--border-strong); --stem:42px; }
+#web button { cursor:pointer; font:600 16px/1.35 system-ui; border-radius:16px; padding:16px; }
+#web small { display:block; font-size:12px; font-weight:500; margin-bottom:6px; }
+#web .focus-concept { width:28%; background:linear-gradient(135deg,#334a92,#18234b); color:white; border:none; padding:24px 14px; box-shadow:0 0 0 6px #7286ce25; }
+.focus-concept strong { display:block; font-size:21px; }
+.focus-concept span { display:block; margin-top:14px; font-size:13px; color:#c9e3ff; }
+.connections-list { flex:1; position:relative; padding-left:var(--stem); }
+.connections-list::before,.connection-row::before,.connection-row::after { content:''; position:absolute; pointer-events:none; }
+.connections-list::before { left:0; top:50%; width:var(--stem); border-top:2px solid var(--wire); }
+.connection-row { min-height:98px; gap:12px; position:relative; padding:7px 0 7px var(--stem); }
+.connection-row::before { left:0; top:0; bottom:0; border-left:2px solid var(--wire); }
+.connection-row:first-child::before { top:50%; }
+.connection-row:last-child::before { bottom:50%; }
+.connection-row::after { top:50%; left:0; right:0; border-top:2px solid var(--wire); }
+.connection-row button { position:relative; z-index:1; }
+#web .relation { width:43%; padding:10px; font-size:14px; color:var(--accent-strong); background:var(--bg-card); border:1px solid var(--accent); border-radius:24px; }
+#web .relation[aria-pressed=true] { background:#304fc3; color:white; border-color:#304fc3; }
+#web .neighbour { width:48%; background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-strong); box-shadow:var(--shadow-sm); }
+.neighbour small { color:var(--text-secondary); }
+#web button:hover,#connections:hover { box-shadow:0 0 0 4px #7286ce40; }
+#link-card { padding:20px 24px; border:1px solid var(--border); border-left:4px solid var(--accent); background:var(--bg-card); border-radius:16px; box-shadow:var(--shadow-sm); }
+#link-card strong { font-size:14px; color:var(--accent-strong); }
+#link-card h3 { margin:8px 0 14px; font-size:18px; }
+#link-card p { margin-top:12px; line-height:1.6; }
+@media(max-width:760px) {
+  .map-heading:has(#connections:not(.hidden)) { flex-wrap:wrap; gap:6px; }
+  .map-heading:has(#connections:not(.hidden)) > div { width:100%; }
+  #hide-links { padding:8px; font-size:13px; }
+  #concept { width:100%; }
+  #connections { margin:0; font-size:12px; padding:9px; }
+  #web { display:block; --stem:12px; margin:16px 0; }
+  #web .focus-concept { width:100%; padding:12px; }
+  .focus-concept span { margin-top:4px; }
+  .connections-list { padding-left:0; margin-left:6px; }
+  .connections-list::before { display:none; }
+  .connection-row { min-height:76px; gap:6px; }
+  .connection-row:first-child::before { top:0; }
+  #web .relation,#web .neighbour { padding:8px 5px; font-size:13px; overflow-wrap:anywhere; }
+  #web .neighbour { width:51%; }
+  #web small { font-size:11px; }
+  #link-card { padding:12px; }
+}

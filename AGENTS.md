@@ -14,7 +14,7 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
 | **Total** | | **16** | **31** | **100** | |
 
-**Next-session handoff:** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. It includes the competitor review, content flags, proposed first experiment and student pilot. These are proposals, not implemented features.
+**Next-session handoff:** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. It includes the competitor review, content flags, proposed first experiment and student pilot. The Chemistry Connections prototype implements part of the map proposal; graded practice and the pilot remain proposals.
 
 ## Quick commands
 
@@ -38,6 +38,8 @@ git diff --check  # whitespace checks for unstaged changes
 | `physics.js` | Bilingual Physics 11 data. `?course=physics` selects Physics; otherwise `app.js` defaults to Chemistry. |
 | `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
 | `course-zh.js` | Simplified Chinese Chemistry titles and explanations keyed by ID |
+| `chemistry-links.js` | 16 Chemistry key point IDs and 18 directed links. Each relationship, prompt and explanation uses `[English, Chinese]`. |
+| `network.js` | Chemistry-only focused network within `#panel-graph`. Follows incoming and outgoing links; only the shared practice dialog updates scores. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server |
 | `netlify.toml` | Netlify headers, caching, security config |
@@ -99,6 +101,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Load `/`, `/?course=physics` and an unknown course. Verify titles, counts, selector and browser Back/Forward.
 - [ ] Switch languages with a detail open. Check explanations, labels, tooltips and language persistence after reload.
 - [ ] Rate points in both courses, reset one and verify the other course’s ratings survive.
+- [ ] Chemistry: open Connections from overview and a unit, follow arrows both ways, mask labels, reveal a reason, switch languages, practise a point and return. Check Physics has no Connections button.
 - [ ] Graph loads, nodes clickable, zoom/pan works
 - [ ] Sidebar expands/collapses, topics navigate to content
 - [ ] Recall: topic and shuffle → reveal → rate → retry missed points → verify counts in all views

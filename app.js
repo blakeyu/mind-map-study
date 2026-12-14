@@ -400,6 +400,7 @@ const chemistry = {
 
 import { t, title, answer, score, setupLanguage } from './i18n.js';
 import { physics } from './physics.js';
+import { createNetwork } from './network.js';
 import { createMap } from './map.js';
 
 const byId = id => document.getElementById(id);
@@ -642,9 +643,11 @@ setupLanguage(() => {
   if (currentKeyPoint) showKeyPointDetail(currentKeyPoint);
   renderRecallTopics();
   map.translate();
+  network?.translate();
   updateProgress();
 });
 const map = createMap(COURSE_DATA, state, practice);
+const network = COURSE_DATA.id === 'chemistry' ? createNetwork(chemistry, map, practice) : null;
 
 function updateProgress() {
   const count = known(points);
