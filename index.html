@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-zh="BC 省十一年级化学思维导图">Chemistry 11 Mind Map Study Tool (BC)</title>
+  <title>Grade 11 Science Mind Maps (BC)</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app">
     <header class="header">
       <div class="header-left">
-        <h1><svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15q2-2 5 0t5 0"/></svg><span data-zh="十一年级化学">Chemistry 11</span> <span class="badge">BC</span></h1>
+        <div class="course-picker">
+          <select id="course" aria-label="Choose course" data-zh-label="选择课程">
+            <option value="chemistry" data-zh="十一年级化学">Chemistry 11</option>
+            <option value="physics" data-zh="十一年级物理">Physics 11</option>
+          </select>
+          <span class="badge">BC</span>
+        </div>
         <nav class="view-tabs" role="tablist" aria-label="View modes" data-zh-label="学习模式">
           <button role="tab" id="tab-graph" class="tab-btn active" aria-selected="true" aria-controls="panel-graph">
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" d="M5 9h5v6H4V9h1m5 3h4V5h2m-2 7v7h2M16 3h5v4h-5zM16 17h5v4h-5z"/></svg>
@@ -28,14 +34,14 @@
       </div>
       <div class="header-right">
         <button id="language" class="btn btn-secondary btn-sm" lang="zh-Hans">中文</button>
-        <div class="progress-ring" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="46" aria-label="Overall recall progress" data-zh-label="总体掌握进度">
+        <div class="progress-ring" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-label="Overall recall progress" data-zh-label="总体掌握进度">
           <svg width="48" height="48">
             <circle class="progress-ring-bg" cx="24" cy="24" r="20" fill="none" stroke="var(--border)" stroke-width="4"/>
             <circle class="progress-ring-fill" id="progress-ring-fill" cx="24" cy="24" r="20" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" transform="rotate(-90 24 24)"/>
           </svg>
           <span class="progress-ring-text" id="progress-ring-text">0%</span>
         </div>
-        <span id="known-count"></span><button id="reset-btn" class="btn btn-icon" aria-label="Reset all progress" data-zh-label="重置全部学习进度" title="Reset Progress" data-zh-title="重置进度">
+        <span id="known-count"></span><button id="reset-btn" class="btn btn-icon" aria-label="Reset course progress" data-zh-label="重置本课程学习进度" title="Reset Progress" data-zh-title="重置进度">
           <svg class="icon" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
         </button>
       </div>
@@ -48,7 +54,7 @@
           <div><button id="map-back" class="btn btn-back hidden" data-zh="← 返回课程导图">← Course map</button><h2 id="map-title" data-zh="课程概览">Course overview</h2><p id="map-hint"></p></div>
           <button class="btn btn-secondary" id="mask" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM3 3l18 18"/><circle cx="12" cy="12" r="3"/></svg><span>Hide topics</span></button>
         </div>
-        <div class="graph-container" id="graph-container" aria-label="Chemistry concept map" data-zh-label="化学思维导图">
+        <div class="graph-container" id="graph-container">
           <div id="map-plane"></div>
         </div>
         <div class="map-bottom">
@@ -69,19 +75,19 @@
           <div class="content-area" id="content-area">
             <div class="welcome-screen" id="welcome-screen">
               <div class="welcome-content">
-                <h2 data-zh="BC 省十一年级化学课程">Chemistry 11 — BC Curriculum</h2>
+                <h2 id="course-heading"></h2>
                 <p class="lead" data-zh="从侧栏选择一个主题，或在思维导图中选择一个节点，开始学习。">Select a topic from the sidebar or a node on the Mind Map to begin studying.</p>
                 <div class="stats-grid">
                   <div class="stat-card">
-                    <span class="stat-value" id="stat-branches">8</span>
+                    <span class="stat-value" id="stat-branches"></span>
                     <span class="stat-label" data-zh="单元">Units</span>
                   </div>
                   <div class="stat-card">
-                    <span class="stat-value" id="stat-topics">15</span>
+                    <span class="stat-value" id="stat-topics"></span>
                     <span class="stat-label" data-zh="主题">Topics</span>
                   </div>
                   <div class="stat-card">
-                    <span class="stat-value" id="stat-keypoints">46</span>
+                    <span class="stat-value" id="stat-keypoints"></span>
                     <span class="stat-label" data-zh="知识点">Key Points</span>
                   </div>
                   <div class="stat-card">

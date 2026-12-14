@@ -7,8 +7,8 @@ try {
 } catch { /* Use English when storage is unavailable. */ }
 
 export const t = (en, zh) => chinese ? zh : en;
-export const title = item => t(item.title, titles[item.id] ?? explanations[item.id]?.[0] ?? item.title);
-export const answer = point => t(point.answer, explanations[point.id]?.[1] ?? point.answer);
+export const title = item => t(item.title, item.zh ?? titles[item.id] ?? explanations[item.id]?.[0] ?? item.title);
+export const answer = point => t(point.answer, point.answerZh ?? explanations[point.id]?.[1] ?? point.answer);
 export const score = (count, total) => t(`${count} / ${total} known`, `已掌握 ${count} / ${total}`);
 
 export function setupLanguage(onChange) {

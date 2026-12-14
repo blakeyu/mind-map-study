@@ -11,10 +11,22 @@ const styles = [
   ['#259358', '<path d="M0-9 8-4V5L0 10-8 5V-4ZM-5-2v5M0 6l5-3M5-2 0-5"/>'],
   ['#ce4588', '<path d="M-4-10H4M-2-10v7L-9 8q-1 2 2 2H7q3 0 2-2L2-3v-7M-5 3H5"/>']
 ];
-const icon = i => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${styles[i][1]}</svg>`;
+const physicsIcons = [
+  '<path d="M-10-10v20h20M-6 6 9-9M1-9h8v8"/>',
+  '<circle cx="-7" cy="5" r="5"/><circle cx="7" cy="5" r="5"/><path d="M-7 5 0-4l7 9M-10-7h5M-12-2h4"/>',
+  '<path d="M-12 0h24M-7-5l-5 5 5 5M7-5l5 5-5 5"/>',
+  '<path d="M-11 9h22v-13zM-4-4l7-4 3 6-7 4z"/>',
+  styles[5][1],
+  '<rect x="-11" y="-7" width="20" height="14" rx="2"/><path d="M9-3h2v6H9M-8 0h5M0 0h6M3-3v6"/>',
+  '<path d="M-12 0Q-6-18 0 0T12 0M-12 0h24"/>',
+  '<path d="M-11-4h4l6-5V9l-6-5h-4zM3-5q5 5 0 10M7-9q9 9 0 18"/>'
+];
+const icon = (i, physics) => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${physics ? physicsIcons[i] : styles[i][1]}</svg>`;
 const el = id => document.getElementById(id);
 
-export function createMap(branches, state, practice) {
+export function createMap(course, state, practice) {
+  const { branches } = course;
+  const unitIcon = index => icon(index, course.id === 'physics');
   const viewport = el('graph-container');
   const plane = el('map-plane');
   const mask = el('mask');
@@ -59,8 +71,8 @@ export function createMap(branches, state, practice) {
     plane.style.height = `${height}px`;
     const root = { x: compact ? 190 : unit ? 150 : width / 2, y: compact ? 50 : height / 2 };
     const points = unit ? unit.topics.flatMap(t => t.keyPoints) : branches.flatMap(b => b.topics.flatMap(t => t.keyPoints));
-    const hub = node('hub', root, unit ? 250 : 204, `${icon(unit ? branches.indexOf(unit) % styles.length : 0)}
-      <strong>${unit ? title(unit) : t('Chemistry 11', '十一年级化学')}</strong><span>${unit ? t('Practice unit →', '练习本单元 →') : t(`${branches.length} units · ${total} topics`, `${branches.length} 个单元 · ${total} 个主题`)}</span>`, () => practice(points));
+    const hub = node('hub', root, unit ? 250 : 204, `${unitIcon(unit ? branches.indexOf(unit) % styles.length : 0)}
+      <strong>${unit ? title(unit) : t(course.course, course.zh)}</strong><span>${unit ? t('Practice unit →', '练习本单元 →') : t(`${branches.length} units · ${total} topics`, `${branches.length} 个单元 · ${total} 个主题`)}</span>`, () => practice(points));
     hub.title = unit ? t('Practice this unit', '练习本单元') : t('Practice the whole course', '练习全部知识点');
     let cursor = compact ? 110 : 0;
     if (compact) connect(root, {x:18,y:root.y}, 'var(--border-strong)');
@@ -78,7 +90,7 @@ export function createMap(branches, state, practice) {
         connect({x:18,y:root.y}, {x:18,y:parent.y}, 'var(--border-strong)');
         connect({x:18,y:parent.y}, parent, color);
       } else connect(root, parent, color, true);
-      const button = node('branch', parent, 248, `${icon(index)}<span><small>${unit ? t('TOPIC', '主题') : t(`UNIT ${String(i + 1).padStart(2,'0')}`, `第 ${i + 1} 单元`)}</small>${title(group)}</span>`,
+      const button = node('branch', parent, 248, `${unitIcon(index)}<span><small>${unit ? t('TOPIC', '主题') : t(`UNIT ${String(i + 1).padStart(2,'0')}`, `第 ${i + 1} 单元`)}</small>${title(group)}</span>`,
         () => unit ? practice(children) : navigate(group));
       button.style.setProperty('--ink', color);
       children.forEach((child, j) => {

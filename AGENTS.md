@@ -1,4 +1,4 @@
-# AGENTS.md — Chemistry 11 Mind Map Study Tool
+# AGENTS.md — Grade 11 Science Mind Map Study Tool
 
 > **Purpose**: Context for AI agents working on this project. Read this first.
 
@@ -6,11 +6,11 @@
 
 ## Project Overview
 
-**What**: Interactive study tool for BC Chemistry 11 students  
+**What**: Interactive study tool for BC Chemistry 11 and Physics 11 students
 **Stack**: Vanilla HTML/CSS/JS (ES modules), no build step, static hosting  
 **Views**: Mind Map Graph · Topics List · Recall Mode (active recall)  
-**Data**: 8 units → 15 topics → 46 key points (in `app.js:COURSE_DATA`)  
-**Progress**: localStorage (`chem11-progress`), persists across sessions  
+**Data**: Chemistry: 8 units → 15 topics → 46 points. Physics: 8 units → 16 topics → 54 points.
+**Progress**: Separate localStorage keys (`chem11-progress`, `physics11-progress`); shared `chem11-language` preference.
 
 ---
 
@@ -37,6 +37,7 @@ npm run dev          # → http://localhost:3000
 | `index.html` | Single-page app with 3 tab panels (graph/list/recall) |
 | `styles.css` | Complete styling: CSS custom properties, light/dark, responsive, SVG graph styles |
 | `app.js` | `COURSE_DATA`, tabs, topics list, shared practice dialog, progress persistence |
+| `physics.js` | Bilingual Physics 11 data. `?course=physics` selects Physics; otherwise `app.js` defaults to Chemistry. |
 | `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
 | `course-zh.js` | Simplified Chinese titles and explanations keyed by the original IDs |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
@@ -118,10 +119,10 @@ Dark mode auto-switches via `@media (prefers-color-scheme: dark)`.
 
 ## Adding/Editing Content
 
-Edit `COURSE_DATA` in `app.js`:
+Edit Physics via `unit`, `topic` and `point` in `physics.js`. For Chemistry, edit `chemistry` in `app.js`:
 
 ```js
-const COURSE_DATA = {
+const chemistry = {
   branches: [
     {
       id: "unique-branch-id",
@@ -143,7 +144,7 @@ const COURSE_DATA = {
 
 **Rules**:
 - `id` fields must be unique across entire dataset
-- Update `course-zh.js` alongside English course edits. Both languages share `chem11-progress`.
+- Update `course-zh.js` for Chemistry. Physics entries store `zh` and `answerZh` inline. Both languages share the selected course’s progress.
 - `keyPoints.id` used as localStorage keys — don't change after deployment
 - Answers support plain text + newlines (rendered as `white-space: pre-wrap`)
 
@@ -180,6 +181,7 @@ console.log(JSON.stringify(JSON.parse(localStorage.getItem('chem11-progress')), 
 
 Before deploying, verify:
 
+- [ ] Switch courses, check counts and confirm resetting one course preserves the other
 - [ ] Graph loads, nodes clickable, zoom/pan works
 - [ ] Sidebar expands/collapses, topics navigate to content
 - [ ] Recall mode: mask → reveal → rate → progress updates
@@ -217,14 +219,14 @@ Before deploying, verify:
 - **CSS is self-contained** — no external dependencies
 - **No TypeScript** — vanilla JS with JSDoc comments where helpful
 - **ES modules** — `type="module"` on script tag
-- **localStorage key**: `chem11-progress` (don't change)
+- **localStorage keys**: `chem11-progress` and `physics11-progress` (do not change)
 - **Accessibility**: All interactive elements have ARIA labels, focus styles, keyboard support
 
 ---
 
 ## Contact / Context
 
-- **Curriculum**: BC Chemistry 11 (public outlines)
+- **Curriculum**: BC Chemistry 11 and Physics 11 (public outlines)
 - **Disclaimer**: Content needs teacher review before classroom use
 - **License**: MIT — free for educational use
 

@@ -197,7 +197,7 @@ body {
   min-width: 0;
 }
 
-.header h1 {
+.course-picker {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -1463,7 +1463,7 @@ body {
 }
 
 @media (max-width: 480px) {
-  .header h1 {
+  .course-picker {
     font-size: 1.125rem;
   }
 
@@ -1532,7 +1532,6 @@ body {
 }
 /* The map viewport is fixed; only its diagram pans. */
 .app { height:100dvh; min-height:0; }
-.brand { width:36px; padding:6px; background:#4556d8; border-radius:11px; stroke:white; fill:none; stroke-width:1.8; stroke-linecap:round; }
 .header-left { gap:3vw; }
 .header-right { gap:10px; }
 #known-count { font-size:13px; font-weight:600; }
@@ -1589,7 +1588,7 @@ body {
   .header { height:auto; padding:8px 14px; gap:6px; display:grid; grid-template-columns:1fr auto; }
   .header-left { display:contents; }
   .header-right { grid-row:1; grid-column:2; }
-  .header h1 { font-size:17px; }
+  .course-picker { font-size:17px; }
   .view-tabs { grid-column:span 2; justify-content:space-around; }
   .tab-btn { padding:6px; gap:5px; font-size:12px; }
   .tab-btn span { display:inline; }
@@ -1615,10 +1614,21 @@ body {
 }
 @media (max-width:480px) {
   .header-right { gap:4px; }
-  .header h1 { gap:4px; font-size:16px; }
+  .course-picker { gap:4px; font-size:16px; }
   .header .badge { display:none; }
   #language { min-width:0; padding:8px; }
 }
-@media (max-width:360px) {
-  .header .brand { display:none; }
+#course {
+  color:var(--text-primary);
+  background:var(--bg-secondary);
+  font:inherit;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:6px 4px;
+  cursor:pointer;
+  max-width:100%;
+}
+#course:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media(max-width:360px) {
+  .course-picker { font-size:14px; min-width:0; }
 }

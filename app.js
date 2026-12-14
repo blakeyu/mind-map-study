@@ -1,14 +1,17 @@
 /**
- * Chemistry 11 Mind Map Study Tool
+ * Grade 11 Science Mind Map Study Tool
  * Interactive study tool with Overview and Recall modes
- * Data based on BC Chemistry 11 curriculum
+ * Data based on BC Chemistry 11 and Physics 11 curricula
  */
 
 // ========================================
 // Course Data - BC Chemistry 11 Curriculum
 // ========================================
 
-const COURSE_DATA = {
+const chemistry = {
+  id: "chemistry",
+  zh: "十一年级化学",
+  progressKey: "chem11-progress",
   "course": "Chemistry 11",
   "curriculum": "British Columbia",
   "branches": [
@@ -396,9 +399,23 @@ const COURSE_DATA = {
 // ========================================
 
 import { t, title, answer, score, setupLanguage } from './i18n.js';
+import { physics } from './physics.js';
 import { createMap } from './map.js';
 
 const byId = id => document.getElementById(id);
+// The URL identifies the course, so bookmarks and browser history work without storage.
+const courseSelect = byId('course');
+const courseId = new URL(location.href).searchParams.get('course');
+const COURSE_DATA = [chemistry, physics].find(course => course.id === courseId) ?? chemistry;
+courseSelect.value = COURSE_DATA.id;
+window.addEventListener('pageshow', () => { courseSelect.value = COURSE_DATA.id; });
+courseSelect.onchange = () => {
+  const url = new URL(location.href);
+  if (courseSelect.value !== chemistry.id) url.searchParams.set('course', courseSelect.value);
+  else url.searchParams.delete('course');
+  location.assign(url);
+};
+
 const topics = COURSE_DATA.branches.flatMap(branch => branch.topics);
 const points = topics.flatMap(topic => topic.keyPoints);
 const state = { currentTopic: null, currentBranch: null, progress: {} };
@@ -406,7 +423,7 @@ const state = { currentTopic: null, currentBranch: null, progress: {} };
 // Load progress from localStorage
 function loadProgress() {
   try {
-    const saved = localStorage.getItem('chem11-progress');
+    const saved = localStorage.getItem(COURSE_DATA.progressKey);
     if (saved) {
       state.progress = JSON.parse(saved) || {};
     }
@@ -418,7 +435,7 @@ function loadProgress() {
 // Save progress to localStorage
 function saveProgress() {
   try {
-    localStorage.setItem('chem11-progress', JSON.stringify(state.progress));
+    localStorage.setItem(COURSE_DATA.progressKey, JSON.stringify(state.progress));
   } catch (e) {
     console.warn('Could not save progress:', e);
   }
@@ -606,8 +623,20 @@ function showWelcome() {
 const known = items => items.filter(p => state.progress[p.id] === 'known').length;
 const dialog = byId('practice');
 const card = byId('card-body');
+function renderCourse() {
+  const name = t(COURSE_DATA.course, COURSE_DATA.zh);
+  document.title = t(`${name} Mind Map Study Tool (BC)`, `BC 省${name}思维导图`);
+  byId('course-heading').textContent = t(`${name} — BC Curriculum`, `BC 省${name}课程`);
+  byId('graph-container').setAttribute('aria-label', t(`${name} concept map`, `${name}思维导图`));
+}
+
+byId('stat-branches').textContent = COURSE_DATA.branches.length;
+byId('stat-topics').textContent = topics.length;
+byId('stat-keypoints').textContent = points.length;
 loadProgress();
+renderCourse();
 setupLanguage(() => {
+  renderCourse();
   const { currentBranch, currentTopic, currentKeyPoint } = state;
   if (currentTopic) showTopic(currentBranch, currentTopic);
   if (currentKeyPoint) showKeyPointDetail(currentKeyPoint);
@@ -615,7 +644,7 @@ setupLanguage(() => {
   map.translate();
   updateProgress();
 });
-const map = createMap(COURSE_DATA.branches, state, practice);
+const map = createMap(COURSE_DATA, state, practice);
 
 function updateProgress() {
   const count = known(points);
@@ -674,7 +703,7 @@ function practice(items) {
 
 byId('close-card').onclick = () => dialog.close();
 byId('reset-btn').onclick = () => {
-  if (!confirm(t('Reset all progress? This cannot be undone.', '确定要重置全部学习进度吗？此操作无法撤销。'))) return;
+  if (!confirm(t(`Reset ${COURSE_DATA.course} progress? This cannot be undone.`, `确定要重置${COURSE_DATA.zh}的学习进度吗？此操作无法撤销。`))) return;
   state.progress = {};
   saveProgress();
   updateProgress();
