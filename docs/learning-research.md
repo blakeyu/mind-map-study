@@ -1,0 +1,114 @@
+# Does the mind map help students learn?
+
+**Status:** Research and proposed next steps, not an approved release plan. Baseline: `a6fb559` on `main`. No student pilot has been run. This document summarizes the initial competitor and learning-science review; the sources below are starting points, not a new independent verification.
+
+**Decision to make next:** Should we prototype one bilingual, automatically checked practice sequence before expanding the map? The recommendation is yes, after reviewing the science content used in the prototype.
+
+The map helps students find a topic. What we do not yet know is whether students can explain the connections, remember them a week later and use them to solve an unfamiliar problem. **A 100% progress ring currently means every point was last self-rated “Knew it.” It does not mean the student solved a single problem correctly.**
+
+## Where to resume
+
+1. Read `app.js` (`practice`, `saveProgress`, `updateProgress`), `map.js` (`showLabels`, `refresh`), and the `net` point in `physics.js`. Run `npm run dev`, open `/?course=physics`, and try **Forces & Newton’s Laws → Newton’s Three Laws** in both languages.
+2. Confirm the first prototype's scope with the project owner. Suggested starting point: the `net` example below, not a new question bank for all 100 points.
+3. Review the content flags below. Have a subject teacher check prompts, accepted answers, units and both translations before a classroom pilot.
+4. Decide how to present self-ratings separately from checked answers. Keep the existing data readable. Do not silently reinterpret previous ratings as verified mastery.
+5. After the next session, record decisions, test results and remaining questions here. Update `README.md` and `AGENTS.md` when features actually ship.
+
+## Current product versus the learning goal
+
+The static app covers Chemistry 11 (8 units, 15 topics, 46 points) and Physics 11 (8 units, 16 topics, 54 points). Its strengths are ready-to-use BC-focused content, English and Simplified Chinese, no account requirement, and three views sharing one progress record per course.
+
+| Current behaviour | What it tells us | What is missing |
+|---|---|---|
+| Fixed map with labelled nodes, hidden labels and individual reveals | Students can explore the course and try to recall names. | Students cannot build a map or explain a labelled relationship between branches. |
+| Topic cards and explanations, including worked examples | Students can read a solution. | No independent attempt, error diagnosis or new problem to check transfer. |
+| Reveal, self-rate, retry missed points in the current session | Students report confidence. | No objective accuracy, hint history, delayed checks or scheduled review. |
+| English/Chinese toggle with shared ratings | Students can study in either language. | No side-by-side terminology, optional translated hints or separate English practice mode. |
+
+## Competitors: what to borrow and what to test
+
+The initial comparison used published feature descriptions, not paid-account testing or a controlled comparison. The table identifies useful ideas, **not** features that other products necessarily lack. Product documentation is not evidence of a learning benefit.
+
+| Reference | Feature examined | A small experiment for our app |
+|---|---|---|
+| [Xmind: relationships](https://xmind.com/user-guide/relationship-new) | Labelled connections between topics outside the main hierarchy | Show only the selected node’s related concepts. Ask students to supply the missing relationship. |
+| [RemNote: practising selected flashcards](https://help.remnote.com/en/articles/6904503-practicing-specific-flashcards) | Targeted practice and scheduled review queues | Offer a short “Due today” queue with an explanation of why each item returned. |
+| [Google Notebook: mind maps](https://support.google.com/gemininotebook/answer/16212283?hl=en) | Exploring a concept from a map node and asking follow-up questions | Start with teacher-reviewed “Why?” prompts on nodes. AI is not required for this experiment. |
+| [The Physics Classroom: student manual](https://www.physicsclassroom.com/getattachment/Concept-Builders/Directions/Student-Usage/StudentManual.pdf?disposition=inline&ext=.pdf&lang=en-US) | Concept-based questions grouped by skill | After an error, explain the misconception, then offer a different problem testing the same idea. |
+
+## Learning evidence and its limits
+
+- **Constructing versus viewing maps.** [Studying and Constructing Concept Maps: A Meta-Analysis](https://eric.ed.gov/?id=EJ1179084) reported larger effects for constructing maps (0.72) than studying provided maps (0.43). These are standardized effects relative to comparison conditions, not percentage improvements or a forecast for this app. Test whether students can reconstruct and explain connections, not just recognize positions.
+- **Retrieval practice.** [Testing (Quizzing) Boosts Classroom Learning](https://pubmed.ncbi.nlm.nih.gov/33683913/) synthesized 222 studies involving 48,478 students. This supports testing students on what they can retrieve; it does not validate our current self-rating or any particular grading algorithm. Ask for an answer before showing the solution.
+- **Delayed review.** The RemNote example illustrates how to present a queue. The timing below is a design hypothesis, not an optimal schedule established by this review. Measure delayed recall before tuning it.
+
+## Proposed first experiment: Newton’s second law
+
+Use the existing `net` point and shared practice dialog. Keep ordinary self-recall available. A small sequence can test all three levels without introducing a new framework or service.
+
+| Level | English prompt | 简体中文 | Expected evidence |
+|---|---|---|---|
+| Recall | Which equation connects net force, mass and acceleration? | 合力、质量与加速度的关系式是什么？ | ΣF = ma; distinguish net force from a single applied force. |
+| Understand | At the same net force, what happens if the mass doubles? | 合力不变时，质量加倍，加速度如何变化？ | Acceleration halves because a = ΣF/m. |
+| Apply | A 5 kg cart experiences a net force of 20 N to the right. Find its acceleration. | 质量为 5 kg 的小车受到向右 20 N 的合力。求加速度。 | 4 m/s² right / 向右 4 m/s². |
+
+**Interaction:** Ask for a number with `m/s²` beside the field and a separate direction choice. Offer an optional hint (“Rearrange ΣF = ma”). After submission, show `a = ΣF/m = 20 N / 5 kg = 4 m/s²`, pointing right. If a student enters 100, explain why multiplying force by mass does not give acceleration. If only the direction is wrong, explain that acceleration follows net force. Do not infer a misconception from every unrecognized input.
+
+**Acceptance checks for the prototype:**
+
+- [ ] Accept `4` and `4.0` with the correct direction. Reject blank or invalid input without grading it as a physics mistake.
+- [ ] Distinguish independent first attempts, hinted answers, retries and self-ratings. Never count revealing an answer as an independent success.
+- [ ] Offer a new transfer question: a 3 kg cart with forces of 15 N right and 6 N left. Expected: 3 m/s² right. Keep a separate unseen problem for delayed testing.
+- [ ] Exercise both languages, phone layout, keyboard navigation, focus and accessible feedback. Preserve existing Chemistry and Physics scores after reload and course switching.
+- [ ] Check that the student can explain *why* the result changes, not just repeat the numbers.
+
+## Content review before classroom use
+
+The initial code inspection flagged the following items for review, not a completed curriculum audit:
+
+- **Chemistry `kp11`:** `app.js` describes shielding as constant down a group; `course-zh.js` describes increasing inner-shell shielding. Reconcile the two explanations with a teacher. [Background: shielding](https://chem.libretexts.org/Courses/Iowa_State_University/CHEM-3010%3A_Spring__2026/02%3A_Atomic_Structure/2.02%3A_The_Schrodinger_equation_particle_in_a_box_and_atomic_wavefunctions/2.2.04%3A_Shielding).
+- **Chemistry `kp17`:** Check the English shorthand equating molar mass with periodic-table atomic mass. Distinguish quantities and units, and include a compound example in both languages.
+- **Coverage:** Map the [BC Chemistry 11](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry) and [BC Physics 11](https://curriculum.gov.bc.ca/curriculum/science/11/physics) learning standards to point IDs, practice tasks and teacher review status. Check Chemistry coverage of significant figures, dimensional analysis, uncertainty, green chemistry, analytical techniques, local contexts, First Peoples knowledge and interpretation of experimental data. Mark each as covered, partial or missing only after checking both languages and the official standard.
+
+## Proposed roadmap, in order of priority
+
+These are planning labels, not released versions or commitments.
+
+| Phase | Deliverable | Purpose |
+|---|---|---|
+| V1.1 | Curriculum and bilingual accuracy audit | Avoid teaching or reinforcing errors. |
+| V1.2 | Checked practice, hints, worked solutions and targeted feedback | Separate recall, explanation and application. Start with the small experiment above. |
+| V1.3 | Daily review and separate performance indicators | Show what needs review and whether earlier learning lasts. |
+| V1.4 | Selective cross-links and **Rebuild Map / 重建思维导图** | Practise reconstructing and explaining relationships. |
+| V1.5 | Side-by-side terminology, optional Chinese hints and English-only questions | Help students move between understanding science and expressing it in English. |
+| V1.6 | Mock exams, weak-area practice and formula sheets | Check transfer under exam-like conditions. |
+| V2 | Student notes, progress backup and optional AI support | Consider only after the core learning loop has been evaluated. |
+
+### Review and progress design notes
+
+- Try retrying incorrect items in-session and tomorrow, hinted successes tomorrow, independent successes after 3 days, repeated successes after 7 days and consistent successes after 14–30 days. Tune with student results. Keep a manual practice option.
+- Possible labels: **Not started**, **Learning**, **Needs review**, **Developing**, **Mastered**. Treat **Review due** as a separate flag: a previously successful item can become due. Define the threshold for mastery before using that label. A single self-rating is insufficient.
+- Preserve `chem11-progress`, `physics11-progress`, `chem11-language` and stable point IDs. Consider separate versioned records for attempt outcomes, hint use, dates and review scheduling. Decide how per-course reset handles those records before collecting them. No backend or student accounts are required for the initial prototype.
+
+### Map design notes
+
+Start with one relationship at a time: **velocity → rate of change over time → acceleration** or **molecular polarity → influences → intermolecular forces → influence → boiling point**. Ask students to explain the link. Avoid implying that a single property determines boiling point.
+
+Progress from choosing a missing label to completing a branch, supplying a relationship and reconstructing a topic. Support tap and keyboard placement as alternatives to dragging. Do not add every cross-link to the default overview.
+
+## Student pilot: how to decide whether the changes help
+
+**Primary question:** After equal study time, do students answer more questions correctly without hints seven days later? A second question is whether they can apply the principle to an unfamiliar problem.
+
+Use two comparable topics. Each student studies one with conventional notes and one with the tool. Counterbalance the topic assignment and study order across students. Match total study and review time. Use comparable but different questions, the same scoring rubric and consistent language support. Obtain appropriate school and participant approvals before involving students; avoid recording names or unnecessary personal data.
+
+| When | Activity |
+|---|---|
+| Day 1 | Pre-test both topics, study under assigned conditions, then take an immediate test. Record confidence before feedback. |
+| Day 3 | Give both conditions equal review time. Use scheduled practice for the tool condition and notes for the comparison. |
+| Day 7 | Test both topics without hints. Compare accuracy and change from baseline. |
+| Day 14 | Give unseen application problems and ask students to explain their reasoning. |
+
+Also examine repeated errors, confidence versus accuracy, time on task, vocabulary performance and where students felt confused. Report participant count, missed sessions and limitations. A small pilot can reveal usability issues and promising patterns, not prove effectiveness. This comparison tests the **whole study experience**; to isolate the value of the map, compare identical practice with and without the map in a later test.
+
+**Open decisions:** Which teacher will review the content? What counts as independent mastery? Which two topics and assessment language will the pilot use? What improvement would justify expanding the prototype? Agree on these before interpreting results.

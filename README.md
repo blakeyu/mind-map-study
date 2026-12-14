@@ -88,6 +88,10 @@ References: [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/s
 
 > ⚠️ Both courses need teacher review against the official curriculum before classroom use.
 
+## Learning research
+
+See [How to evaluate whether the map helps students learn](docs/learning-research.md) for the competitor comparison, research evidence, proposed improvements and student pilot plan. These ideas have not yet been tested with students in this project.
+
 ## Contributing
 
 See [AGENTS.md](AGENTS.md) for course data formats, translation conventions, storage keys and the manual test checklist. Keep key point IDs stable so existing scores remain attached to the right prompts.

@@ -14,6 +14,8 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
 | **Total** | | **16** | **31** | **100** | |
 
+**Next-session handoff:** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. It includes the competitor review, content flags, proposed first experiment and student pilot. These are proposals, not implemented features.
+
 ## Quick commands
 
 Run from the repository root with Node.js and npm installed:
