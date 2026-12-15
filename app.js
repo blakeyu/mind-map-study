@@ -37,12 +37,12 @@ const chemistry = {
             {
               "id": "kp3",
               "title": "Physical vs Chemical Properties",
-              "answer": "Physical properties: observable without changing composition (melting point, density, color). Chemical properties: describe how substance reacts to form new substances (flammability, reactivity)."
+              "answer": "A physical property can be measured without changing chemical identity (density, colour, melting or boiling point). A chemical property describes how a substance can form new substances, e.g. flammability."
             },
             {
               "id": "kp4",
               "title": "Physical vs Chemical Changes",
-              "answer": "Physical change: no new substances formed, reversible (phase changes, dissolving). Chemical change: new substances formed, usually irreversible (burning, rusting, cooking)."
+              "answer": "Ask whether new substances form. Breaking glass is physical even though it is hard to undo. Rusting is chemical because iron forms new compounds. Reversibility alone cannot tell you which change occurred."
             }
           ]
         },
@@ -58,7 +58,7 @@ const chemistry = {
             {
               "id": "kp6",
               "title": "Subatomic Particles",
-              "answer": "Proton: +1 charge, ~1 amu, in nucleus. Neutron: 0 charge, ~1 amu, in nucleus. Electron: -1 charge, ~1/1836 amu, in electron cloud. Atom is mostly empty space."
+              "answer": "Protons (+1) and neutrons (0) are in the nucleus and each have a mass of about 1 u. An electron (−1) has about 1/1836 of a proton’s mass and occupies the surrounding electron cloud. Most of the atom is empty space."
             },
             {
               "id": "kp7",
@@ -68,12 +68,12 @@ const chemistry = {
             {
               "id": "kp8",
               "title": "Electron Configuration (Bohr & Quantum)",
-              "answer": "Bohr: electrons in shells (2, 8, 8, 18...). Quantum: 4 quantum numbers (n, l, mₗ, mₛ). Aufbau principle, Pauli exclusion, Hund's rule. Orbital notation: 1s² 2s² 2p⁶..."
+              "answer": "In a shell model, sodium has 2, 8, 1 electrons. These are occupancies, not shell capacities. The quantum model describes electron states with n, l, mₗ and mₛ. Apply Aufbau, Pauli and Hund’s rules to fill orbitals. Neon: 1s² 2s² 2p⁶."
             },
             {
               "id": "kp9",
               "title": "Valence Electrons & Periodic Trends",
-              "answer": "Valence electrons = outer shell electrons = group number (main group). Trends: Atomic radius ↓ across period, ↑ down group. Ionization energy ↑ across, ↓ down. Electronegativity ↑ across, ↓ down."
+              "answer": "Main-group valence electrons occupy the outer shell. Groups 1 and 2 have 1 and 2; groups 13–18 have 3–8, except helium with 2. Across a period, radius generally decreases while first ionization energy and electronegativity generally increase. Down a group these trends usually reverse."
             }
           ]
         }
@@ -96,7 +96,7 @@ const chemistry = {
             {
               "id": "kp11",
               "title": "Periodic Trends Explained",
-              "answer": "Effective nuclear charge (Zₑff) increases across period → pulls electrons closer. Shielding increases down group (more inner shells) → outer electrons farther. Explains radius, IE, EN trends."
+              "answer": "Across a period, added protons increase effective nuclear charge because electrons in the same shell shield one another poorly. Radius generally shrinks; first ionization energy and electronegativity tend to rise. Down a group, added shells increase shielding and distance from the nucleus."
             }
           ]
         },
@@ -107,12 +107,12 @@ const chemistry = {
             {
               "id": "kp12",
               "title": "Ionic Bonding",
-              "answer": "Metal + nonmetal. Electron transfer → cations (+) and anions (-). Electrostatic attraction. High melting points, conduct when molten/aq, brittle. Formula units, not molecules."
+              "answer": "Electron transfer between a metal and a nonmetal can form cations and anions. Electrostatic attraction holds opposite ions together. Ionic crystals are typically brittle with high melting points. Mobile ions conduct when molten or dissolved in water. Count formula units, not molecules."
             },
             {
               "id": "kp13",
               "title": "Covalent Bonding",
-              "answer": "Nonmetal + nonmetal. Electron sharing. Single/double/triple bonds. Molecular compounds. Low melting points, don't conduct. Polar vs nonpolar based on EN difference."
+              "answer": "Atoms, often nonmetals, share one, two or three electron pairs in single, double or triple bonds. Electronegativity differences affect bond polarity. Molecular substances often melt easily and conduct poorly. Network solids such as diamond also have covalent bonds but are hard to melt."
             },
             {
               "id": "kp14",
@@ -122,12 +122,12 @@ const chemistry = {
             {
               "id": "kp15",
               "title": "Lewis Structures & VSEPR",
-              "answer": "Lewis: valence electrons as dots, octet rule. VSEPR: electron domains repel → shapes (linear, bent, trigonal planar, tetrahedral, trigonal pyramidal). Polar molecules need polar bonds + asymmetry."
+              "answer": "Lewis structures show valence electrons; many atoms follow the octet rule. Repulsion between electron domains helps predict shape (linear, bent, trigonal planar, tetrahedral or trigonal pyramidal). Check whether bond dipoles cancel: they do in linear CO₂ but not in bent H₂O."
             },
             {
               "id": "kp16",
               "title": "Intermolecular Forces (IMFs)",
-              "answer": "LDF (all molecules, ↑ with size) < Dipole-dipole (polar) < H-bonding (H bonded to N,O,F). IMFs determine physical properties: bp, mp, viscosity, surface tension."
+              "answer": "All molecules experience London dispersion forces, usually stronger for larger electron clouds. Polar molecules also have dipole–dipole attractions. H bonded to N, O or F can hydrogen-bond to a nearby lone pair. There is no universal strength ranking. These forces affect boiling, melting, viscosity and surface tension."
             }
           ]
         }
@@ -145,17 +145,17 @@ const chemistry = {
             {
               "id": "kp17",
               "title": "Avogadro's Number & Molar Mass",
-              "answer": "1 mole = 6.022 × 10²³ particles (atoms, molecules, formula units). Molar mass (g/mol): for elements, equals atomic mass from periodic table; for compounds, sum of atomic masses (e.g., H₂O = 2×1.008 + 16.00 = 18.02 g/mol). Converts between mass, moles, particles."
+              "answer": "One mole contains about 6.022 × 10²³ specified particles. Atomic mass describes one atom (u); molar mass is mass per mole (g/mol). An O atom averages 16.00 u, so M(O) ≈ 16.00 g/mol but M(O₂) ≈ 32.00 g/mol. M(H₂O) ≈ (2 × 1.008 + 16.00) g/mol ≈ 18.02 g/mol."
             },
             {
               "id": "kp18",
               "title": "Mole Conversions",
-              "answer": "Mass ↔ Moles (÷ or × molar mass). Moles ↔ Particles (÷ or × Avogadro's #). Moles ↔ Volume (gas at STP: 22.4 L/mol). Three-step conversions: mass → moles → particles."
+              "answer": "Divide mass by molar mass to get moles: n = m/M. Multiply by the Avogadro constant for particle count: N = nNₐ. Reverse these operations to convert back. At 0 °C and 101.3 kPa, an ideal gas occupies about 22.4 L/mol."
             },
             {
               "id": "kp19",
               "title": "Percent Composition & Empirical/Molecular Formulas",
-              "answer": "% composition = (mass element / mass compound) × 100. Empirical = simplest whole-number ratio. Molecular = actual formula = (empirical)ₙ. Find n = molar mass / empirical mass."
+              "answer": "Mass percent = (mass of element / mass of compound) × 100%. The empirical formula gives the simplest whole-number atom ratio. Multiply its subscripts by n to get the molecular formula: n = molecular molar mass / empirical formula molar mass."
             }
           ]
         },
@@ -194,17 +194,17 @@ const chemistry = {
             {
               "id": "kp23",
               "title": "Solubility & Concentration",
-              "answer": "Solubility = max solute dissolving at given T (g/100mL or M). Saturated = max dissolved, equilibrium. Unsaturated = more can dissolve. Supersaturated = more than max (unstable)."
+              "answer": "Solubility is the equilibrium amount of solute that dissolves in a specified amount of solvent at a given temperature and pressure. A saturated solution is at that limit; an unsaturated one can dissolve more. A supersaturated solution exceeds the limit and may crystallize."
             },
             {
               "id": "kp24",
               "title": "Concentration Calculations",
-              "answer": "Molarity (M) = moles solute / L solution. Dilution: M₁V₁ = M₂V₂ (moles constant). ppm = mg/L. % (m/v) = g/100mL. % (m/m) = g/100g."
+              "answer": "Molarity M = moles of solute / litres of solution. Dilution keeps solute moles constant: M₁V₁ = M₂V₂. By mass, 1 ppm = 1 mg/kg (≈ 1 mg/L in dilute water solutions). Percent m/v gives grams per 100 mL of solution; percent m/m gives grams per 100 g of solution."
             },
             {
               "id": "kp25",
               "title": "Solution Stoichiometry",
-              "answer": "Use M and V to find moles, then stoichiometry. M₁V₁/n₁ = M₂V₂/n₂ for reactions in solution. Titration: acid-base neutralization to find unknown concentration."
+              "answer": "Find solute moles with n = MV (V in litres). For aA + bB → products, at equivalence M₁V₁/a = M₂V₂/b, where a and b are balanced coefficients. In an acid–base titration, use a standard solution to find an unknown concentration."
             }
           ]
         },
@@ -215,7 +215,7 @@ const chemistry = {
             {
               "id": "kp26",
               "title": "Solubility Rules for Ionic Compounds",
-              "answer": "Soluble: all nitrates, acetates, Group 1, NH₄⁺; most chlorides/bromides/iodides (except Ag⁺, Pb²⁺, Hg₂²⁺); most sulfates (except Ba²⁺, Sr²⁺, Pb²⁺, Ca²⁺). Insoluble: most carbonates, phosphates, hydroxides, sulfides (except Group 1, NH₄⁺)."
+              "answer": "In water, Group 1 and ammonium salts, nitrates and acetates are generally soluble. Most chlorides, bromides and iodides dissolve except salts of Ag⁺, Pb²⁺ and Hg₂²⁺. Ba²⁺, Sr²⁺, Pb²⁺ and Ca²⁺ sulfates have limited solubility. Most carbonates, phosphates, hydroxides and sulfides dissolve poorly; check exceptions in a solubility table."
             },
             {
               "id": "kp27",
@@ -238,7 +238,7 @@ const chemistry = {
             {
               "id": "kp28",
               "title": "Kinetic Molecular Theory (KMT)",
-              "answer": "Gases = tiny particles in constant random motion. Negligible volume, no intermolecular forces, elastic collisions. Avg KE ∝ absolute temp (K). Explains gas behavior."
+              "answer": "The ideal gas model assumes constant random motion, negligible particle volume, no forces between collisions and elastic collisions. Average translational kinetic energy is proportional to absolute temperature (K)."
             },
             {
               "id": "kp29",
@@ -248,12 +248,12 @@ const chemistry = {
             {
               "id": "kp30",
               "title": "Combined & Ideal Gas Law",
-              "answer": "Combined: P₁V₁/T₁ = P₂V₂/T₂. Ideal: PV = nRT (R = 8.314 kPa·L/mol·K or 0.0821 atm·L/mol·K). Real gases deviate at high P, low T."
+              "answer": "For a fixed amount of ideal gas, P₁V₁/T₁ = P₂V₂/T₂. Use absolute pressure and kelvin in PV = nRT. Match units: R ≈ 8.314 kPa·L/(mol·K) or 0.0821 atm·L/(mol·K). Real gases deviate most at high pressure or low temperature."
             },
             {
               "id": "kp31",
               "title": "Dalton's Law & Gas Stoichiometry",
-              "answer": "Dalton: Ptotal = P₁ + P₂ + ... (partial pressures). Gas stoichiometry: at STP (0°C, 101.3 kPa), 1 mol = 22.4 L. At SATP (25°C, 100 kPa), 1 mol = 24.8 L. Use PV=nRT for non-standard."
+              "answer": "For an ideal gas mixture, total pressure is the sum of partial pressures. One mole of ideal gas occupies about 22.4 L at STP (here 0 °C, 101.3 kPa) or 24.8 L at SATP (25 °C, 100 kPa). Use PV = nRT at other conditions."
             }
           ]
         }
@@ -271,7 +271,7 @@ const chemistry = {
             {
               "id": "kp32",
               "title": "Synthesis, Decomposition, Combustion",
-              "answer": "Synthesis: A + B → AB. Decomposition: AB → A + B. Combustion: hydrocarbon + O₂ → CO₂ + H₂O (complete) or CO + C + H₂O (incomplete)."
+              "answer": "Synthesis: A + B → AB. Decomposition: AB → A + B. Complete combustion of a hydrocarbon forms CO₂ and H₂O. With limited oxygen, incomplete combustion may also produce CO or soot."
             },
             {
               "id": "kp33",
@@ -292,17 +292,17 @@ const chemistry = {
             {
               "id": "kp35",
               "title": "Energy in Reactions",
-              "answer": "Exothermic: ΔH < 0, heat released (combustion). Endothermic: ΔH > 0, heat absorbed (photosynthesis). Potential energy diagrams: reactants → activated complex → products. Ea = activation energy."
+              "answer": "At constant pressure with only expansion work, heat transferred to the system equals ΔH. Exothermic reactions release heat (ΔH negative, e.g. combustion); endothermic ones absorb it (ΔH positive, e.g. thermal decomposition of CaCO₃). On a one-step energy diagram, forward activation energy is the rise from reactants to the peak."
             },
             {
               "id": "kp36",
               "title": "Enthalpy & Hess's Law",
-              "answer": "ΔH = H(products) - H(reactants). Standard enthalpy of formation (ΔH°f). Hess's Law: ΔH overall = Σ ΔH steps. Bond breaking (endothermic) vs forming (exothermic). ΔH ≈ Σ bonds broken - Σ bonds formed."
+              "answer": "ΔH = H(products) − H(reactants). Standard enthalpy of formation is written ΔH°f. Hess’s law: add the enthalpy changes of the steps. Breaking bonds costs energy; forming bonds releases it. For gases, estimate ΔH by subtracting the sum of bond energies for bonds formed from the sum for bonds broken."
             },
             {
               "id": "kp37",
               "title": "Calorimetry (q = mcΔT)",
-              "answer": "q = heat (J), m = mass (g), c = specific heat (J/g°C), ΔT = temp change. Water c = 4.184 J/g°C. q_system = -q_surroundings. Coffee cup (constant P) vs bomb (constant V) calorimeter."
+              "answer": "Without a phase change, q = mcΔT for constant specific heat c. Use mass in g and ΔT = final minus initial temperature in °C. For water c ≈ 4.184 J/(g·°C), so q is in J. Heat lost equals heat gained. Coffee-cup calorimeters operate at constant pressure; bomb calorimeters at constant volume."
             }
           ]
         }
@@ -320,17 +320,17 @@ const chemistry = {
             {
               "id": "kp38",
               "title": "Carbon's Unique Bonding",
-              "answer": "C forms 4 covalent bonds, catenation (C-C chains), isomerism. Organic = carbon compounds (except oxides, carbonates, cyanides). Functional groups determine reactivity."
+              "answer": "Carbon typically forms four covalent bonds and can bond to itself in chains and rings, allowing many isomers. Most carbon compounds are organic; carbon oxides, carbonates and simple cyanide salts are usually classified as inorganic. Functional groups strongly influence reactivity."
             },
             {
               "id": "kp39",
               "title": "Naming Alkanes (IUPAC)",
-              "answer": "Prefix (C count): meth, eth, prop, but, pent, hex, hept, oct, non, dec. Suffix: -ane. Number chain for lowest substituent numbers. Substituents: methyl, ethyl, propyl... alphabetical. Di, tri, tetra prefixes don't count for alphabetical."
+              "answer": "Choose the longest carbon chain. Roots for 1–10 carbons: meth, eth, prop, but, pent, hex, hept, oct, non, dec. Add -ane. Number for the lowest substituent positions at the first difference. List substituents alphabetically, ignoring di-, tri- and tetra-."
             },
             {
               "id": "kp40",
               "title": "Structural Isomers & Cycloalkanes",
-              "answer": "Same formula, different connectivity. Chain isomers, position isomers. Cycloalkanes: CₙH₂ₙ, ring structure. Naming: cyclo- prefix, number substituents."
+              "answer": "Structural isomers have the same molecular formula but different connectivity (e.g. chain or position isomers). Single-ring cycloalkanes have formula CₙH₂ₙ. Use cyclo- and number substituents as needed."
             }
           ]
         },
@@ -341,27 +341,27 @@ const chemistry = {
             {
               "id": "kp41",
               "title": "Alkenes & Alkynes",
-              "answer": "Alkenes: C=C, CₙH₂ₙ, -ene suffix. Alkynes: C≡C, CₙH₂ₙ₋₂, -yne suffix. Number for lowest multiple bond. Cis/trans (E/Z) isomerism in alkenes."
+              "answer": "For open chains with just one multiple bond: alkenes have C=C, CₙH₂ₙ and suffix -ene; alkynes have C≡C, CₙH₂ₙ₋₂ and suffix -yne. Give the multiple bond the lowest position. Some alkenes have geometric isomers described by E/Z or, in simple cases, cis/trans."
             },
             {
               "id": "kp42",
               "title": "Functional Groups: Alcohols, Ethers, Aldehydes, Ketones, Acids, Esters",
-              "answer": "Alcohol: -OH (-ol). Ether: -O- (-oxy). Aldehyde: -CHO (-al). Ketone: -CO- (-one). Carboxylic acid: -COOH (-oic acid). Ester: -COO- (-oate). Naming priority: acid > aldehyde > ketone > alcohol > alkene > alkane."
+              "answer": "Alcohol: –OH (-ol). Ether: –O– (alkoxy prefix). Aldehyde: –CHO (-al). Ketone: –C(=O)– (-one). Carboxylic acid: –COOH (-oic acid). Ester: –C(=O)O– (e.g. ethyl ethanoate). For example, a carboxylic acid takes suffix priority over an alcohol: HOCH₂COOH is 2-hydroxyethanoic acid."
             },
             {
               "id": "kp43",
               "title": "Common Organic Reactions",
-              "answer": "Combustion (all organics). Addition (alkenes/alkynes: H₂, HX, X₂, H₂O). Substitution (alkanes + X₂/UV). Oxidation (1° alcohol → aldehyde → acid; 2° → ketone). Esterification (acid + alcohol ⇌ ester + H₂O)."
+              "answer": "Many organic compounds burn. Alkenes and alkynes can add H₂, HX, X₂ or H₂O. Alkanes can undergo substitution with halogens under UV light. Oxidation: primary alcohol → aldehyde → acid; secondary alcohol → ketone. Esterification: carboxylic acid + alcohol ⇌ ester + water."
             },
             {
               "id": "kp47",
               "title": "Polymers: Addition & Condensation",
-              "answer": "Addition polymers: monomers with C=C (e.g., ethene → polyethene). No byproducts. Condensation polymers: monomers with two functional groups (e.g., diacid + diol → polyester + H₂O; diamine + diacid → polyamide + H₂O). Repeating unit = monomer minus byproduct. Biodegradable vs persistent plastics."
+              "answer": "Addition: ethene molecules join without losing atoms; the repeating unit of polyethene is –CH₂–CH₂–. Condensation: a diacid and a diol can form a polyester, releasing water as each ester link forms. A repeat can contain parts of both monomers. A diacid and a diamine can similarly form a polyamide."
             },
             {
               "id": "kp48",
               "title": "Physical Property Trends in Organics",
-              "answer": "Boiling points: ↑ with chain length (more LDF), ↓ with branching (less surface area). H-bonding (alcohols, acids) → much higher bp than similar alkanes. Ethers (no H-bond donor) have lower bp than isomeric alcohols. Esters: polar but no H-bond donor → intermediate bp. Solubility: small alcohols/acids miscible in water; large ones limited by hydrocarbon chain."
+              "answer": "At fixed pressure, longer straight-chain alkanes generally boil higher because dispersion forces increase. Among isomeric alkanes, branching often reduces surface contact and lowers boiling point. Alcohols and carboxylic acids hydrogen-bond to one another; simple ethers and esters lack an O–H donor. Ethanol boils higher than dimethyl ether. Water solubility generally decreases as an alcohol’s carbon chain grows."
             }
           ]
         }
@@ -379,12 +379,12 @@ const chemistry = {
             {
               "id": "kp44",
               "title": "Arrhenius, Brønsted-Lowry, Lewis",
-              "answer": "Arrhenius: acid → H⁺(aq), base → OH⁻(aq). Brønsted: acid = H⁺ donor, base = H⁺ acceptor (conjugate pairs). Lewis: acid = e⁻ pair acceptor, base = e⁻ pair donor. Water = amphiprotic."
+              "answer": "Arrhenius acids increase H⁺ in water; bases increase OH⁻. Brønsted–Lowry acids donate H⁺ and bases accept it. Conjugate pairs differ by one H⁺. Water can do either (amphiprotic). Lewis acids accept an electron pair; Lewis bases donate one."
             },
             {
               "id": "kp45",
               "title": "Strong vs Weak Acids/Bases, pH, pOH",
-              "answer": "Strong: 100% dissociation (HCl, HNO₃, H₂SO₄, NaOH, KOH). Weak: partial (CH₃COOH, NH₃). pH = -log[H⁺], pOH = -log[OH⁻], pH + pOH = 14 (25°C). [H⁺] = 10⁻ᵖᴴ. Neutral pH = 7."
+              "answer": "In dilute water solutions, strong acids and bases such as HCl, HNO₃, NaOH and KOH ionize or dissociate almost completely. Only the first step of H₂SO₄ does so. CH₃COOH and NH₃ react only partly with water. With concentrations in mol/L, pH ≈ −log₁₀[H⁺], pOH ≈ −log₁₀[OH⁻] and [H⁺] ≈ 10⁻ᵖᴴ mol/L. At 25 °C, pH + pOH ≈ 14 and neutral pH ≈ 7."
             }
           ]
         },
@@ -395,7 +395,7 @@ const chemistry = {
             {
               "id": "kp46",
               "title": "Equilibrium Concept & K",
-              "answer": "Dynamic: forward rate = reverse rate. Concentrations constant (not equal). Kc = [products]ᶜ[products]ᵈ / [reactants]ᵃ[reactants]ᵇ (omit solids, pure liquids). K > 1: products favored. K < 1: reactants favored."
+              "answer": "At dynamic equilibrium, forward and reverse rates match. Concentrations stay constant but need not be equal. For aA + bB ⇌ cC + dD, Kc = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ) using equilibrium concentrations. Omit pure solids and pure liquids. K above 1 favours products; K below 1 favours reactants."
             }
           ]
         }

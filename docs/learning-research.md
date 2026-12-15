@@ -15,14 +15,14 @@ Try **Chemical Bonding ↗ → Intermolecular forces → Boiling point**. Observ
 ## Original graded practice proposal
 
 1. Read `app.js` (`practice`, `saveProgress`, `updateProgress`), `map.js` (`showLabels`, `refresh`), and the `net` point in `physics.js`. Run `npm run dev`, open `/?course=physics`, and try **Forces & Newton’s Laws → Newton’s Three Laws** in both languages.
-2. Confirm the first prototype's scope with the project owner. Suggested starting point: the `net` example below, not a new question bank for all 100 points.
+2. Confirm the first prototype's scope with the project owner. Suggested starting point: the `net` example below, not a new question bank for all 102 points.
 3. Review the content flags below. Have a subject teacher check prompts, accepted answers, units and both translations before a classroom pilot.
 4. Decide how to present self-ratings separately from checked answers. Keep the existing data readable. Do not silently reinterpret previous ratings as verified mastery.
 5. After the next session, record decisions, test results and remaining questions here. Update `README.md` and `AGENTS.md` when features actually ship.
 
 ## Current product versus the learning goal
 
-The static app covers Chemistry 11 (8 units, 15 topics, 46 points) and Physics 11 (8 units, 16 topics, 54 points). Its strengths are ready-to-use BC-focused content, English and Simplified Chinese, no account requirement, and three views sharing one progress record per course.
+The static app covers Chemistry 11 (8 units, 15 topics, 48 points) and Physics 11 (8 units, 16 topics, 54 points). Its strengths are ready-to-use BC-focused content, English and Simplified Chinese, no account requirement, and three views sharing one progress record per course.
 
 | Current behaviour | What it tells us | What is missing |
 |---|---|---|
@@ -70,11 +70,11 @@ Use the existing `net` point and shared practice dialog. Keep ordinary self-reca
 
 ## Content review before classroom use
 
-The initial code inspection flagged the following items for review, not a completed curriculum audit:
+**December 14, 2026:** The [V1.1 bilingual curriculum audit](curriculum-audit.md) maps both courses to BC standards, with point IDs, suggested oral checks, expected reasoning and gaps. An AI-assisted review covered 102 cards and 18 Chemistry relationships. `kp11` now explains shielding across and down the table; `kp17` distinguishes atomic mass from molar mass and compares O, O₂ and H₂O. The review is not human teacher approval.
 
-- **Chemistry `kp11`:** `app.js` describes shielding as constant down a group; `course-zh.js` describes increasing inner-shell shielding. Reconcile the two explanations with a teacher. [Background: shielding](https://chem.libretexts.org/Courses/Iowa_State_University/CHEM-3010%3A_Spring__2026/02%3A_Atomic_Structure/2.02%3A_The_Schrodinger_equation_particle_in_a_box_and_atomic_wavefunctions/2.2.04%3A_Shielding).
-- **Chemistry `kp17`:** Check the English shorthand equating molar mass with periodic-table atomic mass. Distinguish quantities and units, and include a compound example in both languages.
-- **Coverage:** Map the [BC Chemistry 11](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry) and [BC Physics 11](https://curriculum.gov.bc.ca/curriculum/science/11/physics) learning standards to point IDs, practice tasks and teacher review status. Check Chemistry coverage of significant figures, dimensional analysis, uncertainty, green chemistry, analytical techniques, local contexts, First Peoples knowledge and interpretation of experimental data. Mark each as covered, partial or missing only after checking both languages and the official standard.
+**Verification:** In an isolated Chrome profile, all 31 topics completed reveal and rating in both languages (204 card reveals). The check matched Chinese answers to the translation data and checked bilingual link fields and endpoints. This tests delivery, not science accuracy or learning outcomes.
+
+**Before the pilot:** Get human review of both languages, the curriculum gaps and proposed scoring. For the transfer problem, use “A 3 kg cart experiences 15 N right and 6 N left with balanced vertical forces. Find its acceleration.” / “质量为 3 kg 的小车竖直方向受力平衡，水平方向受到向右 15 N 和向左 6 N 的力。求加速度。” Accept 3 m/s² right / 向右 3 m/s² because (15 − 6) N / 3 kg = 3 m/s². Do not confuse this with the 5 kg prototype or 4 kg recall card. No automatic grading has shipped.
 
 ## Proposed roadmap, in order of priority
 

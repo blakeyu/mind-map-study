@@ -4,9 +4,9 @@ Study BC Grade 11 science in English or Simplified Chinese. Both courses include
 
 | Course | Units | Topics | Key points |
 |---|---:|---:|---:|
-| Chemistry 11 · 十一年级化学 | 8 | 15 | 46 |
+| Chemistry 11 · 十一年级化学 | 8 | 15 | 48 |
 | Physics 11 · 十一年级物理 | 8 | 16 | 54 |
-| **Total** | **16** | **31** | **100** |
+| **Total** | **16** | **31** | **102** |
 
 Choose a course in the header. Chemistry opens by default. To start with Physics next time, bookmark the page with `?course=physics` in the URL. Select **中文** or **English** to switch languages without changing your scores.
 
@@ -64,7 +64,7 @@ mind-map-study/
 └── README.md       # This file
 ```
 
-## 📚 Chemistry 11 (46 Key Points)
+## 📚 Chemistry 11 (48 Key Points)
 
 | Unit | Topics | Key Points |
 |------|--------|------------|
@@ -74,9 +74,9 @@ mind-map-study/
 | Solutions & Solubility | 2 | 5 |
 | Gases & Gas Laws | 1 | 4 |
 | Chemical Reactions & Energy | 2 | 6 |
-| Organic Chemistry Intro | 2 | 6 |
+| Organic Chemistry Intro | 2 | 8 |
 | Acids, Bases & Equilibrium | 2 | 3 |
-| **Total** | **15** | **46** |
+| **Total** | **15** | **48** |
 
 ## Physics 11 (54 Key Points)
 
@@ -96,7 +96,7 @@ The unit order is a study aid, not an official teaching sequence.
 
 References: [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
 
-> ⚠️ Both courses need teacher review against the official curriculum before classroom use.
+> ⚠️ These are study aids, not complete courses. See the [bilingual curriculum audit](docs/curriculum-audit.md) for gaps and sample checks. Both courses still need human teacher sign-off before classroom use.
 
 ## Learning research
 

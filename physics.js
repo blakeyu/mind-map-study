@@ -13,11 +13,11 @@ export const physics = {
           'A scalar needs only a magnitude and unit, like a speed of 5 m/s. A vector also needs direction. Two cyclists moving at 5 m/s in opposite directions have equal speeds but opposite velocities.',
           '标量只需大小和单位，如速率 5 m/s。矢量还需要方向。两人分别以 5 m/s 相向骑行，速率相同，速度方向相反。'),
         point('components', 'Resolve a vector into components', '如何将矢量分解为两个分量？',
-          'For a vector of magnitude A at angle θ measured counterclockwise from +x, Aₓ = A cos θ and Aᵧ = A sin θ. A 10 N pull at 30° above horizontal has components 8.66 N right and 5.00 N up.',
-          '若大小为 A 的矢量从 x 轴正向逆时针转过 θ，则 Aₓ = A cos θ，Aᵧ = A sin θ。例如向右上方与水平成 30° 的 10 N 拉力可分为向右 8.66 N 和向上 5.00 N。'),
+          'For a vector of magnitude A at angle θ measured counterclockwise from +x, Aₓ = A cos θ and Aᵧ = A sin θ. A 10.0 N pull at 30.0° above the positive x-axis has components 8.66 N right and 5.00 N up.',
+          '若大小为 A 的矢量从 x 轴正向逆时针转过 θ，则 Aₓ = A cos θ，Aᵧ = A sin θ。例如向右上方与水平成 30.0° 的 10.0 N 拉力可分为向右 8.66 N 和向上 5.00 N。'),
         point('resultant', 'Add and subtract vectors', '矢量如何相加和相减？',
           'Add corresponding components. Walking 3 m east then 4 m north gives a displacement of √(3² + 4²) = 5 m, about 53° north of east. To subtract a vector, reverse it and add.',
-          '分别相加同一方向的分量。先向东走 3 m，再向北走 4 m，位移大小为 √(3² + 4²) = 5 m，方向为东偏北约 53°。减去一个矢量等于加上它的反向矢量。')
+          '将同一坐标轴上的分量按正负号相加。先向东走 3 m，再向北走 4 m，位移大小为 √(3² + 4²) = 5 m，方向为东偏北约 53°。减去一个矢量等于加上它的反向矢量。')
       ]),
       topic('data', 'Graphical Analysis', '图像分析', [
         point('slope', 'What does a slope measure?', '斜率表示什么？',
@@ -27,8 +27,8 @@ export const physics = {
           'Interpolation estimates between measurements. Extrapolation extends the model beyond the measured range. Predicting a train’s position after the last reading is less reliable because the train might start braking.',
           '内插是在测量范围内估算，外推是把模型延伸到测量范围之外。用最后一次记录预测火车之后的位置风险较大，因为火车可能开始制动。'),
         point('area', 'Interpret signed area under a graph', '如何理解图像下的有向面积？',
-          'Multiply the axis units to identify the quantity. On a velocity–time graph, (m/s) × s gives metres of displacement. Three seconds at +2 m/s then two at −2 m/s gives +2 m displacement but 10 m distance.',
-          '把两轴单位相乘可判断面积代表的量。速度–时间图中，(m/s) × s 得到位移的单位米。以 +2 m/s 运动 3 s，再以 −2 m/s 运动 2 s，位移为 +2 m，路程为 10 m。')
+          'Check the graph’s meaning as well as the units. Areas below the time axis count as negative. On a velocity–time graph, (m/s) × s gives metres of displacement. Three seconds at +2 m/s then two at −2 m/s gives +2 m displacement but 10 m distance.',
+          '既要看图像的物理意义，也要看单位。时间轴下方的面积记为负。速度–时间图中，(m/s) × s 得到位移的单位米。以 +2 m/s 运动 3 s，再以 −2 m/s 运动 2 s，位移为 +2 m，路程为 10 m。')
       ])
     ]),
     unit('motion', '🚲', 'Motion', '运动学', [
@@ -61,11 +61,11 @@ export const physics = {
           'No. An object remains at rest or keeps moving at constant velocity unless a net external force acts. Mass measures inertia: a full cart resists changes in velocity more than an empty one.',
           '不一定。合外力为零时，物体保持静止或匀速直线运动。质量是惯性大小的量度：满载的购物车比空车更难改变速度。'),
         point('net', 'Find acceleration from a force diagram', '如何从受力图求加速度？',
-          'Isolate one object and draw only forces acting on it. Sum forces along each axis: ΣF = ma. On a 4 kg cart, 14 N right and 6 N left give 8 N right, so a = 2 m/s² right.',
-          '选定一个物体，只画它受到的力。分别沿各轴求合力：ΣF = ma。4 kg 的小车受到向右 14 N 和向左 6 N 的力，合力向右 8 N，加速度向右 2 m/s²。'),
+          'Isolate one object and draw only forces acting on it. Sum forces along each axis: ΣF = ma. For a 4 kg cart with balanced vertical forces, take right as positive. Then ΣFₓ = 14 N − 6 N = 8 N and aₓ = 8 N / 4 kg = 2 m/s² to the right.',
+          '选定一个物体，只画它受到的力。分别沿各轴求合力：ΣF = ma。质量为 4 kg 的小车竖直方向受力平衡。取向右为正，ΣFₓ = 14 N − 6 N = 8 N，故 aₓ = 8 N / 4 kg = 2 m/s²，方向向右。'),
         point('pairs', 'Why don’t action and reaction cancel?', '作用力与反作用力为何不互相抵消？',
-          'The forces are simultaneous, equal in magnitude and opposite in direction, but act on different objects. Your foot pushes the ground backward; the ground pushes your foot forward. Only the latter belongs on your force diagram.',
-          '两力同时产生、大小相等、方向相反，但作用在不同物体上。脚向后蹬地，地面向前推脚。画人的受力图时，只画地面对人的力。')
+          'The forces are simultaneous, equal in magnitude and opposite in direction, but act on different objects. Your foot pushes the ground backward; the ground pushes your foot forward. Of this pair, only the ground’s push acts on you. Your diagram also includes other forces such as your weight.',
+          '两力同时产生、大小相等、方向相反，但作用在不同物体上。脚向后蹬地，地面向前推脚。这对力中只有地面对脚的推力作用在人身上。画人的受力图时还要画出重力等其他力。')
       ]),
       topic('contact', 'Contact Forces', '接触力', [
         point('normal', 'Normal force and tension', '支持力与绳的拉力',
@@ -75,8 +75,8 @@ export const physics = {
           'Static friction adjusts up to μₛN to prevent slipping. Sliding friction is approximately μₖN and opposes relative sliding. If the maximum static friction is 12 N, a 5 N horizontal push on a resting box needs only 5 N of friction.',
           '静摩擦力按需变化，最大值为 μₛN。滑动摩擦力约为 μₖN，方向与相对滑动方向相反。若最大静摩擦力为 12 N，用 5 N 水平推静止箱子时，静摩擦力只需 5 N。'),
         point('spring', 'Hooke’s law and spring stiffness', '胡克定律与弹簧劲度系数',
-          'Within the linear range, F = −kx. The minus sign means the spring pulls or pushes toward equilibrium. Stretch a 200 N/m spring by 0.030 m and the restoring force has magnitude 6.0 N.',
-          '在线性范围内，F = −kx。负号表示弹力指向平衡位置。把劲度系数为 200 N/m 的弹簧拉长 0.030 m，回复力大小为 6.0 N。')
+          'Within the linear range, F = −kx, where x is the signed change from the relaxed length. The spring force opposes that deformation. Stretch a 200 N/m spring by 0.030 m and the restoring force has magnitude 6.0 N.',
+          '在线性范围内，F = −kx，x 是相对原长的形变量，伸长为正，压缩为负。负号表示弹力与形变方向相反。把劲度系数为 200 N/m 的弹簧拉长 0.030 m，回复力大小为 6.0 N。')
       ])
     ]),
     unit('systems', '⚖️', 'Forces in Systems', '系统受力分析', [
@@ -99,7 +99,7 @@ export const physics = {
           'Pulling with force F at angle θ above level ground gives a forward component F cos θ. If vertical acceleration is zero, N = mg − F sin θ. Lifting slightly reduces the normal force and therefore sliding friction.',
           '沿与水平地面成 θ 角的方向向上拉，拉力 F 的前向分量为 F cos θ。竖直加速度为零时，N = mg − F sin θ。向上的分力会减小支持力，从而减小滑动摩擦力。'),
         point('machines', 'What does mechanical advantage measure?', '机械利益衡量什么？',
-          'Mechanical advantage = output force ÷ input force. A lever, ramp, wedge, pulley, screw or wheel and axle can trade distance for force. An ideal ramp 6 m long and 2 m high lets a 100 N pull balance a 300 N load. The pull travels three times as far as the load rises.',
+          'Mechanical advantage = output force ÷ input force. A lever, ramp, wedge, pulley, screw or wheel and axle can trade distance for force. On an ideal ramp 6 m long and 2 m high, a 100 N pull parallel to the ramp balances a 300 N load. The pull travels three times as far as the load rises.',
           '机械利益 = 输出力 ÷ 输入力。杠杆、斜面、楔子、滑轮、螺旋和轮轴都可以用距离换取力。理想斜面长 6 m、高 2 m，沿斜面用 100 N 的力就能平衡重 300 N 的物体，但拉动距离是提升高度的三倍。'),
         // https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/
         point('wedge', 'How can a wedge split a plank?', '楔子如何劈出木板？',
@@ -130,13 +130,13 @@ export const physics = {
           'Average power P = ΔE/Δt. One watt is one joule per second. Two students of equal mass climbing the same stairs gain equal gravitational potential energy. The one taking half as long develops twice the average lifting power.',
           '平均功率 P = ΔE/Δt，1 W = 1 J/s。质量相同的两名学生登上同一段楼梯，重力势能增加量相同。所用时间减半，克服重力做功的平均功率就加倍。'),
         point('heat', 'Specific heat capacity', '比热容',
-          'Without a change of phase, Q = mcΔT. Specific heat capacity c tells us the energy needed per kilogram per degree of temperature rise. Warming 0.50 kg of water by 10 °C takes about 0.50 × 4180 × 10 = 20,900 J.',
-          '物态不变时，Q = mcΔT。比热容 c 表示单位质量的物质升温一度所需的能量。要让 0.50 kg 水升温 10 °C，需吸收约 0.50 × 4180 × 10 = 20,900 J 的热量。'),
+          'Without a change of phase, Q = mcΔT. Specific heat capacity c tells us the energy needed per kilogram per degree of temperature rise. For water, c ≈ 4180 J/(kg·°C). Warming 0.50 kg of water by 10 °C takes about 0.50 × 4180 × 10 = 20,900 J.',
+          '物态不变时，Q = mcΔT。比热容 c 表示单位质量的物质升温一度所需的能量。水的比热容约为 4180 J/(kg·°C)。要让 0.50 kg 水升温 10 °C，需吸收约 0.50 × 4180 × 10 = 20,900 J 的热量。'),
         point('thermal', 'Predict a mixture’s final temperature', '如何预测混合后的平衡温度？',
           'Heat flows from hot to cold until temperatures match. In an insulated calorimeter the energy lost equals the energy gained. Mix equal masses of water at 60 °C and 20 °C: neglecting heat absorbed by the cup, both reach 40 °C. Different masses or materials require balancing the mcΔT terms.',
           '热量从高温物体传向低温物体，直到温度相同。在绝热量热计中，放出的热量等于吸收的热量。将等质量的 60 °C 和 20 °C 的水混合，忽略杯子吸热，最终温度为 40 °C。质量或材料不同时需用 mcΔT 列热平衡方程。'),
         point('efficiency', 'Efficiency and local energy choices', '效率与本地能源选择',
-          'Efficiency = useful output energy ÷ input energy × 100%. A turbine delivering 800 J of electrical energy from 1000 J of water energy is 80% efficient. Comparing BC energy projects also requires considering seasonal water flows, habitats and local First Nations’ knowledge and priorities.',
+          'Efficiency = useful output energy ÷ input energy × 100%. A turbine and generator delivering 800 J of electrical energy from 1000 J of water energy is 80% efficient. Comparing BC energy projects also requires considering seasonal water flows, habitats and local First Nations’ knowledge and priorities.',
           '效率 = 有用输出能量 ÷ 输入能量 × 100%。水轮发电系统把 1000 J 的水能转化为 800 J 的电能，效率为 80%。比较 BC 省的能源项目时，还应考虑季节性水流、栖息地以及当地原住民族的知识和关切。')
       ])
     ]),
@@ -163,8 +163,8 @@ export const physics = {
           'Parallel branches share a voltage. By Kirchhoff’s current law, current entering a junction equals current leaving it. For 6 Ω and 3 Ω across 12 V, branch currents are 2 A and 4 A. The total is 6 A, so equivalent resistance is 2 Ω. In general, 1/Rₑq = Σ(1/Rᵢ).',
           '并联各支路的电压相同。根据基尔霍夫电流定律，流入节点的电流总和等于流出的电流总和。6 Ω 与 3 Ω 并联接在 12 V 电源两端，支路电流为 2 A 和 4 A，总电流为 6 A，等效电阻为 2 Ω。一般有 1/R总 = Σ(1/Rᵢ)。'),
         point('electric-power', 'Electrical power and energy use', '电功率与用电量',
-          'For a DC device P = VI. For a resistor P = I²R = V²/R. Energy E = Pt. A 60 W lamp on for 5 h uses 300 Wh = 0.30 kWh. A kilowatt-hour measures energy, not power.',
-          '直流用电器的功率 P = VI。对电阻，P = I²R = V²/R。电能 E = Pt。一盏 60 W 的灯工作 5 h，耗电 300 Wh = 0.30 kWh。千瓦时是能量单位，不是功率单位。')
+          'For a DC device P = VI. For a resistor P = I²R = V²/R. At constant power, energy E = Pt. A 60 W lamp on for 5 h uses 300 Wh = 0.30 kWh. A kilowatt-hour measures energy, not power.',
+          '直流用电器的功率 P = VI。对电阻，P = I²R = V²/R。功率恒定时，电能 E = Pt。一盏 60 W 的灯工作 5 h，耗电 300 Wh = 0.30 kWh。千瓦时是能量单位，不是功率单位。')
       ])
     ]),
     unit('waves', '🌊', 'Waves', '波动', [
@@ -173,14 +173,14 @@ export const physics = {
           'A wave transfers energy without bulk transport of matter. On a rope the disturbance is perpendicular to the direction of travel (transverse). In a sound wave in air, particles vibrate parallel to travel (longitudinal), producing compressions and rarefactions.',
           '波传递能量，介质整体不随波迁移。绳波中质点的振动方向与波传播方向垂直，属于横波。空气中的声波使质点沿传播方向振动，出现密部与疏部，属于纵波。'),
         point('period', 'Amplitude, wavelength, period and frequency', '振幅、波长、周期与频率',
-          'Amplitude is maximum displacement from equilibrium. Wavelength λ is the distance between adjacent crests. Period T is time per cycle, and frequency f = 1/T counts cycles per second. A 0.020 s period gives 50 Hz.',
-          '振幅是偏离平衡位置的最大距离。波长 λ 是相邻两波峰间的距离。周期 T 是一次完整振动的时间，频率 f = 1/T 表示每秒振动次数。周期为 0.020 s 时，频率为 50 Hz。'),
+          'Amplitude is maximum displacement from equilibrium. Wavelength λ is the distance between successive points in phase, such as adjacent crests or adjacent compressions. Period T is time per cycle, and frequency f = 1/T counts cycles per second. A 0.020 s period gives 50 Hz.',
+          '振幅是偏离平衡位置的最大距离。波长 λ 是相邻两个同相位点之间的距离，如相邻两个波峰或相邻两个密部之间的距离。周期 T 是一次完整振动的时间，频率 f = 1/T 表示每秒振动次数。周期为 0.020 s 时，频率为 50 Hz。'),
         point('wavefront', 'Pulse, periodic wave or circular wave?', '脉冲、周期波与圆形波有何区别？',
           'A single disturbance creates a pulse, while repeated regular disturbances create a periodic wave. Wavefront shape is a separate property. A point touching still water produces circular ripples, whereas a straight bar can generate nearly straight wavefronts.',
           '一次扰动产生一个脉冲，有规律的重复扰动产生周期波。波面的形状是另一个特征。用一点轻触静水会产生圆形波纹，用直杆拍打水面可形成近似直线的波面。'),
         point('wave-speed', 'How are wave speed and wavelength related?', '波速与波长有什么关系？',
-          'A periodic wave travels one wavelength each period: v = λ/T = fλ. A 5 Hz wave with wavelength 0.80 m moves at 4.0 m/s. If speed stays fixed and frequency doubles, wavelength halves.',
-          '周期波每经过一个周期就传播一个波长，因此 v = λ/T = fλ。频率为 5 Hz、波长为 0.80 m 的波，波速为 4.0 m/s。波速不变时，频率加倍，波长减半。')
+          'A periodic wave travels one wavelength each period: v = λ/T = fλ. A 5.0 Hz wave with wavelength 0.80 m moves at 4.0 m/s. If speed stays fixed and frequency doubles, wavelength halves.',
+          '周期波每经过一个周期就传播一个波长，因此 v = λ/T = fλ。频率为 5.0 Hz、波长为 0.80 m 的波，波速为 4.0 m/s。波速不变时，频率加倍，波长减半。')
       ]),
       topic('behaviour', 'Wave Behaviour', '波的传播现象', [
         point('reflection', 'Reflection and transmission', '反射与透射',
@@ -208,7 +208,7 @@ export const physics = {
       ]),
       topic('resonance', 'Standing Waves & Resonance', '驻波与共振', [
         point('nodes', 'Nodes and antinodes', '波节与波腹',
-          'Two equal waves of the same frequency travelling in opposite directions can form a standing wave. Nodes never move; antinodes have maximum oscillation amplitude. Adjacent nodes are λ/2 apart. A node and its nearest antinode are λ/4 apart.',
+          'Two waves of equal amplitude and frequency travelling in opposite directions can form a standing wave. Nodes never move; antinodes have maximum oscillation amplitude. Adjacent nodes are λ/2 apart. A node and its nearest antinode are λ/4 apart.',
           '频率和振幅相同、传播方向相反的两列波可形成驻波。波节始终不动，波腹的振幅最大。相邻波节间距为 λ/2，波节与最近波腹的间距为 λ/4。'),
         point('harmonics', 'Which wavelengths fit a string or pipe?', '弦和空气柱允许哪些波长？',
           'A string fixed at both ends has nodes at both ends, so L = nλ/2 for n = 1, 2, 3, … . An ideal open pipe has displacement antinodes at both ends and the same wavelength rule. A pipe closed at one end fits odd multiples of λ/4.',
