@@ -96,7 +96,7 @@ const chemistry = {
             {
               "id": "kp11",
               "title": "Periodic Trends Explained",
-              "answer": "Effective nuclear charge (Zₑff) increases across period → pulls electrons closer. Shielding constant down group → outer electrons farther. Explains radius, IE, EN trends."
+              "answer": "Effective nuclear charge (Zₑff) increases across period → pulls electrons closer. Shielding increases down group (more inner shells) → outer electrons farther. Explains radius, IE, EN trends."
             }
           ]
         },
@@ -145,7 +145,7 @@ const chemistry = {
             {
               "id": "kp17",
               "title": "Avogadro's Number & Molar Mass",
-              "answer": "1 mole = 6.022 × 10²³ particles (atoms, molecules, formula units). Molar mass (g/mol) = atomic mass from periodic table. Converts between mass, moles, particles."
+              "answer": "1 mole = 6.022 × 10²³ particles (atoms, molecules, formula units). Molar mass (g/mol): for elements, equals atomic mass from periodic table; for compounds, sum of atomic masses (e.g., H₂O = 2×1.008 + 16.00 = 18.02 g/mol). Converts between mass, moles, particles."
             },
             {
               "id": "kp18",

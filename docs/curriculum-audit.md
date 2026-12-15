@@ -216,10 +216,20 @@ explanations.kp51 = ['酸碱平衡常数 (Kₐ, K_b, K_w)', '...'];
 
 ---
 
+## V1.1 Content Accuracy Fixes (from learning-research.md)
+
+| Issue | Status | Fix |
+|-------|--------|-----|
+| **kp11** Shielding discrepancy (EN: constant vs ZH: increases down group) | ✅ Fixed | Both now: "Shielding increases down group (more inner shells)" / "内层电子的屏蔽作用增强" |
+| **kp17** Molar mass = atomic mass shorthand | ✅ Fixed | Both now distinguish element vs compound, include H₂O example (18.02 g/mol) |
+
+---
+
 ## Next Steps
 
 1. ✅ **Complete** — Audit document created
-2. **Immediate** — Add kp47 (Polymers) and kp48 (Physical Property Trends) to Unit 7
-3. **Next** — Add kp49–kp51 to Unit 8 (Equilibrium)
-4. **Later** — Address P3/P4 gaps
-5. **Ongoing** — Teacher review of all content (flagged in research doc)
+2. ✅ **Complete** — Add kp47 (Polymers) and kp48 (Physical Property Trends) to Unit 7
+3. ✅ **Complete** — Fix kp11 shielding & kp17 molar mass accuracy
+4. **Next** — Add kp49–kp51 to Unit 8 (Equilibrium: Le Chatelier, ICE tables, Kₐ/K_b/K_w)
+5. **Later** — Address P3/P4 gaps (colligative properties, sig figs, green chem, etc.)
+6. **Ongoing** — Teacher review of all content (flagged in research doc)
