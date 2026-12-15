@@ -10,9 +10,9 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 
 | Course | Entry URL | Units | Topics | Key points | Progress key |
 |---|---|---:|---:|---:|---|
-| Chemistry 11 | `/` | 8 | 15 | 46 | `chem11-progress` |
+| Chemistry 11 | `/` | 8 | 15 | 48 | `chem11-progress` |
 | Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
-| **Total** | | **16** | **31** | **100** | |
+| **Total** | | **16** | **31** | **102** | |
 
 **Next-session handoff:** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. It includes the competitor review, content flags, proposed first experiment and student pilot. The inline Chemistry link prototype implements part of the map proposal. Graded practice and the pilot remain proposals.
 

@@ -352,6 +352,16 @@ const chemistry = {
               "id": "kp43",
               "title": "Common Organic Reactions",
               "answer": "Combustion (all organics). Addition (alkenes/alkynes: H₂, HX, X₂, H₂O). Substitution (alkanes + X₂/UV). Oxidation (1° alcohol → aldehyde → acid; 2° → ketone). Esterification (acid + alcohol ⇌ ester + H₂O)."
+            },
+            {
+              "id": "kp47",
+              "title": "Polymers: Addition & Condensation",
+              "answer": "Addition polymers: monomers with C=C (e.g., ethene → polyethene). No byproducts. Condensation polymers: monomers with two functional groups (e.g., diacid + diol → polyester + H₂O; diamine + diacid → polyamide + H₂O). Repeating unit = monomer minus byproduct. Biodegradable vs persistent plastics."
+            },
+            {
+              "id": "kp48",
+              "title": "Physical Property Trends in Organics",
+              "answer": "Boiling points: ↑ with chain length (more LDF), ↓ with branching (less surface area). H-bonding (alcohols, acids) → much higher bp than similar alkanes. Ethers (no H-bond donor) have lower bp than isomeric alcohols. Esters: polar but no H-bond donor → intermediate bp. Solubility: small alcohols/acids miscible in water; large ones limited by hydrocarbon chain."
             }
           ]
         }
