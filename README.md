@@ -20,6 +20,14 @@ Choose a course in the header. Chemistry opens by default. To start with Physics
 
 Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to close practice or return from a unit to the overview. The layout adapts to narrow screens and follows your device’s light or dark theme.
 
+### Chemistry 11: explore connections on the map
+
+Select **Chemical Bonding ↗** in the course overview. The map expands below the topic to show how intermolecular forces relate to boiling point, molecular polarity, solubility and functional groups. Select a phrase on a line to get a question. Explain it in your own words, then choose **Reveal explanation**. Select a related concept to follow it to another branch. **Collapse** or `Esc` closes the expansion.
+
+The ↗ marker appears on linked topics and key points. Use **Practice topic** or **Practice point** inside the expansion to rate your recall. Exploring links never changes a score. Unmarked items and Physics 11 keep the original practice behaviour.
+
+在化学课程概览中选择 **化学键 ↗**，即可在导图中展开相关概念。选择连线上的关系词查看问题，先尝试自己解释，再点击 **查看解析**。点击相关概念可继续探索。选择 **收起** 或按 `Esc` 返回。
+
 ### Progress and privacy
 
 The ring shows the percentage of the current course’s key points last rated **Knew it**. The reset button clears only the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them. There is no automatic review schedule or progress import/export interface.
@@ -36,7 +44,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js` and `physics.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
+No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
 
 ## 📁 Project Structure
 
@@ -48,6 +56,8 @@ mind-map-study/
 ├── i18n.js         # Language selection and localized UI helpers
 ├── course-zh.js    # Simplified Chinese chemistry text keyed by ID
 ├── physics.js      # Bilingual Physics 11 data
+├── inline-links.js # Inline Chemistry relationship questions and navigation
+├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
 ├── package.json    # Dev only: `serve` for local dev
 ├── netlify.toml    # Netlify headers, caching, security
