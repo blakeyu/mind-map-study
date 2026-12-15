@@ -14,7 +14,7 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
 | **Total** | | **16** | **31** | **102** | |
 
-**Next-session handoff:** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. It includes the competitor review, content flags, proposed first experiment and student pilot. The inline Chemistry link prototype implements part of the map proposal. Graded practice and the pilot remain proposals.
+**Next-session handoff:** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. It includes the competitor review, content flags, proposed first experiment and student pilot. The inline Chemistry link prototype implements part of the map proposal. Physics checked practice is implemented for `net` only. The student pilot remains a proposal.
 
 ## Quick commands
 
@@ -39,6 +39,7 @@ git diff --check  # whitespace checks for unstaged changes
 | `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
 | `course-zh.js` | Simplified Chinese Chemistry titles and explanations keyed by ID |
 | `chemistry-links.js` | Bilingual concept labels for 16 Chemistry point IDs and 18 directed links. Keep both endpoints valid. |
+| `force-check.js` | Four bilingual Newton’s second law checks, feedback and session-only outcomes. No progress writes. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server |
@@ -82,6 +83,7 @@ chem11-language     zh-Hans
 
 ### 3. Recall Mode (`#panel-recall`)
 - Pick a topic or shuffle all points. The shared `#practice` dialog shows one prompt at a time.
+- Physics only: `#start-force-check` opens `startForceCheck(dialog, card)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
 
 ---
@@ -105,6 +107,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Graph loads, nodes clickable, zoom/pan works
 - [ ] Sidebar expands/collapses, topics navigate to content
 - [ ] Recall: topic and shuffle → reveal → rate → retry missed points → verify counts in all views
+- [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
 - [ ] Progress persists after reload (localStorage)
 - [ ] Dark mode works (toggle OS theme)
 - [ ] Mobile: sidebar stacks, graph zoom works touch

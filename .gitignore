@@ -4,3 +4,6 @@ assets/
 .claude/
 .env
 .env.*
+
+# Local Netlify folder
+.netlify

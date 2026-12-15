@@ -2,7 +2,7 @@
 
 **Status:** Research and proposed next steps, not an approved release plan. Baseline: `a6fb559` on `main`. No student pilot has been run. This document summarizes the initial competitor and learning-science review; the sources below are starting points, not a new independent verification.
 
-**Decision to make next:** Should we prototype one bilingual, automatically checked practice sequence before expanding the map? The recommendation is yes, after reviewing the science content used in the prototype.
+**V1.2 prototype:** Physics 11 → Recall Mode → Start checked practice now offers four bilingual questions for `net`. Results are session-only. Next: have a teacher review the questions and try a student explanation task before expanding coverage.
 
 The map helps students find a topic. What we do not yet know is whether students can explain the connections, remember them a week later and use them to solve an unfamiliar problem. **A 100% progress ring currently means every point was last self-rated “Knew it.” It does not mean the student solved a single problem correctly.**
 
@@ -20,7 +20,7 @@ Try **Chemical Bonding ↗ → Intermolecular forces → Boiling point**. Observ
 4. Decide how to present self-ratings separately from checked answers. Keep the existing data readable. Do not silently reinterpret previous ratings as verified mastery.
 5. After the next session, record decisions, test results and remaining questions here. Update `README.md` and `AGENTS.md` when features actually ship.
 
-## Current product versus the learning goal
+## Baseline before checked practice
 
 The static app covers Chemistry 11 (8 units, 15 topics, 48 points) and Physics 11 (8 units, 16 topics, 54 points). Its strengths are ready-to-use BC-focused content, English and Simplified Chinese, no account requirement, and three views sharing one progress record per course.
 
@@ -48,7 +48,7 @@ The initial comparison used published feature descriptions, not paid-account tes
 - **Retrieval practice.** [Testing (Quizzing) Boosts Classroom Learning](https://pubmed.ncbi.nlm.nih.gov/33683913/) synthesized 222 studies involving 48,478 students. This supports testing students on what they can retrieve; it does not validate our current self-rating or any particular grading algorithm. Ask for an answer before showing the solution.
 - **Delayed review.** The RemNote example illustrates how to present a queue. The timing below is a design hypothesis, not an optimal schedule established by this review. Measure delayed recall before tuning it.
 
-## Proposed first experiment: Newton’s second law
+## V1.2 first experiment: Newton’s second law
 
 Use the existing `net` point and shared practice dialog. Keep ordinary self-recall available. A small sequence can test all three levels without introducing a new framework or service.
 
@@ -60,11 +60,15 @@ Use the existing `net` point and shared practice dialog. Keep ordinary self-reca
 
 **Interaction:** Ask for a number with `m/s²` beside the field and a separate direction choice. Offer an optional hint (“Rearrange ΣF = ma”). After submission, show `a = ΣF/m = 20 N / 5 kg = 4 m/s²`, pointing right. If a student enters 100, explain why multiplying force by mass does not give acceleration. If only the direction is wrong, explain that acceleration follows net force. Do not infer a misconception from every unrecognized input.
 
+**Implementation and verification:** `force-check.js` asks for an equation and a reason using single-choice questions, then requires a numeric magnitude and direction for two cart problems. A wrong answer gives a cue before the worked solution so the student can retry. The summary counts each question once: first try without a hint, first try with a hint, correct on retry (with or without hints), or solution viewed. There is no persistence, delayed assessment or mastery inference.
+
+An isolated Chrome check at 360 × 720 in both languages exercised all four outcomes, blank/invalid/negative input, missing direction, multiplication and direction feedback, both accepted decimal forms, the transfer problem, initial focus, returning to self-recall and unchanged ratings after navigation and reload. Full keyboard and screen-reader tests, teacher review and student reasoning checks remain open.
+
 **Acceptance checks for the prototype:**
 
-- [ ] Accept `4` and `4.0` with the correct direction. Reject blank or invalid input without grading it as a physics mistake.
-- [ ] Distinguish independent first attempts, hinted answers, retries and self-ratings. Never count revealing an answer as an independent success.
-- [ ] Offer a new transfer question: a 3 kg cart with forces of 15 N right and 6 N left. Expected: 3 m/s² right. Keep a separate unseen problem for delayed testing.
+- [x] Accept `4` and `4.0` with the correct direction. Reject blank or invalid input without grading it as a physics mistake.
+- [x] Distinguish independent first attempts, hinted answers, retries and self-ratings. Never count revealing an answer as an independent success.
+- [x] Offer a new transfer question: a 3 kg cart with forces of 15 N right and 6 N left. Expected: 3 m/s² right. Keep a separate unseen problem for delayed testing.
 - [ ] Exercise both languages, phone layout, keyboard navigation, focus and accessible feedback. Preserve existing Chemistry and Physics scores after reload and course switching.
 - [ ] Check that the student can explain *why* the result changes, not just repeat the numbers.
 
@@ -74,7 +78,7 @@ Use the existing `net` point and shared practice dialog. Keep ordinary self-reca
 
 **Verification:** In an isolated Chrome profile, all 31 topics completed reveal and rating in both languages (204 card reveals). The check matched Chinese answers to the translation data and checked bilingual link fields and endpoints. This tests delivery, not science accuracy or learning outcomes.
 
-**Before the pilot:** Get human review of both languages, the curriculum gaps and proposed scoring. For the transfer problem, use “A 3 kg cart experiences 15 N right and 6 N left with balanced vertical forces. Find its acceleration.” / “质量为 3 kg 的小车竖直方向受力平衡，水平方向受到向右 15 N 和向左 6 N 的力。求加速度。” Accept 3 m/s² right / 向右 3 m/s² because (15 − 6) N / 3 kg = 3 m/s². Do not confuse this with the 5 kg prototype or 4 kg recall card. No automatic grading has shipped.
+**Before the pilot:** Get human review of both languages, the curriculum gaps and proposed scoring. For the transfer problem, use “A 3 kg cart experiences 15 N right and 6 N left with balanced vertical forces. Find its acceleration.” / “质量为 3 kg 的小车竖直方向受力平衡，水平方向受到向右 15 N 和向左 6 N 的力。求加速度。” Accept 3 m/s² right / 向右 3 m/s² because (15 − 6) N / 3 kg = 3 m/s². Do not confuse this with the 5 kg prototype or 4 kg recall card. Automatic checks apply only to this separate prototype.
 
 ## Proposed roadmap, in order of priority
 

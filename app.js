@@ -409,6 +409,7 @@ const chemistry = {
 // ========================================
 
 import { t, title, answer, score, setupLanguage } from './i18n.js';
+import { startForceCheck } from './force-check.js';
 import { physics } from './physics.js';
 import { createMap } from './map.js';
 
@@ -711,6 +712,10 @@ function practice(items) {
   next();
 }
 
+if (COURSE_DATA === physics) {
+  byId('force-check').hidden = false;
+  byId('start-force-check').onclick = () => startForceCheck(dialog, card);
+}
 byId('close-card').onclick = () => dialog.close();
 byId('reset-btn').onclick = () => {
   if (!confirm(t(`Reset ${COURSE_DATA.course} progress? This cannot be undone.`, `确定要重置${COURSE_DATA.zh}的学习进度吗？此操作无法撤销。`))) return;
