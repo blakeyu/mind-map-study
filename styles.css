@@ -1723,3 +1723,32 @@ body {
   #practice { padding: 24px 16px; }
   #question { font-size: 1.25rem; }
 }
+
+#daily-review {
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  text-align: left;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+#daily-review h2 { font-size: 1.35rem; margin: 0; }
+.review-group { padding: 1rem 0; margin-bottom: .75rem; border-bottom: 1px solid var(--border); }
+.review-group h3 { font-size: 1rem; margin-bottom: .5rem; }
+.review-group dl { margin: .75rem 0; }
+.review-group dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem; }
+.review-group dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+#daily-review summary { color: var(--accent); cursor: pointer; }
+#daily-review p, #daily-review li, #daily-review dl, #daily-review summary { font-size: .9rem; }
+#daily-review p, #daily-review li { color: var(--text-secondary); margin-top: .5rem; }
+#daily-review ul { padding-left: 1rem; }
+#daily-review #review-warning:empty { display: none; }
+#due-count:empty { display: none; }
+#due-count {
+  background: var(--warning-light);
+  color: var(--warning-strong);
+  border-radius: 1rem;
+  padding: 0 .4rem;
+  font-size: .75rem;
+  line-height: 1.5;
+}

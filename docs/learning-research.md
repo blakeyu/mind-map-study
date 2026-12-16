@@ -2,7 +2,11 @@
 
 **Status:** Research and proposed next steps, not an approved release plan. Baseline: `a6fb559` on `main`. No student pilot has been run. This document summarizes the initial competitor and learning-science review; the sources below are starting points, not a new independent verification.
 
-**V1.2 prototype:** Physics 11 → Recall Mode → Start checked practice now offers four bilingual questions for `net`. Results are session-only. Next: have a teacher review the questions and try a student explanation task before expanding coverage.
+**V1.3 daily review prototype:** Both courses now offer due self-recall cards. Physics also schedules the four checked questions independently. Each item counts once per local day, with hints recorded when opened. Retention is measured on due returns after success, not on immediate retries. Undated ratings start with a baseline review. These intervals are hypotheses; repeated questions do not measure transfer to unseen problems. Teacher review and the student pilot remain open.
+
+**V1.3 verification:** Nine Node tests cover scheduling and saved records. An isolated Chrome check exercised undated Chemistry ratings, same-day retries, language switching, hint then Escape and restart, a simulated next day, and resetting Physics without losing Chemistry progress. The checked score was 1/4 independent, three questions returned the next day, and the Physics self-rating ring remained at 0%.
+
+**V1.2 prototype:** Physics 11 → Recall Mode → Start checked practice now offers four bilingual questions for `net`. Results were session-only in V1.2. Next: have a teacher review the questions and try a student explanation task before expanding coverage.
 
 The map helps students find a topic. What we do not yet know is whether students can explain the connections, remember them a week later and use them to solve an unfamiliar problem. **A 100% progress ring currently means every point was last self-rated “Knew it.” It does not mean the student solved a single problem correctly.**
 
@@ -60,7 +64,7 @@ Use the existing `net` point and shared practice dialog. Keep ordinary self-reca
 
 **Interaction:** Ask for a number with `m/s²` beside the field and a separate direction choice. Offer an optional hint (“Rearrange ΣF = ma”). After submission, show `a = ΣF/m = 20 N / 5 kg = 4 m/s²`, pointing right. If a student enters 100, explain why multiplying force by mass does not give acceleration. If only the direction is wrong, explain that acceleration follows net force. Do not infer a misconception from every unrecognized input.
 
-**Implementation and verification:** `force-check.js` asks for an equation and a reason using single-choice questions, then requires a numeric magnitude and direction for two cart problems. A wrong answer gives a cue before the worked solution so the student can retry. The summary counts each question once: first try without a hint, first try with a hint, correct on retry (with or without hints), or solution viewed. There is no persistence, delayed assessment or mastery inference.
+**Implementation and verification:** `force-check.js` asks for an equation and a reason using single-choice questions, then requires a numeric magnitude and direction for two cart problems. A wrong answer gives a cue before the worked solution so the student can retry. The summary counts each question once: first try without a hint, first try with a hint, correct on retry (with or without hints), or solution viewed. V1.2 did not persist results or infer mastery.
 
 An isolated Chrome check at 360 × 720 in both languages exercised all four outcomes, blank/invalid/negative input, missing direction, multiplication and direction feedback, both accepted decimal forms, the transfer problem, initial focus, returning to self-recall and unchanged ratings after navigation and reload. Full keyboard and screen-reader tests, teacher review and student reasoning checks remain open.
 

@@ -409,7 +409,8 @@ const chemistry = {
 // ========================================
 
 import { t, title, answer, score, setupLanguage } from './i18n.js';
-import { startForceCheck } from './force-check.js';
+import { dayLabel, localDay, readReviews, record, reviewQueue } from './review.js';
+import { forceQuestions, startForceCheck } from './force-check.js';
 import { physics } from './physics.js';
 import { createMap } from './map.js';
 
@@ -634,6 +635,108 @@ function showWelcome() {
 const known = items => items.filter(p => state.progress[p.id] === 'known').length;
 const dialog = byId('practice');
 const card = byId('card-body');
+const reviewKey = `${COURSE_DATA.progressKey}-review-v1`;
+let reviewWarning = false;
+let reviews = readReviews(null);
+function loadReviews() {
+  try {
+    reviews = readReviews(localStorage.getItem(reviewKey));
+  } catch {
+    reviewWarning = true;
+  }
+}
+
+function saveReviews() {
+  try {
+    localStorage.setItem(reviewKey, JSON.stringify(reviews));
+    reviewWarning = false;
+  } catch {
+    reviewWarning = true;
+  }
+}
+
+function recordReview(mode, id, outcome) {
+  const records = reviews[mode];
+  records[id] = record(records[id], outcome);
+  saveReviews();
+}
+
+function checkedPractice(items) {
+  startForceCheck(dialog, card, items, (id, outcome) => {
+    recordReview('checked', id, outcome);
+    renderReviews();
+  });
+}
+
+function renderReviews() {
+  const today = localDay();
+  const date = day => dayLabel(day, document.documentElement.lang);
+  const queues = byId('review-queues');
+  let dueCount = 0;
+  const reasons = new Map([
+    ['unknown', t('Needs review', '待复习')], ['miss', t('Missed', '答错')],
+    ['hinted', t('Used a hint', '使用了提示')], ['retry', t('Retried', '重试后答对')],
+    ['shown', t('Viewed solution', '查看了解析')], ['known', t('Rated known', '自评记得')],
+    ['first', t('Correct without help', '独立答对')]
+  ]);
+  function section(mode, items, ratings, start) {
+    const records = reviews[mode];
+    const { scheduled, due, upcoming, attempts, successes, returns, retained } = reviewQueue(items, records, ratings, today);
+    const self = mode === 'recall';
+    const name = self ? t('Self-recall', '自评回忆') : t('Checked · Newton’s second law', '自动批改 · 牛顿第二定律');
+    const measure = self ? t('Rated “Knew it”', '自评记得') : t('Correct without help', '首次独立答对');
+    const later = self ? t('Self-rated retention', '自评保持情况') : t('Checked retention', '独立答对保持情况');
+    const empty = self ? t('Rate a topic to schedule reviews.', '练习主题并自评后即可安排复习。') : t('Start checked practice below to schedule reviews.', '完成下方自动批改练习后即可安排复习。');
+    dueCount += due.length;
+    const row = document.createElement('section');
+    row.className = 'review-group';
+    row.innerHTML = `<h3>${name}</h3>
+      ${due.length ? `<button class="btn btn-primary">${self ? t('Review cards', '复习卡片') : t('Review questions', '复习习题')} · ${due.length} ${t('due', '项到期')}</button>` :
+        `<p>${upcoming === Infinity ? empty : t(`All caught up · Next review ${date(upcoming)}`, `已完成 · 下次复习：${date(upcoming)}`)}</p>`}
+      ${scheduled.length ? `<dl>
+        <div><dt>${measure}</dt><dd>${attempts ? `${successes} / ${attempts}` : '—'}</dd></div>
+        <div><dt>${later}</dt><dd>${returns ? `${retained} / ${returns}` : t('Not tested yet', '尚未复测')}</dd></div>
+      </dl><details><summary>${t('Review schedule', '复习安排')}</summary><ul></ul></details>` : ''}`;
+    if (due.length) row.querySelector('button').onclick = () => {
+      // Answering can remove the launching button from the queue.
+      dialog.addEventListener('close', () => byId('review-title').focus(), { once: true });
+      start(due);
+    };
+    for (const item of scheduled) {
+      const entry = records[item.id];
+      const when = !entry || entry.due <= today ? t('Due now', '已到期') : date(entry.due);
+      const reason = entry ? reasons.get(entry.outcome) : t('Earlier rating without a date', '以前的自评没有日期');
+      const li = document.createElement('li');
+      li.textContent = `${self ? title(item) : item.level} · ${when} · ${reason}`;
+      row.querySelector('ul').append(li);
+    }
+    queues.append(row);
+  }
+  queues.replaceChildren();
+  section('recall', points, state.progress, practice);
+  if (COURSE_DATA === physics) section('checked', forceQuestions(), {}, checkedPractice);
+  byId('due-count').textContent = dueCount || '';
+  byId('due-count').title = t('Reviews due', '到期复习');
+  byId('review-warning').textContent = reviewWarning ? t('Review data may not be saved in this browser.', '此浏览器可能无法保存复习数据。') : '';
+}
+
+// Keep an open tab current across local midnight, including after sleep.
+let midnightTimer;
+let displayedDay;
+function refreshDay() {
+  clearTimeout(midnightTimer);
+  if (displayedDay !== localDay()) {
+    displayedDay = localDay();
+    renderReviews();
+  }
+  const midnight = new Date();
+  midnight.setHours(24, 0, 0, 0);
+  midnightTimer = setTimeout(refreshDay, midnight - Date.now() + 100);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshDay();
+});
+
 function renderCourse() {
   const name = t(COURSE_DATA.course, COURSE_DATA.zh);
   document.title = t(`${name} Mind Map Study Tool (BC)`, `BC 省${name}思维导图`);
@@ -645,6 +748,7 @@ byId('stat-branches').textContent = COURSE_DATA.branches.length;
 byId('stat-topics').textContent = topics.length;
 byId('stat-keypoints').textContent = points.length;
 loadProgress();
+loadReviews();
 renderCourse();
 setupLanguage(() => {
   renderCourse();
@@ -672,6 +776,7 @@ function updateProgress() {
     byId(`score-${topic.id}`).textContent = `${known(topic.keyPoints)}/${topic.keyPoints.length}`;
   });
   map.refresh();
+  renderReviews();
 }
 
 // The map and Recall tab share a session. Saved scores never expose the answer.
@@ -695,10 +800,11 @@ function practice(items) {
       card.querySelector('button').onclick = () => {
         card.querySelector('p').textContent = answer(point);
         card.querySelector('.card-actions').innerHTML = `<button class="btn btn-secondary" data-score="unknown">${t('Needs review', '待复习')}</button>
-          <button class="btn btn-primary" data-score="known">${t('Knew it', '已掌握')}</button>`;
+          <button class="btn btn-primary" data-score="known">${t('Knew it', '记得')}</button>`;
         card.querySelectorAll('[data-score]').forEach(btn => btn.onclick = () => {
           state.progress[point.id] = btn.dataset.score;
           if (btn.dataset.score === 'unknown') missed.push(point);
+          recordReview('recall', point.id, btn.dataset.score);
           saveProgress();
           updateProgress();
           index++;
@@ -714,12 +820,14 @@ function practice(items) {
 
 if (COURSE_DATA === physics) {
   byId('force-check').hidden = false;
-  byId('start-force-check').onclick = () => startForceCheck(dialog, card);
+  byId('start-force-check').onclick = () => checkedPractice(forceQuestions());
 }
 byId('close-card').onclick = () => dialog.close();
 byId('reset-btn').onclick = () => {
-  if (!confirm(t(`Reset ${COURSE_DATA.course} progress? This cannot be undone.`, `确定要重置${COURSE_DATA.zh}的学习进度吗？此操作无法撤销。`))) return;
+  if (!confirm(t(`Reset ${COURSE_DATA.course} ratings, review schedule and performance? This cannot be undone.`, `确定要重置${COURSE_DATA.zh}的自评、复习安排和练习成绩吗？此操作无法撤销。`))) return;
   state.progress = {};
+  reviews = readReviews(null);
+  saveReviews();
   saveProgress();
   updateProgress();
 };
@@ -758,4 +866,5 @@ document.addEventListener('keydown', e => {
   else elements.detailBackBtn.click();
 });
 updateProgress();
+refreshDay();
 document.querySelector('.nav-branch-header').click();

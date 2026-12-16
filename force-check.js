@@ -1,10 +1,10 @@
 import { t } from './i18n.js';
 
 // Build on demand so a language change before starting also translates the questions.
-function questions() {
+export function forceQuestions() {
   return [
     {
-      level: t('Recall', '回忆'),
+      id: 'net-equation', level: t('Recall', '回忆'),
       prompt: t('Which equation relates net force, mass and acceleration?', '合力、质量与加速度的关系式是什么？'),
       choices: ['ΣF = m/a', 'ΣF = ma', 'ΣF = a/m'],
       correct: 1,
@@ -13,7 +13,7 @@ function questions() {
       solution: t('ΣF = ma. Add all the forces on one object as vectors. A single applied force may not be the net force.', 'ΣF = ma。把同一物体所受的各个力按矢量相加。某一个外力不一定等于合力。')
     },
     {
-      level: t('Explain', '理解'),
+      id: 'net-mass', level: t('Explain', '理解'),
       prompt: t('The same nonzero net force acts on twice the mass. What happens to the acceleration, and why?', '合力不变且不为零，质量加倍。加速度如何变化？为什么？'),
       choices: [t('It doubles because mass doubles.', '质量加倍，加速度也加倍。'),
         t('It stays the same because the force is unchanged.', '合力不变，加速度也不变。'),
@@ -24,7 +24,7 @@ function questions() {
       solution: t('a = ΣF/m. Doubling the denominator gives ΣF/(2m) = a/2. Direction stays the same.', 'a = ΣF/m。分母加倍后，ΣF/(2m) = a/2。加速度大小减半，方向不变。')
     },
     {
-      level: t('Apply', '应用'),
+      id: 'net-cart', level: t('Apply', '应用'),
       prompt: t('A 5 kg cart experiences a net force of 20 N to the right. Find its acceleration.', '质量为 5 kg 的小车受到向右 20 N 的合力。求加速度。'),
       magnitude: 4,
       hint: t('Rearrange ΣF = ma to isolate a.', '将 ΣF = ma 变形，解出 a。'),
@@ -32,7 +32,7 @@ function questions() {
       solution: t('a = ΣF/m = 20 N / 5 kg = 4 m/s² to the right, in the direction of the net force.', 'a = ΣF/m = 20 N / 5 kg = 4 m/s²，方向与合力相同，向右。')
     },
     {
-      level: t('Transfer', '迁移'),
+      id: 'net-opposing', level: t('Transfer', '迁移'),
       prompt: t('A 3 kg cart experiences 15 N right and 6 N left. Vertical forces balance. Find its acceleration.', '质量为 3 kg 的小车竖直方向受力平衡，水平方向受到向右 15 N 和向左 6 N 的力。求加速度。'),
       magnitude: 3,
       hint: t('Take right as positive. Find the net force first.', '取向右为正，先求合力。'),
@@ -54,8 +54,7 @@ function check(q, form) {
   return q.feedback;
 }
 
-export function startForceCheck(dialog, card) {
-  const items = questions();
+export function startForceCheck(dialog, card, items, onResult) {
   const labels = {
     first: t('Correct on first try without a hint', '首次独立答对'),
     hinted: t('Correct on first try with a hint', '首次借助提示答对'),
@@ -97,6 +96,8 @@ export function startForceCheck(dialog, card) {
     const hint = find('#hint');
     hint.onclick = () => {
       hinted = true;
+      // Leaving after reading the hint must not earn independent credit on restart.
+      if (!retry) onResult(q.id, 'hinted');
       find('#force-hint').textContent = q.hint;
       hint.disabled = true;
       find('input').focus();
@@ -104,6 +105,7 @@ export function startForceCheck(dialog, card) {
 
     function finish(outcome) {
       results.push(outcome);
+      onResult(q.id, outcome);
       form.innerHTML = `<strong>${labels[outcome]}</strong><p>${q.solution}</p>
         <div class="card-actions"><button type="button" class="btn btn-primary">${results.length === items.length ? t('See results', '查看结果') : t('Next question', '下一题')}</button></div>`;
       form.onsubmit = null;
@@ -118,6 +120,8 @@ export function startForceCheck(dialog, card) {
       if (!message) return finish(retry ? 'retry' : hinted ? 'hinted' : 'first');
       feedback.textContent = message;
       if (!retry) {
+        // Closing after feedback must not turn a miss into a fresh independent try.
+        onResult(q.id, 'miss');
         retry = true;
         find('[type=submit]').textContent = t('Try again', '重试');
         const reveal = document.createElement('button');

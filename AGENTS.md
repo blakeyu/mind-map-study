@@ -26,7 +26,7 @@ npm run dev       # http://localhost:3000/
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-`npm test` and `npm run build` are placeholders, not verification. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+`npm test` runs the Node review tests. `npm run build` is a placeholder. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -39,7 +39,8 @@ git diff --check  # whitespace checks for unstaged changes
 | `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
 | `course-zh.js` | Simplified Chinese Chemistry titles and explanations keyed by ID |
 | `chemistry-links.js` | Bilingual concept labels for 16 Chemistry point IDs and 18 directed links. Keep both endpoints valid. |
-| `force-check.js` | Four bilingual Newton’s second law checks, feedback and session-only outcomes. No progress writes. |
+| `force-check.js` | Four bilingual Newton’s second law checks, feedback and outcome callbacks. Never changes self-ratings. |
+| `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server |
@@ -54,7 +55,7 @@ git diff --check  # whitespace checks for unstaged changes
 
 - `app.js` selects `COURSE_DATA` from `[chemistry, physics]` using the `course` query parameter. Missing or unrecognized IDs fall back to Chemistry. The `#course` change handler navigates to a new URL, removing `course` for Chemistry. `pageshow` restores the selector on history navigation.
 - `topics` and `points` are flattened from the selected course. Counts, headings, map nodes, recall queues and reset prompts must use that course, not fixed totals. `createMap(COURSE_DATA, state, practice)` receives the full course object.
-- `state.currentBranch`, `currentTopic` and `currentKeyPoint` track list navigation. Only ratings and language are persisted in localStorage. Do not rename the keys in the table above or the shared language key.
+- `state.currentBranch`, `currentTopic` and `currentKeyPoint` track list navigation. Ratings, language and review records are persisted in localStorage. Do not rename the keys in the table above or the shared language key.
 
 ### Storage and localization
 
@@ -67,6 +68,8 @@ chem11-language     zh-Hans
 ```
 
 `known` means **Knew it**, `unknown` means **Needs review**. `saveProgress()` writes to `COURSE_DATA.progressKey`; `updateProgress()` refreshes the ring, list, recall scores and map. Reset must only clear the active course. The retry queue is local to a practice session.
+
+`app.js` stores schedules and counters under `${COURSE_DATA.progressKey}-review-v1`, split into `recall` by point ID and `checked` by stable question ID. Keep these IDs stable across languages. Undated ratings are due without history. Only the first attempt per local day contributes to scores; later misses can shorten the interval. Reset clears both records for the active course.
 
 `i18n.js` shares `chem11-language` (`en` or `zh-Hans`, default English) across both courses. Use `t(en, zh)` for dynamic UI strings and `title(item)` / `answer(point)` for content. Static text uses `data-zh` on text-only elements; use `data-zh-label` and `data-zh-title` for accessible names and tooltips. The language callback rerenders course headings, open details, recall topics and map labels.
 
@@ -83,7 +86,7 @@ chem11-language     zh-Hans
 
 ### 3. Recall Mode (`#panel-recall`)
 - Pick a topic or shuffle all points. The shared `#practice` dialog shows one prompt at a time.
-- Physics only: `#start-force-check` opens `startForceCheck(dialog, card)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
+- Physics only: `#start-force-check` opens `startForceCheck(dialog, card, items, onResult)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
 
 ---
@@ -108,6 +111,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Sidebar expands/collapses, topics navigate to content
 - [ ] Recall: topic and shuffle → reveal → rate → retry missed points → verify counts in all views
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
+- [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)
 - [ ] Dark mode works (toggle OS theme)
 - [ ] Mobile: sidebar stacks, graph zoom works touch
@@ -124,7 +128,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 
 | Issue | Priority |
 |-------|----------|
-| No spaced repetition scheduler | High (v2) |
+| Validate review intervals with students | High (v2) |
 | No export/import progress UI | Medium |
 | Teacher review flags on content | Low |
 

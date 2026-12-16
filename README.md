@@ -24,7 +24,16 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 
 Choose **Physics 11 → Recall Mode → Start checked practice** (物理 → 回忆练习 → 开始答题). Four questions cover Newton’s second law, the effect of doubling mass, acceleration from net force, and combining opposing forces. Enter a nonnegative magnitude in m/s² and choose a direction for the cart problems.
 
-Use **Hint** for a cue. After an incorrect answer, try again or show the worked solution. The summary separates unassisted first-try answers, hinted first-try answers, successful retries and revealed solutions. Results disappear when you close the session and never change the progress ring.
+Use **Hint** for a cue. After an incorrect answer, try again or show the worked solution. The summary separates unassisted first-try answers, hinted first-try answers, successful retries and revealed solutions. The summary is session-only. Daily review saves performance counts and scheduling information, not your typed answers. Checked practice never changes the progress ring.
+
+### Daily review · 每日复习
+
+Open **Recall Mode → Daily review** to practise due items, oldest first. **Review schedule** shows why and when each item returns. Previous ratings without dates appear as due without contributing to performance scores. You can still practise any topic manually.
+
+- Misses, hints, retries and viewed solutions bring the item back tomorrow. A successful self-rating or independent checked answer starts a three-day interval. Success on due dates increases the interval to 7, 14, then 30 days. Early successes don’t advance it.
+- Each item contributes one first attempt per local day, even if you retry. Opening a hint counts as assisted practice. Retention counts only due reviews following a success, separately for self-ratings and checked answers. These scores do not establish mastery.
+
+在 **回忆练习 → 每日复习** 中查看到期项目和复习安排。答错、使用提示、重试或查看解析后，第二天再练。成功后按 3、7、14、30 天的间隔复习。每天每题只统计首次尝试，自评和自动批改分别计算。
 
 ### Chemistry 11: explore connections on the map
 
@@ -36,13 +45,14 @@ The ↗ marker appears on linked topics and key points. Use **Practice topic** o
 
 ### Progress and privacy
 
-The ring shows the percentage of the current course’s key points last rated **Knew it**. The reset button clears only the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them. There is no automatic review schedule or progress import/export interface.
+The ring shows the percentage of the current course’s key points last rated **Knew it**. The reset button clears ratings, schedules and performance only for the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them. There is no progress import/export interface.
 
 ## 🚀 Quick Start (Local)
 
 ```bash
 cd mind-map-study
-npm install          # one-time setup
+npm ci               # one-time setup
+npm test             # scheduler and storage tests
 npm run dev          # starts http://localhost:3000
 ```
 
@@ -50,7 +60,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
+No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
 
 ## 📁 Project Structure
 
@@ -62,6 +72,7 @@ mind-map-study/
 ├── i18n.js         # Language selection and localized UI helpers
 ├── course-zh.js    # Simplified Chinese chemistry text keyed by ID
 ├── physics.js      # Bilingual Physics 11 data
+├── review.js       # Local-day scheduling, performance and saved record validation
 ├── force-check.js  # Physics checked practice and session feedback
 ├── inline-links.js # Inline Chemistry relationship questions and navigation
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
