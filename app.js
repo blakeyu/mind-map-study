@@ -411,6 +411,7 @@ const chemistry = {
 import { t, title, answer, score, setupLanguage } from './i18n.js';
 import { dayLabel, localDay, readReviews, record, reviewQueue } from './review.js';
 import { forceQuestions, startForceCheck } from './force-check.js';
+import { startRebuild } from './rebuild.js';
 import { physics } from './physics.js';
 import { createMap } from './map.js';
 
@@ -822,6 +823,9 @@ if (COURSE_DATA === physics) {
   byId('force-check').hidden = false;
   byId('start-force-check').onclick = () => checkedPractice(forceQuestions());
 }
+document.querySelectorAll('[data-rebuild]').forEach(button => {
+  button.onclick = () => startRebuild(dialog, card, COURSE_DATA.id);
+});
 byId('close-card').onclick = () => dialog.close();
 byId('reset-btn').onclick = () => {
   if (!confirm(t(`Reset ${COURSE_DATA.course} ratings, review schedule and performance? This cannot be undone.`, `确定要重置${COURSE_DATA.zh}的自评、复习安排和练习成绩吗？此操作无法撤销。`))) return;

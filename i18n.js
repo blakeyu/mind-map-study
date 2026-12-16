@@ -3,7 +3,7 @@ import { titles, explanations } from './course-zh.js';
 const key = 'chem11-language';
 let chinese = false;
 try {
-  chinese = localStorage.getItem(key) === 'zh-Hans';
+  chinese = typeof window !== 'undefined' && window.localStorage.getItem(key) === 'zh-Hans';
 } catch { /* Use English when storage is unavailable. */ }
 
 export const t = (en, zh) => chinese ? zh : en;

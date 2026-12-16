@@ -20,6 +20,14 @@ Choose a course in the header. Chemistry opens by default. To start with Physics
 
 Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to close practice or return from a unit to the overview. The layout adapts to narrow screens and follows your device’s light or dark theme.
 
+### Rebuild Map · 重建思维导图
+
+Choose **Rebuild Map** on the map or **Start rebuilding** in Recall Mode. Each course has three short paths: choose a missing concept, supply a relationship, then complete a longer path. Use the dropdowns with touch or keyboard and select **Check map**. After a mistake, retry the marked choices or select **Show map**.
+
+Explain the connection aloud before revealing the example. The session counts paths completed correctly on the first try, not spoken explanations. It does not change your ratings or review schedule.
+
+选择 **重建思维导图**，依次补全概念、关系和较长的路径。核对后可重试或查看完整路径。先口头解释，再查看解析。仅统计本次首次答对的路径，不改变自评或复习安排。
+
 ### Physics 11: checked practice
 
 Choose **Physics 11 → Recall Mode → Start checked practice** (物理 → 回忆练习 → 开始答题). Four questions cover Newton’s second law, the effect of doubling mass, acceleration from net force, and combining opposing forces. Enter a nonnegative magnitude in m/s² and choose a direction for the cart problems.
@@ -52,7 +60,7 @@ The ring shows the percentage of the current course’s key points last rated **
 ```bash
 cd mind-map-study
 npm ci               # one-time setup
-npm test             # scheduler and storage tests
+npm test             # review and rebuild tests
 npm run dev          # starts http://localhost:3000
 ```
 
@@ -60,7 +68,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
+No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `rebuild.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
 
 ## 📁 Project Structure
 
@@ -72,6 +80,7 @@ mind-map-study/
 ├── i18n.js         # Language selection and localized UI helpers
 ├── course-zh.js    # Simplified Chinese chemistry text keyed by ID
 ├── physics.js      # Bilingual Physics 11 data
+├── rebuild.js      # Bilingual concept path practice, session only
 ├── review.js       # Local-day scheduling, performance and saved record validation
 ├── force-check.js  # Physics checked practice and session feedback
 ├── inline-links.js # Inline Chemistry relationship questions and navigation

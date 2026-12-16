@@ -2,6 +2,10 @@
 
 **Status:** Research and proposed next steps, not an approved release plan. Baseline: `a6fb559` on `main`. No student pilot has been run. This document summarizes the initial competitor and learning-science review; the sources below are starting points, not a new independent verification.
 
+**V1.4 Rebuild Map prototype:** Three paths per course progress from one missing concept to a missing relationship and a longer path with three blanks. Chemistry reuses directed links, including polarity → intermolecular forces → boiling point. Physics connects velocity, acceleration and net force. Native dropdowns support keyboard and touch. The session reports first-try path matches only; spoken explanations are not graded or stored. This is guided reconstruction, not free-form mapping.
+
+**V1.4 verification:** Node tests check bilingual paths and distinct choices. Isolated Chrome checks covered both languages and courses at phone widths, retry, reveal, explanation, Escape and unchanged storage. Next, ask students to reconstruct a path without choices and explain a new example before expanding coverage.
+
 **V1.3 daily review prototype:** Both courses now offer due self-recall cards. Physics also schedules the four checked questions independently. Each item counts once per local day, with hints recorded when opened. Retention is measured on due returns after success, not on immediate retries. Undated ratings start with a baseline review. These intervals are hypotheses; repeated questions do not measure transfer to unseen problems. Teacher review and the student pilot remain open.
 
 **V1.3 verification:** Nine Node tests cover scheduling and saved records. An isolated Chrome check exercised undated Chemistry ratings, same-day retries, language switching, hint then Escape and restart, a simulated next day, and resetting Physics without losing Chemistry progress. The checked score was 1/4 independent, three questions returned the next day, and the Physics self-rating ring remained at 0%.
