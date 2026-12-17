@@ -146,7 +146,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 
 ## Deployment Notes
 
-`netlify.toml` runs `npm run build` and publishes `dist/`, which holds only the files in `scripts/build.mjs`. For a manual deployment, run the build and upload `dist/`. All responses use `max-age=0, must-revalidate` because filenames are unversioned; do not add long or immutable cache rules without versioned filenames. There is deliberately no `/*` fallback redirect, so missing files return 404. Verify both course URLs on the deployed origin, which has separate browser storage from localhost.
+`netlify.toml` runs `npm run build` and publishes `dist/`, which holds only the files in `scripts/build.mjs`. For a manual deployment, run the build and upload `dist/`. The build adds `?v=<content hash>` to the stylesheet, the script and every relative import in `dist/` (source files stay unstamped; `tests/build.test.mjs` checks it), so a release never mixes old and new modules. Keep imports in the form `from './x.js'` so the build can stamp them. All responses still use `max-age=0, must-revalidate`: `index.html` itself is unversioned. The first deployment sent year-long immutable headers, so a browser that cached that version needs one reload (Cmd+R); do not add long or immutable cache rules again. There is deliberately no `/*` fallback redirect, so missing files return 404. Verify both course URLs on the deployed origin, which has separate browser storage from localhost.
 
 ## Known Issues / TODOs
 

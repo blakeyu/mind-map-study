@@ -103,7 +103,7 @@ The ring shows the percentage of the current course’s key points last rated **
 cd mind-map-study
 npm ci               # one-time setup
 npm test             # review, exam, rebuild, vocabulary, formula, diagram and build list tests
-npm run build        # copy the runtime files into dist/
+npm run build        # copy the runtime files into dist/ with version stamps
 npm run dev          # starts http://localhost:3000
 ```
 
@@ -111,7 +111,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/` without changing them: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js` and `diagrams.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/`, adding a content-hash version (`?v=…`) to every stylesheet, script and import URL so browsers fetch each release in full: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js` and `diagrams.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
 Every response is revalidated (`max-age=0, must-revalidate`) because filenames are not versioned, so returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check both `/` and `/?course=physics` in a fresh browser profile and open **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
