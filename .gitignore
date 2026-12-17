@@ -7,3 +7,6 @@ assets/
 
 # Local Netlify folder
 .netlify
+
+# Build output
+dist/

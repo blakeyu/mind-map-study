@@ -6,7 +6,7 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 ## Recommended order
 
-1. **Now:** engineering fixes 1–3 in section 4 (about an hour, protects the live site).
+1. **Now:** engineering fixes 1–3 in section 4 (1–2 done in code on December 16, 2026; check after the next deploy).
 2. **Next:** progress export/import (section 2) and course content in separate data files (section 3).
 3. **Then:** more checked questions and a "Build a branch" mode (section 1).
 4. **In parallel:** teacher content review, then a small student pilot.
@@ -41,8 +41,11 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 ## 4. Engineering fixes (small, do first)
 
-1. [ ] **Stale code after deploys.** `netlify.toml` sends `max-age=31536000, immutable` for every file except `*.html`, but JS/CSS filenames never change. Use `max-age=0, must-revalidate` (or a short max-age) for `.js` and `.css`, or add version numbers to filenames.
-2. [ ] **Private files are published.** `publish = "."` serves `docs/`, `tests/`, `AGENTS.md` and `package.json`. Publish a dedicated folder or block those paths. Keep the README deployment list in step.
+1. [x] **Stale code after deploys.** `netlify.toml` sent `max-age=31536000, immutable` for every path. The HTML exception (`for = "*.html"`) never matched `/` or `/?course=physics`, so even the entry page could be cached for a year. **Fixed:** every response now uses `max-age=0, must-revalidate`. Browsers that already cached the old immutable files may keep them until their cache expires or is cleared; check a returning browser after the next deploy.
+2. [x] **Private files are published.** `publish = "."` served `docs/`, `tests/`, `AGENTS.md` and `package.json`. **Fixed:** `npm run build` (`scripts/build.mjs`) copies the runtime files into `dist/`, which Netlify publishes. `tests/build.test.mjs` checks the list against the files `index.html` loads.
 3. [ ] **Outdated files.** Remove or move `Chemistry 11 mind map (BC).md` (describes an early prototype with 46 points). Update `name` and `description` in `package.json`, which still say Chemistry only.
 4. [ ] **No browser tests.** Add a few Playwright tests based on the manual checklist in `AGENTS.md`: practice dialog, map, saving and reset, keyboard.
 5. [ ] **Tab keyboard support.** Add arrow-key navigation to the tab list (ARIA tabs pattern).
+6. [x] **Fallback redirect hid missing files.** A `/* → /index.html 200` rewrite returned the page as the body of any missing JS file. **Fixed:** removed; missing files return 404.
+7. [ ] **Exam grading requires exact equality.** `gradeExam` compares with `===`. Correct for today's whole and short decimal answers, but any future answer that needs rounding (for example 1/3) would mark reasonable answers wrong. Add a tolerance or significant-figures rule before adding such questions.
+8. [ ] **Small items.** The Physics checked review schedule lists `item.level` in English only. A corrupt `-review-v1` record is silently replaced on the next save (the warning shows until then).

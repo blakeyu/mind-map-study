@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-Read `app.js` first. This is a static BC Grade 11 study app with English and Simplified Chinese versions of the Mind Map, Topics List and Recall Mode. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or build step.
+Read `app.js` first. This is a static BC Grade 11 study app with English and Simplified Chinese versions of the Mind Map, Topics List and Recall Mode. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or compilation step; `npm run build` only copies runtime files.
 
 | Course | Entry URL | Units | Topics | Key points | Progress key |
 |---|---|---:|---:|---:|---|
@@ -24,10 +24,11 @@ Run from the repository root with Node.js and npm installed:
 npm ci            # install locked development dependencies
 npm test          # Node tests in tests/*.test.mjs
 npm run dev       # http://localhost:3000/
+npm run build     # copy runtime files into dist/ (Netlify publish folder)
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-The Node tests cover scheduling, exam answers, rebuild paths and vocabulary data, not browser interactions. Use the browser checklist below. `npm run build` is a placeholder. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data and the published file list, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -47,8 +48,9 @@ The Node tests cover scheduling, exam answers, rebuild paths and vocabulary data
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
-| `package.json` | Dev dependency only: `serve` for local server |
-| `netlify.toml` | Netlify headers, caching, security config |
+| `package.json` | Dev dependency only: `serve` for local server; `build` runs `scripts/build.mjs` |
+| `scripts/build.mjs` | Runtime file list. Copies it into `dist/`. Add every new runtime module here; `tests/build.test.mjs` enforces it. |
+| `netlify.toml` | Netlify build, `dist/` publish folder, revalidation caching and security headers |
 | `README.md` | User-facing docs |
 
 ---
@@ -105,7 +107,7 @@ chem11-language     zh-Hans
 - **Physics:** Edit `physics.branches` in `physics.js` using `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`. Both languages live together. Missing translations fall back to English, so check Chinese content explicitly.
 - Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. Use a short vocabulary cue, not a worked answer.
 - Keep IDs unique and stable. Never reuse a saved point ID for a different concept. Use trusted plain text, not external HTML; several renderers use `innerHTML`.
-- When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update counts in `README.md` and `AGENTS.md` after content changes. When adding a runtime module, update the README deployment list and project tree.
+- When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update counts in `README.md` and `AGENTS.md` after content changes. When adding a runtime module, add it to `scripts/build.mjs` and update the README deployment list and project tree.
 - Style with CSS custom properties in `styles.css`. Preserve dark mode, reduced motion, keyboard focus and accessible names. Keep CSS self-contained.
 
 ## Testing Checklist
@@ -134,7 +136,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 
 ## Deployment Notes
 
-`netlify.toml` publishes the repository root with no compilation. For manual deployments use the runtime file list in `README.md`; `.gitignore` does not filter a manual folder upload. Netlify sets a long immutable cache rule for assets with unversioned filenames. Check for stale JS/CSS after deployment. Verify both course URLs on the deployed origin, which has separate browser storage from localhost.
+`netlify.toml` runs `npm run build` and publishes `dist/`, which holds only the files in `scripts/build.mjs`. For a manual deployment, run the build and upload `dist/`. All responses use `max-age=0, must-revalidate` because filenames are unversioned; do not add long or immutable cache rules without versioned filenames. There is deliberately no `/*` fallback redirect, so missing files return 404. Verify both course URLs on the deployed origin, which has separate browser storage from localhost.
 
 ## Known Issues / TODOs
 

@@ -5,7 +5,7 @@
   "description": "Interactive Chemistry 11 mind map study tool with active recall",
   "scripts": {
     "dev": "npx serve .",
-    "build": "echo 'Static site - no build needed'",
+    "build": "node scripts/build.mjs",
     "test": "node --test"
   },
   "keywords": ["education", "chemistry", "study-tool", "active-recall"],

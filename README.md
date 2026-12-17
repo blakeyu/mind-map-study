@@ -90,7 +90,8 @@ The ring shows the percentage of the current course’s key points last rated **
 ```bash
 cd mind-map-study
 npm ci               # one-time setup
-npm test             # review, exam, rebuild and vocabulary tests
+npm test             # review, exam, rebuild, vocabulary and build list tests
+npm run build        # copy the runtime files into dist/
 npm run dev          # starts http://localhost:3000
 ```
 
@@ -98,9 +99,9 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
+No backend is required. `npm run build` copies the runtime files into `dist/` without changing them: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
-After deployment, check both `/` and `/?course=physics` in a fresh browser profile. Open **Exam practice** and **Science in English** to confirm the new modules loaded. If a returning browser shows older content, check its cache: the Netlify configuration gives unversioned assets a long cache lifetime. The deployed site does not share progress with localhost.
+Every response is revalidated (`max-age=0, must-revalidate`) because filenames are not versioned, so returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check both `/` and `/?course=physics` in a fresh browser profile and open **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
 ## 📁 Project Structure
 
@@ -120,11 +121,12 @@ mind-map-study/
 ├── inline-links.js # Inline Chemistry relationship questions and navigation
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
+├── scripts/build.mjs # Runtime file list; copies it to dist/ for Netlify
 ├── tests/          # Node tests for scheduling, exams, vocabulary and map paths
 ├── docs/           # Curriculum audit, learning research, roadmap and improvement backlog
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
-├── package.json    # Local server and test commands
-├── netlify.toml    # Netlify headers, caching, security
+├── package.json    # Local server, test and build commands
+├── netlify.toml    # Netlify build, publish folder, caching and security headers
 └── README.md       # This file
 ```
 
