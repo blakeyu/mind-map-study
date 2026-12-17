@@ -7,7 +7,7 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 ## Recommended order
 
 1. **Done:** engineering fixes 1–3 in section 4 (December 16, 2026).
-2. **Next:** a Physics formula sheet (curriculum review first) so the Formulas tab works for both courses; progress export/import (section 2) and course content in separate data files (section 3).
+2. **Next:** Physics diagrams for the Formulas tab (the Physics sheet was added December 17, 2026); progress export/import (section 2) and course content in separate data files (section 3).
 3. **Then:** more checked questions and a "Build a branch" mode (section 1).
 4. **In parallel:** teacher content review, then a small student pilot.
 

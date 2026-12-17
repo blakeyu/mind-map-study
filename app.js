@@ -872,7 +872,7 @@ function openPoint(id) {
   showKeyPointDetail(id);
   elements.detailBackBtn.focus();
 }
-// The Formulas tab appears only for courses with a formula sheet (Chemistry for now).
+// The Formulas tab appears only for courses with a formula sheet.
 const hasFormulas = Boolean(formulas[COURSE_DATA.id]);
 function renderFormulas() {
   if (!hasFormulas) return;

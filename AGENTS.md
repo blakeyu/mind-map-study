@@ -11,10 +11,10 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Course | Entry URL | Units | Topics | Key points | Progress key |
 |---|---|---:|---:|---:|---|
 | Chemistry 11 | `/` | 8 | 15 | 52 | `chem11-progress` |
-| Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
-| **Total** | | **16** | **31** | **106** | |
+| Physics 11 | `/?course=physics` | 8 | 16 | 55 | `physics11-progress` |
+| **Total** | | **16** | **31** | **107** | |
 
-**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and a Chemistry formula sheet. V1.7 added cards kp49–kp52 for gaps found in the [formula coverage review](docs/chemistry-formulas-review.md). The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
+**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and formula sheets for both courses (Chemistry diagrams only). V1.7 added cards kp49–kp52 and Physics `error` for gaps found in the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, and a Formulas tab for both courses. The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
 
 ## Quick commands
 
@@ -103,7 +103,7 @@ chem11-language     zh-Hans
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
 
 ### 4. Formulas (`#panel-formulas`)
-- Shown only when `formulas[COURSE_DATA.id]` exists (Chemistry for now). `renderFormulaPage()` fills the panel and reruns on language change. `/#formulas` opens it on load; switching tabs updates the hash with `history.replaceState`.
+- Shown when `formulas[COURSE_DATA.id]` exists (both courses). Group headings name the course; empty groups are skipped (Physics has no extension group). Diagrams are Chemistry-only so far. `renderFormulaPage()` fills the panel and reruns on language change. `/#formulas` opens it on load; switching tabs updates the hash with `history.replaceState`.
 - Self-tests and diagram fill-in tasks open in the shared `#practice` dialog; their **Back** buttons close it. **Study card** calls `openPoint(id)` to show the card in Topics List. Formula text is escaped, typed answers use `textContent`, and nothing writes storage.
 - Diagram SVGs use `-blank` ids in fill-in tasks so the page and dialog never share ids.
 - Print CSS uses `:has()`: an open dialog prints alone; with the Formulas tab selected, the whole page prints without the header or buttons; other views print normally.
@@ -133,7 +133,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
 - [ ] Exam practice: check required inputs, formula sheet, delayed scoring, changed numbers for misses only, no exam writes, and weak-card rating updates.
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
-- [ ] Formulas tab: hidden for Physics (and `#formulas` ignored), Recall link and `/#formulas` open it, three diagrams in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview from the tab and from another view, Escape, four tabs fit at 360 px in both languages, no storage changes.
+- [ ] Formulas tab: both courses (Physics 49/5 with no extension group or diagrams), Recall link and `/#formulas` open it, three diagrams in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview from the tab and from another view, Escape, four tabs fit at 360 px in both languages, no storage changes.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)

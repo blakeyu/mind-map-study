@@ -27,8 +27,11 @@ export const physics = {
           'Interpolation estimates between measurements. Extrapolation extends the model beyond the measured range. Predicting a train’s position after the last reading is less reliable because the train might start braking.',
           '内插是在测量范围内估算，外推是把模型延伸到测量范围之外。用最后一次记录预测火车之后的位置风险较大，因为火车可能开始制动。'),
         point('area', 'Interpret signed area under a graph', '如何理解图像下的有向面积？',
-          'Check the graph’s meaning as well as the units. Areas below the time axis count as negative. On a velocity–time graph, (m/s) × s gives metres of displacement. Three seconds at +2 m/s then two at −2 m/s gives +2 m displacement but 10 m distance.',
-          '既要看图像的物理意义，也要看单位。时间轴下方的面积记为负。速度–时间图中，(m/s) × s 得到位移的单位米。以 +2 m/s 运动 3 s，再以 −2 m/s 运动 2 s，位移为 +2 m，路程为 10 m。')
+          'Check the graph’s meaning as well as the units. Areas below the time axis count as negative. On a velocity–time graph, (m/s) × s gives metres of displacement. Three seconds at +2 m/s then two at −2 m/s gives +2 m displacement but 10 m distance. On a force–displacement graph, N × m gives joules of work: a constant 20 N over 3 m is 60 J.',
+          '既要看图像的物理意义，也要看单位。时间轴下方的面积记为负。速度–时间图中，(m/s) × s 得到位移的单位米。以 +2 m/s 运动 3 s，再以 −2 m/s 运动 2 s，位移为 +2 m，路程为 10 m。力–位移图中，N × m 得到功的单位焦耳：恒力 20 N 作用 3 m，做功 60 J。'),
+        point('error', 'Percent error, percent difference and significant figures', '百分误差、百分差与有效数字',
+          'Percent error compares a result with an accepted value: |experimental − accepted| / accepted × 100%. Measuring g = 9.6 m/s² against 9.81 m/s² gives about 2.1% error. Percent difference compares two measurements: |a − b| / ((a + b)/2) × 100%. Random errors scatter results; systematic errors shift them all one way. When multiplying or dividing, keep the fewest significant figures; when adding or subtracting, the fewest decimal places. Report a slope with units and suitable significant figures.',
+          '百分误差把结果与公认值比较：|实验值 − 公认值| ÷ 公认值 × 100%。测得 g = 9.6 m/s²，公认值为 9.81 m/s²，误差约为 2.1%。百分差比较两个测量值：|a − b| ÷ ((a + b)/2) × 100%。随机误差使结果分散，系统误差使结果整体偏向一边。乘除时保留最少的有效数字位数，加减时保留最少的小数位数。报告斜率时要写单位，并保留合适的有效数字。')
       ])
     ]),
     unit('motion', '🚲', 'Motion', '运动学', [

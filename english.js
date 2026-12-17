@@ -63,6 +63,7 @@ export const vocabulary = {
     slope: ['Slope', '斜率'],
     estimate: ['Extrapolation', '外推'],
     area: ['Signed area', '有向面积'],
+    error: ['Percent error', '百分误差'],
     uniform: ['Constant velocity', '恒定速度'],
     acceleration: ['Acceleration', '加速度'],
     kinematics: ['Kinematics', '运动学'],

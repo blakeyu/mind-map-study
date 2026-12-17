@@ -32,3 +32,35 @@ test('formulas beyond Chemistry 11 stay out of the core section', () => {
   const extension = items.filter(item => item.level === 'extension').map(item => item.id);
   for (const id of ['combined-gas', 'ideal-gas', 'calorimetry', 'ph', 'kc', 'hess']) assert.ok(extension.includes(id), id);
 });
+
+// Physics: docs/physics-formulas-review.md.
+import { physics } from '../physics.js';
+const physicsItems = formulas.physics;
+const physicsIds = new Set(physics.branches.flatMap(b => b.topics.flatMap(t => t.keyPoints.map(p => p.id))));
+
+test('every Physics formula links to a Physics card and has both languages', () => {
+  assert.equal(new Set(physicsItems.map(item => item.id)).size, physicsItems.length);
+  for (const item of physicsItems) {
+    assert.ok(physicsIds.has(item.point), `${item.id} → ${item.point}`);
+    assert.ok(item.level in levels, item.id);
+    for (const key of pairs) {
+      const [en, zh] = item[key];
+      assert.match(en, /[a-z]/i, `${item.id}.${key} English`);
+      assert.match(zh, /\p{Script=Han}|[=×÷]/u, `${item.id}.${key} Chinese`);
+    }
+  }
+});
+
+test('Physics core section covers each BC Physics 11 quantitative requirement', () => {
+  const core = physicsItems.filter(item => item.level === 'core').map(item => item.id);
+  for (const id of ['components', 'resultant', 'slope', 'graph-area', 'acceleration', 'kin-v', 'kin-x', 'kin-vx',
+    'free-fall', 'horizontal-launch', 'launch', 'weight', 'newton2', 'friction', 'hooke', 'apparent-weight',
+    'incline', 'angled-force', 'system', 'mech-advantage', 'efficiency', 'work', 'kinetic', 'work-energy',
+    'conservation', 'power', 'heat', 'thermal-equilibrium', 'ohm', 'series', 'parallel', 'kirchhoff', 'emf',
+    'electric-power', 'wave-speed', 'standing-string', 'beats', 'percent-error', 'sig-figs']) assert.ok(core.includes(id), id);
+});
+
+test('group headings name the course', () => {
+  assert.deepEqual(levels.core(['Physics 11', '物理 11'])[0], ['Core BC Physics 11', 'BC 物理 11 核心公式']);
+  assert.ok(!physicsItems.some(item => item.level === 'extension'), 'no Physics formulas beyond the course yet');
+});
