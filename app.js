@@ -436,7 +436,7 @@ import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
 import { physics } from './physics.js';
 import { createMap } from './map.js';
-import { formulas, startFormulas } from './formulas.js';
+import { formulas, renderFormulaPage } from './formulas.js';
 
 const byId = id => document.getElementById(id);
 // The URL identifies the course, so bookmarks and browser history work without storage.
@@ -782,6 +782,7 @@ setupLanguage(() => {
   if (currentTopic) showTopic(currentBranch, currentTopic);
   if (currentKeyPoint) showKeyPointDetail(currentKeyPoint);
   renderRecallTopics();
+  renderFormulas();
   map.translate();
   updateProgress();
 });
@@ -871,12 +872,20 @@ function openPoint(id) {
   showKeyPointDetail(id);
   elements.detailBackBtn.focus();
 }
-if (formulas[COURSE_DATA.id]) {
-  byId('formula-intro').hidden = false;
-  byId('start-formulas').onclick = () => startFormulas(dialog, card, COURSE_DATA.id, {
+// The Formulas tab appears only for courses with a formula sheet (Chemistry for now).
+const hasFormulas = Boolean(formulas[COURSE_DATA.id]);
+function renderFormulas() {
+  if (!hasFormulas) return;
+  renderFormulaPage(byId('panel-formulas'), dialog, card, COURSE_DATA.id, {
     pointTitle: id => title(findKeyPoint(id)),
     openPoint
   });
+}
+if (hasFormulas) {
+  byId('tab-formulas').hidden = false;
+  byId('formula-link').hidden = false;
+  byId('open-formulas').onclick = () => byId('tab-formulas').click();
+  renderFormulas();
 }
 document.querySelectorAll('[data-rebuild]').forEach(button => {
   button.onclick = () => startRebuild(dialog, card, COURSE_DATA.id);
@@ -924,6 +933,10 @@ tabs.forEach(tab => tab.onclick = () => {
     t.setAttribute('aria-selected', t === tab);
     byId(t.getAttribute('aria-controls')).classList.toggle('hidden', t !== tab);
   });
+  // #formulas links straight to the formula sheet; other tabs drop the hash.
+  const url = new URL(location);
+  url.hash = tab.id === 'tab-formulas' ? 'formulas' : '';
+  history.replaceState(history.state, '', url);
 });
 elements.backBtn.onclick = showWelcome;
 elements.detailBackBtn.onclick = () => showTopic(state.currentBranch, state.currentTopic);
@@ -935,3 +948,4 @@ document.addEventListener('keydown', e => {
 updateProgress();
 refreshDay();
 document.querySelector('.nav-branch-header').click();
+if (location.hash === '#formulas' && hasFormulas) byId('tab-formulas').click();

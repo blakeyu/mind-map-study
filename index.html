@@ -30,6 +30,10 @@
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" d="M12 3a9 9 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M12 12h.01"/></svg>
             <span data-zh="回忆练习">Recall Mode</span><span id="due-count"></span>
           </button>
+          <button role="tab" id="tab-formulas" class="tab-btn" aria-selected="false" aria-controls="panel-formulas" hidden>
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M18 4H6l6 8-6 8h12"/></svg>
+            <span data-zh="公式">Formulas</span>
+          </button>
         </nav>
       </div>
       <div class="header-right">
@@ -129,6 +133,9 @@
         </div>
       </section>
 
+      <!-- ============ FORMULAS VIEW ============ -->
+      <section role="tabpanel" id="panel-formulas" class="panel hidden" aria-labelledby="tab-formulas"></section>
+
       <!-- ============ RECALL VIEW ============ -->
       <section role="tabpanel" id="panel-recall" class="panel hidden" aria-labelledby="tab-recall">
         <div class="recall-layout">
@@ -154,11 +161,7 @@
                 </details>
                 <p id="review-warning" role="status"></p>
               </section>
-              <section class="formula-intro" id="formula-intro" aria-labelledby="formula-heading" hidden>
-                <h2 id="formula-heading" tabindex="-1" data-zh="公式表">Formula sheet</h2>
-                <p data-zh="按 BC 课程要求分组的公式，附使用场景和常见错误。可先自测再查看，不影响自评或复习安排。">Formulas grouped by what the BC course requires, with when to use each one and common mistakes. Test yourself before you look. This won’t change your ratings or reviews.</p>
-                <button class="btn btn-primary" id="start-formulas" data-zh="打开公式表">Open formula sheet</button>
-              </section>
+              <p class="formula-link" id="formula-link" hidden><span data-zh="公式表、换算图和公式自测在">Formula sheet, diagrams and formula self-tests are in the</span> <button type="button" class="btn-link" id="open-formulas" data-zh="公式标签页">Formulas tab</button></p>
               <section class="exam-intro" aria-labelledby="exam-heading">
                 <h2 id="exam-heading" data-zh="考前练习">Exam practice</h2>
                 <p data-zh="完成 6 道计算题，交卷后查看解题步骤，再换数字重练错题。成绩仅限本次练习，不影响自评和复习安排。">Solve six calculation problems. Submit to see worked answers, then retry missed skills with new numbers. Exam scores stay in this session and don’t affect reviews.</p>

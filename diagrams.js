@@ -26,11 +26,16 @@ function box(x, y, w, h, title, detail, kind = '') {
     ${text(x + w / 2, y + 40, 'middle', esc(detail), 'node-detail')}</g>`;
 }
 
+// The page and the fill-in task can show the same diagram at once, so the blank
+// copy needs its own ids: otherwise aria-labelledby could read the page's answers.
+const svgId = (d, blanks) => blanks ? `${d.id}-blank` : d.id;
+
 function frame(d, viewBox, blanks, body) {
-  return `<svg class="diagram ${d.id}" viewBox="${viewBox}" role="img" aria-labelledby="${d.id}-title ${d.id}-desc">
-    <title id="${d.id}-title">${pair(d.title)}</title>
-    <desc id="${d.id}-desc">${blanks ? esc(t('Some labels are replaced by numbered blanks.', '部分标签换成了编号空格。')) : pair(d.description)}</desc>
-    <defs><marker id="${d.id}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+  const id = svgId(d, blanks);
+  return `<svg class="diagram ${d.id}" viewBox="${viewBox}" role="img" aria-labelledby="${id}-title ${id}-desc">
+    <title id="${id}-title">${pair(d.title)}</title>
+    <desc id="${id}-desc">${blanks ? esc(t('Some labels are replaced by numbered blanks.', '部分标签换成了编号空格。')) : pair(d.description)}</desc>
+    <defs><marker id="${id}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
     ${body}</svg>`;
 }
 
@@ -61,11 +66,11 @@ const roadmap = {
       ${box(296, 144, 100, 52, ['Solution', '溶液'], 'c (mol/L), V (L)')}
       ${box(132, 270, 136, 52, ['Gas at STP', '标准状况气体'], 'V (L)')}
       <g class="arrows">
-        ${arrow(this.id, 188, 72, 188, 140)}${arrow(this.id, 212, 140, 212, 72)}
-        ${arrow(this.id, 188, 266, 188, 200)}${arrow(this.id, 212, 200, 212, 266)}
-        ${arrow(this.id, 106, 160, 156, 160)}${arrow(this.id, 156, 182, 106, 182)}
-        ${arrow(this.id, 294, 160, 244, 160)}${arrow(this.id, 244, 182, 294, 182)}
-        ${arrow(this.id, 150, 396, 246, 396)}
+        ${arrow(svgId(this, blanks), 188, 72, 188, 140)}${arrow(svgId(this, blanks), 212, 140, 212, 72)}
+        ${arrow(svgId(this, blanks), 188, 266, 188, 200)}${arrow(svgId(this, blanks), 212, 200, 212, 266)}
+        ${arrow(svgId(this, blanks), 106, 160, 156, 160)}${arrow(svgId(this, blanks), 156, 182, 106, 182)}
+        ${arrow(svgId(this, blanks), 294, 160, 244, 160)}${arrow(svgId(this, blanks), 244, 182, 294, 182)}
+        ${arrow(svgId(this, blanks), 150, 396, 246, 396)}
       </g>
       ${text(182, 112, 'end', o('particles-in'))}${text(218, 112, 'start', o('particles-out'))}
       ${text(182, 238, 'end', o('gas-in'))}${text(218, 238, 'start', o('gas-out'))}
@@ -107,7 +112,7 @@ const energy = {
         <path class="curve" d="M${x + 30} ${start}H${x + 62}C${x + 84} ${start} ${x + 84} ${peak} ${x + 100} ${peak}C${x + 116} ${peak} ${x + 116} ${end} ${x + 138} ${end}H${x + 186}"/>
         ${text(x + 28, start + 16, 'start', pair(['Reactants', '反应物']), 'note')}
         ${text(x + 196, end > start ? end + 16 : end - 7, 'end', pair(['Products', '生成物']), 'note')}
-        <g class="arrows">${arrow(this.id, x + 100, start - 2, x + 100, peak + 4)}${arrow(this.id, x + 150, start, x + 150, end + (end > start ? -3 : 3), 'dh')}</g>
+        <g class="arrows">${arrow(svgId(this, blanks), x + 100, start - 2, x + 100, peak + 4)}${arrow(svgId(this, blanks), x + 150, start, x + 150, end + (end > start ? -3 : 3), 'dh')}</g>
         ${text(x + 94, start - 8, 'end', o(`${side}-ea`))}
         ${text(x + 156, (start + end) / 2 + 4, 'start', o(`${side}-dh`))}
         ${blanks ? '' : text(x + 110, 262, 'middle', pair(side === 'left' ? ['heat released', '放出热量'] : ['heat absorbed', '吸收热量']), 'note strong')}
@@ -145,7 +150,7 @@ const solutions = {
     return frame(this, '0 0 400 344', blanks, `
       ${text(8, 18, 'start', pair(['Dilution: add water', '稀释：加水']), 'section')}
       ${beaker(20, 46, 64, 74, 0.45)}${dots('solute', solute)}
-      <g class="arrows">${arrow(this.id, 98, 92, 146, 92)}</g>
+      <g class="arrows">${arrow(svgId(this, blanks), 98, 92, 146, 92)}</g>
       ${text(122, 84, 'middle', pair(['+ water', '+ 水']), 'note')}
       ${beaker(160, 46, 76, 74, 0.9)}${dots('solute', spread)}
       ${text(52, 138, 'middle', '100 mL', 'note')}${text(52, 152, 'middle', '0.20 mol/L', 'note')}${text(52, 166, 'middle', 'n = 0.020 mol', 'note')}
@@ -156,7 +161,7 @@ const solutions = {
       ${beaker(10, 212, 50, 54, 0.5)}${dots('na', [[22, 252], [46, 258]])}${dots('cl', [[32, 258], [50, 248]])}
       ${text(73, 246, 'middle', '+', 'section')}
       ${beaker(86, 212, 50, 54, 0.5)}${dots('ca', [[108, 252]])}${dots('cl', [[96, 256], [126, 254]])}
-      <g class="arrows">${arrow(this.id, 146, 240, 178, 240)}</g>
+      <g class="arrows">${arrow(svgId(this, blanks), 146, 240, 178, 240)}</g>
       ${beaker(188, 206, 64, 62, 0.92)}${dots('na', [[200, 230], [238, 246]])}${dots('ca', [[218, 254]])}${dots('cl', [[206, 250], [228, 226], [242, 232], [198, 258]])}
       ${text(35, 284, 'middle', 'NaCl', 'note strong')}${text(35, 298, 'middle', '100 mL', 'note')}${text(35, 312, 'middle', '0.20 mol/L', 'note')}
       ${text(111, 284, 'middle', 'CaCl₂', 'note strong')}${text(111, 298, 'middle', '100 mL', 'note')}${text(111, 312, 'middle', '0.10 mol/L', 'note')}

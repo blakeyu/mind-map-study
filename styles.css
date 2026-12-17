@@ -1683,7 +1683,7 @@ body {
 }
 
 /* Physics checked practice shares the recall dialog, not the progress ring. */
-:is(#force-check, .formula-intro, .rebuild-intro, .english-intro, .exam-intro) {
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) {
   margin-bottom: 2rem;
   padding: 1.25rem;
   border: 1px solid var(--accent);
@@ -1691,8 +1691,8 @@ body {
   background: var(--bg-card);
   text-align: left;
 }
-:is(#force-check, .formula-intro, .rebuild-intro, .english-intro, .exam-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
-:is(#force-check, .formula-intro, .rebuild-intro, .english-intro, .exam-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
 #force-form fieldset { border: none; min-width: 0; margin: 1rem 0; }
 #force-form label {
   display: flex;
@@ -1841,8 +1841,8 @@ body {
 .formula-card { padding: .9rem 0; border-bottom: 1px dashed var(--border); }
 .formula-card:last-child { border-bottom: 0; }
 .formula-card h4 { font-size: 1rem; }
-#card-body .formula-card p { margin: .3rem 0; font-size: .9rem; }
-#card-body .formula-expression {
+.formula-card p { margin: .3rem 0; font-size: .9rem; }
+.formula-expression {
   margin: .5rem 0;
   padding: .5rem .75rem;
   border-left: 3px solid var(--accent);
@@ -1870,14 +1870,19 @@ body {
 }
 #card-body .formula-mine { color: var(--text-primary); font-style: italic; }
 
-/* Print only the open formula sheet. */
+/* Print: an open practice dialog prints alone; otherwise the Formulas tab prints in full. */
 @media print {
-  body * { visibility: hidden; }
+  body:has(#practice[open]) * { visibility: hidden; }
   #practice[open], #practice[open] * { visibility: visible; }
   #practice[open] { position: absolute; inset: 0 auto auto 0; width: 100%; max-height: none; overflow: visible; margin: 0; padding: 0; border: 0; box-shadow: none; }
   #practice::backdrop { background: none; }
-  #close-card, .formula-actions, .formula-card .btn { display: none; }
-  .formula-card { break-inside: avoid; }
+  body:has(#tab-formulas[aria-selected="true"]):not(:has(#practice[open])) :is(.header, .panel:not(#panel-formulas)) { display: none; }
+  body:has(#tab-formulas[aria-selected="true"]):not(:has(#practice[open])) :is(.app, .main-content, #panel-formulas) {
+    display: block; position: static; height: auto; min-height: 0; overflow: visible;
+  }
+  #close-card, .formula-actions, .formula-card .btn, .formula-diagram .btn { display: none; }
+  .formula-card, .formula-diagram { break-inside: avoid; }
+}
 }
 
 /* Formula sheet diagrams (diagrams.js) */
@@ -1900,7 +1905,6 @@ body {
 .diagram-task select { min-width: 9.5rem; padding: .35rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-secondary); color: var(--text-primary); font: inherit; }
 .diagram-task select[aria-invalid="true"] { border-color: var(--danger); }
 #card-body .diagram-status { min-height: 1.5em; margin-top: .75rem; color: var(--text-primary); font-weight: 600; }
-@media print { .formula-diagram .btn { display: none; } .formula-diagram { break-inside: avoid; } }
 @media (max-width: 480px) { .formula-diagram { padding: .5rem 0; border: 0; background: none; } }
 
 .diagram .axis, .diagram .beaker path { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; }
@@ -1917,3 +1921,24 @@ body {
 .diagram .ion.ca { fill: var(--warning); }
 .diagram .ion.cl { fill: var(--success); }
 .formula-diagram + .formula-card { border-top: 0; }
+
+/* Formulas tab (formulas.js renderFormulaPage) */
+.tab-btn[hidden] { display: none; }
+#panel-formulas { overflow-y: auto; }
+.formula-page { width: 100%; max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
+.formula-header h2 { font-size: 1.5rem; }
+.formula-header p { color: var(--text-secondary); margin: .4rem 0 0; max-width: 60ch; }
+.formula-header .card-actions { margin-top: 1rem; }
+.formula-page > .formula-diagram { max-width: 620px; }
+.formula-page .diagram { max-width: 560px; }
+.formula-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; align-items: start; }
+.formula-group > h3, .formula-group > p, .formula-group > .formula-diagram { grid-column: 1 / -1; }
+.formula-group > p { margin: -.5rem 0 0; color: var(--text-secondary); }
+.formula-group > .formula-diagram { margin: 0; max-width: 620px; }
+.formula-page .formula-card { height: 100%; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-card); }
+.formula-page .formula-card p { color: var(--text-secondary); }
+.formula-page .formula-extension .formula-card { background: var(--bg-primary); }
+.formula-link { margin: 0 0 2rem; padding: .75rem 1rem; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); color: var(--text-secondary); text-align: left; }
+.btn-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.btn-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 600px) { .formula-page { padding: 1rem .75rem 2rem; } }

@@ -34,7 +34,7 @@ The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, C
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Single-page app with 3 tab panels (graph/list/recall) |
+| `index.html` | Single-page app with 4 tab panels (graph/list/recall/formulas). The Formulas tab is hidden unless the course has a formula sheet. |
 | `styles.css` | Complete styling: CSS custom properties, light/dark, responsive, SVG graph styles |
 | `app.js` | English `chemistry` data, course selection, tabs, topics list, shared practice dialog, progress persistence |
 | `physics.js` | Bilingual Physics 11 data. `?course=physics` selects Physics; otherwise `app.js` defaults to Chemistry. |
@@ -96,11 +96,17 @@ chem11-language     zh-Hans
 - The shared `#practice` dialog hosts several modes. Topic, shuffle, daily self-recall and weak-card sessions use `practice()` one card at a time. Exams show all questions before submission.
 - `renderReviews()` builds separate self-recall and Physics checked queues. Only self-ratings change the progress ring. Using a hint in Physics checked practice records an assisted attempt immediately, even if the student exits.
 - `[data-rebuild]` launches `startRebuild()` from either the map or Recall Mode. It counts first-try paths only and never updates storage.
-- `#start-formulas` (Chemistry only; hidden unless `formulas[COURSE_DATA.id]` exists) opens `startFormulas()` in the shared dialog. **Study card** closes it and calls `openPoint(id)` to show the card in Topics List. The self-test escapes formula text, shows typed answers with `textContent` and never writes storage.
+- `#formula-link` points to the Formulas tab when the course has a formula sheet.
 - `#start-exam` opens an untimed numeric exam. Keep course point IDs consistent across variants. Grading uses strict numeric equality. Verify computed values against the intended decimal input for both variants in `tests/exam.test.mjs`. Do not write exam results to progress or review storage. `#start-weak` uses ordinary `practice()` on current `unknown` ratings, regardless of due date.
 - `#start-english` launches one topic in English, independent of UI language. Keep controls localized. Retry only hinted cards with hints disabled; no storage writes.
 - Physics only: `#start-force-check` opens `startForceCheck(dialog, card, items, onResult)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
+
+### 4. Formulas (`#panel-formulas`)
+- Shown only when `formulas[COURSE_DATA.id]` exists (Chemistry for now). `renderFormulaPage()` fills the panel and reruns on language change. `/#formulas` opens it on load; switching tabs updates the hash with `history.replaceState`.
+- Self-tests and diagram fill-in tasks open in the shared `#practice` dialog; their **Back** buttons close it. **Study card** calls `openPoint(id)` to show the card in Topics List. Formula text is escaped, typed answers use `textContent`, and nothing writes storage.
+- Diagram SVGs use `-blank` ids in fill-in tasks so the page and dialog never share ids.
+- Print CSS uses `:has()`: an open dialog prints alone; with the Formulas tab selected, the whole page prints without the header or buttons; other views print normally.
 
 ---
 
@@ -127,7 +133,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
 - [ ] Exam practice: check required inputs, formula sheet, delayed scoring, changed numbers for misses only, no exam writes, and weak-card rating updates.
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
-- [ ] Formula sheet: three diagrams in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Chinese text, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview, Escape, no storage changes and hidden for Physics.
+- [ ] Formulas tab: hidden for Physics (and `#formulas` ignored), Recall link and `/#formulas` open it, three diagrams in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview from the tab and from another view, Escape, four tabs fit at 360 px in both languages, no storage changes.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)

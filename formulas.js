@@ -163,33 +163,37 @@ function sheet(items, pointTitle) {
   }).join('');
 }
 
-// Session-only: the formula page never writes ratings or reviews.
-export function startFormulas(dialog, card, course, { pointTitle, openPoint }) {
+// Full page in the Formulas tab. Self-tests and diagram tasks open in the shared
+// practice dialog. Session-only: nothing here writes ratings or reviews.
+export function renderFormulaPage(page, dialog, card, course, { pointTitle, openPoint }) {
   const items = formulas[course] ?? [];
   const find = selector => card.querySelector(selector);
+  const open = () => { if (!dialog.open) dialog.showModal(); };
 
-  function showSheet() {
-    card.innerHTML = `<h2 id="question" tabindex="-1">${t('Formula sheet', '公式表')}</h2>
-      <p>${t('Cover a formula and try to write it before you read it. Test yourself to check what you remember.', '先遮住公式，试着写出来再看。用自测检查自己记住了多少。')}</p>
+  page.innerHTML = `<div class="formula-page">
+    <header class="formula-header">
+      <h2 id="formula-heading" tabindex="-1">${t('Formula sheet', '公式表')}</h2>
+      <p>${t('Try to write each formula before you read it, then test yourself. Formulas are grouped by what the BC course requires.', '先试着写出公式再看，然后自测。公式按 BC 课程要求分组。')}</p>
       <div class="card-actions formula-actions">
         <button type="button" class="btn btn-primary" data-test="core">${t('Test core formulas', '自测核心公式')}</button>
         <button type="button" class="btn btn-secondary" data-test="all">${t('Test all formulas', '自测全部公式')}</button>
         <button type="button" class="btn btn-secondary" id="print-formulas">${t('Print', '打印')}</button>
       </div>
-      ${course === 'chemistry' ? diagramFigure(diagrams.roadmap) : ''}
-      ${sheet(items, pointTitle)}`;
-    card.querySelectorAll('[data-test]').forEach(button => {
-      button.onclick = () => quiz(button.dataset.test === 'core' ? items.filter(item => item.level === 'core') : items);
-    });
-    card.querySelectorAll('[data-point]').forEach(button => {
-      button.onclick = () => { dialog.close(); openPoint(button.dataset.point); };
-    });
-    find('#print-formulas').onclick = () => window.print();
-    card.querySelectorAll('[data-diagram]').forEach(button => {
-      button.onclick = () => startDiagramTask(card, diagrams[button.dataset.diagram], showSheet);
-    });
-    find('#question').focus();
-  }
+    </header>
+    ${course === 'chemistry' ? diagramFigure(diagrams.roadmap) : ''}
+    ${sheet(items, pointTitle)}
+  </div>`;
+  page.querySelectorAll('[data-test]').forEach(button => {
+    button.onclick = () => { open(); quiz(button.dataset.test === 'core' ? items.filter(item => item.level === 'core') : items); };
+  });
+  page.querySelectorAll('[data-point]').forEach(button => {
+    button.onclick = () => openPoint(button.dataset.point);
+  });
+  page.querySelectorAll('[data-diagram]').forEach(button => {
+    button.onclick = () => { open(); startDiagramTask(card, diagrams[button.dataset.diagram], () => dialog.close()); };
+  });
+  // The print stylesheet prints the Formulas tab in full while it is selected.
+  page.querySelector('#print-formulas').onclick = () => window.print();
 
   // Recall the formula from its name and cue, then compare and self-rate.
   function quiz(queue) {
@@ -202,10 +206,10 @@ export function startFormulas(dialog, card, course, { pointTitle, openPoint }) {
           <p>${t('This session only. Ratings and reviews are unchanged.', '仅限本次练习，不影响自评或复习安排。')}</p>
           <div class="card-actions">
             ${missed.length ? `<button type="button" class="btn btn-primary" id="formula-retry">${t('Retry missed formulas', '重练没记住的公式')} · ${missed.length}</button>` : ''}
-            <button type="button" class="btn btn-secondary" id="formula-sheet">${t('Back to formula sheet', '返回公式表')}</button>
+            <button type="button" class="btn btn-secondary" id="formula-done">${t('Back to formulas', '返回公式表')}</button>
           </div>`;
         if (missed.length) find('#formula-retry').onclick = () => quiz(missed);
-        find('#formula-sheet').onclick = showSheet;
+        find('#formula-done').onclick = () => dialog.close();
         find('#question').focus();
         return;
       }
@@ -244,8 +248,4 @@ export function startFormulas(dialog, card, course, { pointTitle, openPoint }) {
     }
     next();
   }
-
-  showSheet();
-  if (!dialog.open) dialog.showModal();
-  find('#question').focus();
 }
