@@ -6,7 +6,7 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 ## Recommended order
 
-1. **Now:** engineering fix 3 in section 4 (1–2 done and verified on the live site on December 16, 2026).
+1. **Done:** engineering fixes 1–3 in section 4 (December 16, 2026).
 2. **Next:** progress export/import (section 2) and course content in separate data files (section 3).
 3. **Then:** more checked questions and a "Build a branch" mode (section 1).
 4. **In parallel:** teacher content review, then a small student pilot.
@@ -25,7 +25,7 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 **Checked practice covers very little.** Only the Physics `net` point has answer-checked questions, and the exams have six questions per course.
 
-- [x] Chemistry formula sheet with a self-test, scoped by [the formula coverage review](chemistry-formulas-review.md) (V1.7). Rebalancing the mock exam toward core skills is still open there.
+- [x] Chemistry formula sheet with a self-test, scoped by [the formula coverage review](chemistry-formulas-review.md) (V1.7). Diagrams (mole roadmap, ΔH energy, dilution and mixing) and the core-skill exam rebalance followed the same day.
 - [ ] Grow the checked question banks (target 2–3 per key point) before adding more modes. Keep stable question IDs.
 
 ## 2. Product and user experience
@@ -44,7 +44,7 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 1. [x] **Stale code after deploys.** `netlify.toml` sent `max-age=31536000, immutable` for every path. The HTML exception (`for = "*.html"`) never matched `/` or `/?course=physics`, so even the entry page could be cached for a year. **Fixed:** every response now uses `max-age=0, must-revalidate`. Browsers that already cached the old immutable files may keep them until their cache expires or is cleared; check a returning browser after the next deploy.
 2. [x] **Private files are published.** `publish = "."` served `docs/`, `tests/`, `AGENTS.md` and `package.json`. **Fixed:** `npm run build` (`scripts/build.mjs`) copies the runtime files into `dist/`, which Netlify publishes. `tests/build.test.mjs` checks the list against the files `index.html` loads.
-3. [ ] **Outdated files.** Remove or move `Chemistry 11 mind map (BC).md` (describes an early prototype with 46 points). Update `name` and `description` in `package.json`, which still say Chemistry only.
+3. [x] **Outdated files.** Removed `Chemistry 11 mind map (BC).md` (an early prototype description with 46 points; still in Git history). `package.json` is now `grade11-science-mind-map-study` 1.7.0 with a two-course description.
 4. [ ] **No browser tests.** Add a few Playwright tests based on the manual checklist in `AGENTS.md`: practice dialog, map, saving and reset, keyboard.
 5. [ ] **Tab keyboard support.** Add arrow-key navigation to the tab list (ARIA tabs pattern).
 6. [x] **Fallback redirect hid missing files.** A `/* → /index.html 200` rewrite returned the page as the body of any missing JS file. **Fixed:** removed; missing files return 404.
