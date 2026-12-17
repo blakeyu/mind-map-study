@@ -7,10 +7,13 @@ export function examQuestions(course, retry = false) {
     const mass = retry ? 33 : 22;
     const hydrogen = retry ? 8 : 6;
     const volume = retry ? 250 : 500;
-    const temp = retry ? 450 : 375;
-    const rise = retry ? 8 : 5;
-    const exponent = retry ? 5 : 3;
-    const concentration = retry ? '10⁻⁵' : '10⁻³';
+    // Limiting reactant: the retry switches which reactant runs out.
+    const [h2, o2] = retry ? [10, 3] : [4, 3];
+    const water = 2 * Math.min(h2 / 2, o2);
+    // Mixing: concentrations in tenths of mol/L and volumes in mL keep the arithmetic exact.
+    const [naV, naC, caV, caC] = retry ? [100, 2, 300, 2] : [200, 3, 100, 6];
+    const molar = tenths => (tenths / 10).toFixed(2);
+    const burned = retry ? 5 : 3;
     return [
       {
         id: 'kp18', skill: t('Amount of substance', '物质的量'), unit: 'mol',
@@ -31,22 +34,24 @@ export function examQuestions(course, retry = false) {
         value: 0.20 / (volume / 1000), work: `c = 0.20 mol / ${volume / 1000} L`
       },
       {
-        id: 'kp30', skill: t('Gas pressure', '气体压强'), unit: 'kPa',
-        formula: 'P₁ / T₁ = P₂ / T₂', note: t('Fixed volume and amount of ideal gas. Use absolute pressure and kelvin.', '理想气体的体积和物质的量不变。用绝对压强和开尔文温度。'),
-        prompt: t(`A sealed rigid tank holds an ideal gas at 100 kPa and 300 K. Find the pressure at ${temp} K.`, `密闭刚性容器中理想气体在 300 K 时的压强为 100 kPa。求 ${temp} K 时的压强。`),
-        value: 100 * temp / 300, work: `P₂ = 100 kPa × ${temp} K / 300 K`
+        id: 'kp22', skill: t('Limiting reactant', '限量反应物'), unit: 'mol',
+        formula: t('Limiting reactant: smallest n ÷ coefficient', '限量反应物：n ÷ 系数最小者'), note: t('Then use the limiting reactant in the mole ratio.', '再用限量反应物的物质的量按摩尔比计算。'),
+        prompt: t(`2H₂ + O₂ → 2H₂O. ${h2} mol of H₂ is mixed with ${o2} mol of O₂. What is the maximum amount of H₂O that can form?`, `2H₂ + O₂ → 2H₂O。将 ${h2} mol H₂ 与 ${o2} mol O₂ 混合，最多能生成多少摩尔 H₂O？`),
+        value: water,
+        work: h2 / 2 < o2 ? `${h2}/2 < ${o2}/1 → H₂: n(H₂O) = ${h2} mol × 2/2` : `${o2}/1 < ${h2}/2 → O₂: n(H₂O) = ${o2} mol × 2/1`
       },
       {
-        id: 'kp37', skill: t('Calorimetry', '量热法'), unit: 'J',
-        formula: 'q = mcΔT', note: t('Constant specific heat, no phase change. ΔT = final − initial.', '比热容不变且无物态变化。ΔT = 末温 − 初温。'),
-        prompt: t(`A 100 g metal block warms by ${rise} °C. Its specific heat is 0.50 J/(g·°C). How much heat does it absorb?`, `100 g 金属块升温 ${rise} °C，比热容为 0.50 J/(g·°C)。它吸收了多少热量？`),
-        value: 100 * 0.50 * rise, work: `q = 100 g × 0.50 J/(g·°C) × ${rise} °C`
+        id: 'kp51', skill: t('Ion concentration after mixing', '混合后的离子浓度'), unit: 'mol/L',
+        formula: '[ion] = n(ion, total) / (V₁ + V₂)', note: t('Use the dissociation equation for ions per formula unit. Assume volumes add.', '用电离方程式确定每个化学式单位的离子数。假设体积可以相加。'),
+        prompt: t(`Mix ${naV} mL of ${molar(naC)} mol/L NaCl with ${caV} mL of ${molar(caC)} mol/L CaCl₂. No precipitate forms. Find [Cl⁻].`, `将 ${naV} mL ${molar(naC)} mol/L NaCl 与 ${caV} mL ${molar(caC)} mol/L CaCl₂ 混合，无沉淀生成。求 [Cl⁻]。`),
+        value: (naC * naV + 2 * caC * caV) / (10 * (naV + caV)),
+        work: `[Cl⁻] = (${molar(naC)} × ${naV} + 2 × ${molar(caC)} × ${caV}) mmol / ${naV + caV} mL`
       },
       {
-        id: 'kp45', skill: t('Acidity', '酸度'), unit: '',
-        formula: 'pH ≈ −log₁₀[H₃O⁺]', note: t('For dilute aqueous solutions, use concentration in mol/L.', '适用于稀水溶液，浓度用 mol/L。'),
-        prompt: t(`A dilute solution has [H₃O⁺] = 1 × ${concentration} mol/L. Estimate its pH.`, `某稀溶液中 [H₃O⁺] = 1 × ${concentration} mol/L。估算 pH 值。`),
-        value: exponent, work: `pH ≈ −log₁₀(${concentration})`
+        id: 'kp50', skill: t('Energy from moles', '由物质的量求热量'), unit: 'kJ',
+        formula: 'q = (n / coefficient) × ΔH', note: t('ΔH applies to the moles in the balanced equation as written.', 'ΔH 对应所写配平方程式中的物质的量。'),
+        prompt: t(`2H₂(g) + O₂(g) → 2H₂O(l), ΔH = −572 kJ. How many kilojoules of heat are released when ${burned} mol of H₂ burns? Enter a positive number.`, `2H₂(g) + O₂(g) → 2H₂O(l)，ΔH = −572 kJ。${burned} mol H₂ 燃烧放出多少千焦热量？请填写正数。`),
+        value: burned * 572 / 2, work: `q = (${burned} mol / 2) × 572 kJ`
       }
     ];
   }

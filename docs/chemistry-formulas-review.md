@@ -49,7 +49,7 @@ These usually appear in BC Chemistry 11 classes and textbooks under "the mole" a
 
 Keep these cards, but label them as going beyond Chemistry 11 on the formula page.
 
-**Exam imbalance:** three of the six mini mock exam skills (gas pressure, calorimetry, pH) are in section 3. The exam has no question on limiting reactants, gas volume, dilution, mixed solutions or particle count, which are all required. Rebalancing is a separate backlog item.
+**Exam imbalance (fixed December 16, 2026):** three of the six mini mock exam skills (gas pressure, calorimetry, pH) were in section 3. They are now limiting reactant (kp22), ion concentration after mixing (kp51) and energy from moles (kp50). Gas volume at STP and dilution are still not examined. The exam has no question on limiting reactants, gas volume, dilution, mixed solutions or particle count, which are all required. Rebalancing is a separate backlog item.
 
 ## Decisions for a teacher
 
@@ -61,6 +61,6 @@ Keep these cards, but label them as going beyond Chemistry 11 on the formula pag
 
 - [x] Add cards for the four gaps (kp49–kp52) and a formula page with core, supporting and extension sections (V1.7).
 - [x] Mole roadmap diagram with a fill-in task at the top of the formula sheet. The BC curriculum documents contain no diagrams (only Ministry logos), so diagrams are original. Its competency "construct, analyze, and interpret graphs, models, and/or diagrams" supports adding them.
-- [ ] Possible next diagrams: exothermic and endothermic energy diagram for ΔH; dilution and mixing beakers.
-- [ ] Rebalance the mock exam toward section 1 skills.
+- [x] Energy diagrams for ΔH (exothermic and endothermic) after the enthalpy formula, and dilution and mixing beakers after the mixing formula, each with a fill-in task. The beaker numbers match the kp51 worked example.
+- [x] Rebalance the mock exam toward section 1 skills: limiting reactant, mixing and energy from moles replace gas pressure, calorimetry and pH.
 - [ ] Teacher sign-off on this review.

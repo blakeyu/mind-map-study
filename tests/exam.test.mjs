@@ -5,13 +5,17 @@ import { explanations } from '../course-zh.js';
 import { physics } from '../physics.js';
 
 const expected = {
-  chemistry: [[0.5, 3, 0.4, 125, 250, 3], [0.75, 4, 0.8, 150, 400, 5]],
+  chemistry: [[0.5, 3, 0.4, 4, 0.6, 858], [0.75, 4, 0.8, 6, 0.35, 1430]],
   physics: [[3, 4, 24, 50, 1.5, 20], [5, 7, 40, 75, 2.5, 32]]
 };
 const ids = {
   chemistry: Object.keys(explanations),
   physics: physics.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))
 };
+// The mock exam tests core BC Chemistry 11 skills (docs/chemistry-formulas-review.md).
+test('chemistry exam uses only core curriculum skills', () => {
+  assert.deepEqual(examQuestions('chemistry').map(q => q.id), ['kp18', 'kp21', 'kp24', 'kp22', 'kp51', 'kp50']);
+});
 for (const [course, [first, second]] of Object.entries(expected)) {
   const items = examQuestions(course);
   const retry = examQuestions(course, true);

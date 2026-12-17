@@ -14,7 +14,7 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
 | **Total** | | **16** | **31** | **106** | |
 
-**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and a Chemistry formula sheet. V1.7 added cards kp49–kp52 for gaps found in the [formula coverage review](docs/chemistry-formulas-review.md). The exams cover six skills per course, not the full curriculum. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
+**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and a Chemistry formula sheet. V1.7 added cards kp49–kp52 for gaps found in the [formula coverage review](docs/chemistry-formulas-review.md). The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
 
 ## Quick commands
 
@@ -47,7 +47,7 @@ The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, C
 | `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry reuses directed links. Session only. |
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
 | `formulas.js` | Chemistry formulas grouped as core, support and extension, each linked to a point ID. Reference sheet, print view and session-only self-test. Add a course key to enable it for Physics. |
-| `diagrams.js` | Original inline SVG diagrams for the formula sheet (currently the mole roadmap) and the session-only fill-in task. Uses theme variables; text is escaped. |
+| `diagrams.js` | Original inline SVG diagrams for the formula sheet: mole roadmap (top), ΔH energy diagrams (after `enthalpy`) and dilution/mixing beakers (after `mixing`). Each has numbered steps (max 9) and a session-only fill-in task. Uses theme variables; text is escaped; SVG ids are prefixed by diagram id. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server; `build` runs `scripts/build.mjs` |
@@ -127,7 +127,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
 - [ ] Exam practice: check required inputs, formula sheet, delayed scoring, changed numbers for misses only, no exam writes, and weak-card rating updates.
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
-- [ ] Formula sheet: mole roadmap in light/dark and Chinese, fill-in task (wrong marks, show answers, back), three groups, Chinese text, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview, Escape, no storage changes and hidden for Physics.
+- [ ] Formula sheet: three diagrams in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Chinese text, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview, Escape, no storage changes and hidden for Physics.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)
