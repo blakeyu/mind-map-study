@@ -156,6 +156,16 @@ const chemistry = {
               "id": "kp19",
               "title": "Percent Composition & Empirical/Molecular Formulas",
               "answer": "Mass percent = (mass of element / mass of compound) × 100%. The empirical formula gives the simplest whole-number atom ratio. Multiply its subscripts by n to get the molecular formula: n = molecular molar mass / empirical formula molar mass."
+            },
+            {
+              "id": "kp49",
+              "title": "Factor-Label Method & Significant Figures",
+              "answer": "Multiply by conversion factors that equal 1 so unwanted units cancel: 36.0 g H₂O × (1 mol / 18.02 g) = 2.00 mol. Significant figures: count non-zero digits, zeros between them and trailing zeros after a decimal point; leading zeros never count. When multiplying or dividing, round to the fewest significant figures; when adding or subtracting, to the fewest decimal places. Exact counts and defined values do not limit precision. Round only the final answer. Scientific notation shows significant figures clearly: 1.20 × 10³ g."
+            },
+            {
+              "id": "kp52",
+              "title": "Measurement Uncertainty & Percent Error",
+              "answer": "Every measurement has an uncertainty, often ± half the smallest division on a scale or ± 1 in the last digit of a digital reading. Accuracy is closeness to the accepted value; precision is closeness of repeated measurements. Percent error = |experimental − accepted| / accepted × 100%. For a derived value, adding or subtracting adds absolute uncertainties; multiplying or dividing adds percent uncertainties."
             }
           ]
         },
@@ -205,6 +215,11 @@ const chemistry = {
               "id": "kp25",
               "title": "Solution Stoichiometry",
               "answer": "Find solute moles with n = MV (V in litres). For aA + bB → products, at equivalence M₁V₁/a = M₂V₂/b, where a and b are balanced coefficients. In an acid–base titration, use a standard solution to find an unknown concentration."
+            },
+            {
+              "id": "kp51",
+              "title": "Ion Concentrations & Mixing Solutions",
+              "answer": "A dissociation equation shows the ions an ionic compound releases in water: CaCl₂(s) → Ca²⁺(aq) + 2Cl⁻(aq). So 0.10 mol/L CaCl₂ gives [Ca²⁺] = 0.10 mol/L and [Cl⁻] = 0.20 mol/L. When two solutions are mixed and no precipitate forms, each ion's moles stay the same but the volume grows: [ion] = total moles of that ion / (V₁ + V₂), assuming volumes add. Add the moles of an ion present in both solutions. Mixing 100 mL of 0.20 mol/L NaCl with 100 mL of 0.10 mol/L CaCl₂ gives [Cl⁻] = (0.020 + 0.020) mol / 0.200 L = 0.20 mol/L."
             }
           ]
         },
@@ -298,6 +313,11 @@ const chemistry = {
               "id": "kp36",
               "title": "Enthalpy & Hess's Law",
               "answer": "ΔH = H(products) − H(reactants). Standard enthalpy of formation is written ΔH°f. Hess’s law: add the enthalpy changes of the steps. Breaking bonds costs energy; forming bonds releases it. For gases, estimate ΔH by subtracting the sum of bond energies for bonds formed from the sum for bonds broken."
+            },
+            {
+              "id": "kp50",
+              "title": "Energy in Stoichiometry",
+              "answer": "A thermochemical equation gives ΔH for the moles shown by its coefficients. Heat scales with amount: q = (n / coefficient) × ΔH. For CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l), ΔH = −890 kJ, so burning 2.00 mol CH₄ releases 1.78 × 10³ kJ. Reversing an equation changes the sign of ΔH; doubling its coefficients doubles ΔH."
             },
             {
               "id": "kp37",
@@ -416,6 +436,7 @@ import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
 import { physics } from './physics.js';
 import { createMap } from './map.js';
+import { formulas, startFormulas } from './formulas.js';
 
 const byId = id => document.getElementById(id);
 // The URL identifies the course, so bookmarks and browser history work without storage.
@@ -839,6 +860,23 @@ function practice(items) {
 if (COURSE_DATA === physics) {
   byId('force-check').hidden = false;
   byId('start-force-check').onclick = () => checkedPractice(forceQuestions());
+}
+// The formula sheet links each formula to the card that teaches it.
+function openPoint(id) {
+  const branch = COURSE_DATA.branches.find(b => b.topics.some(topic => topic.keyPoints.some(kp => kp.id === id)));
+  const topic = branch.topics.find(item => item.keyPoints.some(kp => kp.id === id));
+  byId('tab-list').click();
+  if (!byId(`topics-${branch.id}`).classList.contains('open')) byId(`topics-${branch.id}`).previousElementSibling.click();
+  showTopic(branch.id, topic.id);
+  showKeyPointDetail(id);
+  elements.detailBackBtn.focus();
+}
+if (formulas[COURSE_DATA.id]) {
+  byId('formula-intro').hidden = false;
+  byId('start-formulas').onclick = () => startFormulas(dialog, card, COURSE_DATA.id, {
+    pointTitle: id => title(findKeyPoint(id)),
+    openPoint
+  });
 }
 document.querySelectorAll('[data-rebuild]').forEach(button => {
   button.onclick = () => startRebuild(dialog, card, COURSE_DATA.id);

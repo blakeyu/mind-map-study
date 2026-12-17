@@ -10,11 +10,11 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 
 | Course | Entry URL | Units | Topics | Key points | Progress key |
 |---|---|---:|---:|---:|---|
-| Chemistry 11 | `/` | 8 | 15 | 48 | `chem11-progress` |
+| Chemistry 11 | `/` | 8 | 15 | 52 | `chem11-progress` |
 | Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
-| **Total** | | **16** | **31** | **102** | |
+| **Total** | | **16** | **31** | **106** | |
 
-**Next-session handoff (V1.6):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English and mini mock exams. The exams cover six skills per course, not the full curriculum. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
+**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and a Chemistry formula sheet. V1.7 added cards kp49–kp52 for gaps found in the [formula coverage review](docs/chemistry-formulas-review.md). The exams cover six skills per course, not the full curriculum. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
 
 ## Quick commands
 
@@ -28,7 +28,7 @@ npm run build     # copy runtime files into dist/ (Netlify publish folder)
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data and the published file list, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, Chemistry formula data and the published file list, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -46,6 +46,7 @@ The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data an
 | `english.js` | One English/Chinese term pair per point, shared by Topics List details and optional vocabulary hints in English practice. |
 | `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry reuses directed links. Session only. |
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
+| `formulas.js` | Chemistry formulas grouped as core, support and extension, each linked to a point ID. Reference sheet, print view and session-only self-test. Add a course key to enable it for Physics. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server; `build` runs `scripts/build.mjs` |
@@ -94,6 +95,7 @@ chem11-language     zh-Hans
 - The shared `#practice` dialog hosts several modes. Topic, shuffle, daily self-recall and weak-card sessions use `practice()` one card at a time. Exams show all questions before submission.
 - `renderReviews()` builds separate self-recall and Physics checked queues. Only self-ratings change the progress ring. Using a hint in Physics checked practice records an assisted attempt immediately, even if the student exits.
 - `[data-rebuild]` launches `startRebuild()` from either the map or Recall Mode. It counts first-try paths only and never updates storage.
+- `#start-formulas` (Chemistry only; hidden unless `formulas[COURSE_DATA.id]` exists) opens `startFormulas()` in the shared dialog. **Study card** closes it and calls `openPoint(id)` to show the card in Topics List. The self-test escapes formula text, shows typed answers with `textContent` and never writes storage.
 - `#start-exam` opens an untimed numeric exam. Keep course point IDs consistent across variants. Grading uses strict numeric equality. Verify computed values against the intended decimal input for both variants in `tests/exam.test.mjs`. Do not write exam results to progress or review storage. `#start-weak` uses ordinary `practice()` on current `unknown` ratings, regardless of due date.
 - `#start-english` launches one topic in English, independent of UI language. Keep controls localized. Retry only hinted cards with hints disabled; no storage writes.
 - Physics only: `#start-force-check` opens `startForceCheck(dialog, card, items, onResult)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
@@ -105,7 +107,7 @@ chem11-language     zh-Hans
 
 - **Chemistry:** Edit `chemistry.branches` in `app.js`. Units have `id`, `title`, `icon` and `topics`; topics have `id`, `title` and `keyPoints`. Points have `id`, `title` and `answer`. Update `titles[id]` for units/topics and `explanations[id] = [titleZh, answerZh]` for points in `course-zh.js`.
 - **Physics:** Edit `physics.branches` in `physics.js` using `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`. Both languages live together. Missing translations fall back to English, so check Chinese content explicitly.
-- Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. Use a short vocabulary cue, not a worked answer.
+- Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. If a Chemistry point teaches a formula, add it to `formulas.js` at the level the formula review assigns. Use a short vocabulary cue, not a worked answer.
 - Keep IDs unique and stable. Never reuse a saved point ID for a different concept. Use trusted plain text, not external HTML; several renderers use `innerHTML`.
 - When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update counts in `README.md` and `AGENTS.md` after content changes. When adding a runtime module, add it to `scripts/build.mjs` and update the README deployment list and project tree.
 - Style with CSS custom properties in `styles.css`. Preserve dark mode, reduced motion, keyboard focus and accessible names. Keep CSS self-contained.
@@ -124,6 +126,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
 - [ ] Exam practice: check required inputs, formula sheet, delayed scoring, changed numbers for misses only, no exam writes, and weak-card rating updates.
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
+- [ ] Formula sheet: three groups, Chinese text, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview, Escape, no storage changes and hidden for Physics.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)

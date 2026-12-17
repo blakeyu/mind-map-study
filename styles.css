@@ -1683,7 +1683,7 @@ body {
 }
 
 /* Physics checked practice shares the recall dialog, not the progress ring. */
-:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) {
+:is(#force-check, .formula-intro, .rebuild-intro, .english-intro, .exam-intro) {
   margin-bottom: 2rem;
   padding: 1.25rem;
   border: 1px solid var(--accent);
@@ -1691,8 +1691,8 @@ body {
   background: var(--bg-card);
   text-align: left;
 }
-:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
-:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
+:is(#force-check, .formula-intro, .rebuild-intro, .english-intro, .exam-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+:is(#force-check, .formula-intro, .rebuild-intro, .english-intro, .exam-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
 #force-form fieldset { border: none; min-width: 0; margin: 1rem 0; }
 #force-form label {
   display: flex;
@@ -1832,3 +1832,50 @@ body {
 .exam-item h3 { font-size: 1rem; }
 .exam-item p { margin: .4rem 0; }
 .exam-item strong { overflow-wrap: anywhere; }
+
+/* Formula sheet and self-test (formulas.js) */
+.formula-group { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.25rem; }
+.formula-group h3 { font-size: 1.1rem; }
+.formula-group > p { font-size: .9rem; }
+.formula-extension h3 { color: var(--text-secondary); }
+.formula-card { padding: .9rem 0; border-bottom: 1px dashed var(--border); }
+.formula-card:last-child { border-bottom: 0; }
+.formula-card h4 { font-size: 1rem; }
+#card-body .formula-card p { margin: .3rem 0; font-size: .9rem; }
+#card-body .formula-expression {
+  margin: .5rem 0;
+  padding: .5rem .75rem;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.formula-extension .formula-expression { border-left-color: var(--border-strong); }
+.formula-card .btn { margin-top: .4rem; white-space: normal; text-align: left; }
+.formula-attempt { display: block; margin-top: 1rem; font-weight: 600; }
+.formula-attempt textarea {
+  display: block;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  resize: vertical;
+}
+#card-body .formula-mine { color: var(--text-primary); font-style: italic; }
+
+/* Print only the open formula sheet. */
+@media print {
+  body * { visibility: hidden; }
+  #practice[open], #practice[open] * { visibility: visible; }
+  #practice[open] { position: absolute; inset: 0 auto auto 0; width: 100%; max-height: none; overflow: visible; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  #practice::backdrop { background: none; }
+  #close-card, .formula-actions, .formula-card .btn { display: none; }
+  .formula-card { break-inside: avoid; }
+}

@@ -4,9 +4,9 @@ Study BC Grade 11 science in English or Simplified Chinese. Explore the mind map
 
 | Course | Units | Topics | Key points |
 |---|---:|---:|---:|
-| Chemistry 11 · 十一年级化学 | 8 | 15 | 48 |
+| Chemistry 11 · 十一年级化学 | 8 | 15 | 52 |
 | Physics 11 · 十一年级物理 | 8 | 16 | 54 |
-| **Total** | **16** | **31** | **102** |
+| **Total** | **16** | **31** | **106** |
 
 Choose a course in the header. Chemistry opens by default. To start with Physics next time, bookmark the page with `?course=physics` in the URL. Select **中文** or **English** to switch languages without changing your scores.
 
@@ -26,9 +26,17 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 |---|---|
 | Self-recall from the map, a topic, Shuffle, Daily review or Weak areas | Latest rating, review schedule and self-recall counts. Only these ratings change the ring. |
 | Physics checked practice, including due questions | A separate schedule and performance counts, not your typed answers. |
-| Exam practice and its retry, Science in English, Rebuild Map | Nothing from the session. These activities do not change ratings or due dates. |
+| Exam practice and its retry, Chemistry formula sheet and self-test, Science in English, Rebuild Map | Nothing from the session. These activities do not change ratings or due dates. |
 
 **Daily review** selects items by due date. **Weak areas** selects cards by their latest self-rating. A card can be in both lists.
+
+### Chemistry 11: formula sheet · 公式表
+
+Open **Recall Mode → Formula sheet** for every Chemistry formula in three groups: **Core BC Chemistry 11** (named in the curriculum), **Also useful** (commonly taught alongside) and **Beyond Chemistry 11** (in this app but not on the Chemistry 11 content list). Each formula shows its symbols and units, when to use it, a common mistake and a link to the card that teaches it. **Print** prints just the sheet.
+
+**Test core formulas** or **Test all formulas** shows each formula's name and when to use it. Write the formula from memory (not graded), reveal it, then choose **Got it** or **Not yet**. You can retry the ones you missed. The self-test is session-only and never changes ratings or reviews. The scope follows [the formula coverage review](docs/chemistry-formulas-review.md), which still needs teacher sign-off.
+
+在 **回忆练习 → 公式表** 中按“核心公式”“常用补充公式”“超出化学 11 范围”三组查看所有化学公式，包括符号和单位、使用场景、常见错误以及对应的知识点。自测时先根据名称和使用场景写出公式，再核对并自评。自测结果不会保存。
 
 ### Exam practice · 考前练习
 
@@ -42,7 +50,7 @@ Open **Recall Mode → Exam practice** for a six-question, untimed calculation q
 
 ### Science in English · 用英语学科学
 
-Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 102 cards has one vocabulary pair.
+Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 106 cards has one vocabulary pair.
 
 In **Recall Mode → Science in English**, choose a topic and start practice. Prompts and explanations stay in English even when the controls are in Chinese. Try explaining the idea aloud before revealing the answer. **Chinese hint** shows a term pair, not the solution. Turn hints off before starting for English-only practice, or retry just the hinted cards without help at the end.
 
@@ -90,7 +98,7 @@ The ring shows the percentage of the current course’s key points last rated **
 ```bash
 cd mind-map-study
 npm ci               # one-time setup
-npm test             # review, exam, rebuild, vocabulary and build list tests
+npm test             # review, exam, rebuild, vocabulary, formula and build list tests
 npm run build        # copy the runtime files into dist/
 npm run dev          # starts http://localhost:3000
 ```
@@ -99,7 +107,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/` without changing them: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/` without changing them: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js` and `formulas.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
 Every response is revalidated (`max-age=0, must-revalidate`) because filenames are not versioned, so returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check both `/` and `/?course=physics` in a fresh browser profile and open **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
@@ -121,6 +129,7 @@ mind-map-study/
 ├── inline-links.js # Inline Chemistry relationship questions and navigation
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
+├── formulas.js     # Chemistry formula sheet, print view and self-test
 ├── scripts/build.mjs # Runtime file list; copies it to dist/ for Netlify
 ├── tests/          # Node tests for scheduling, exams, vocabulary and map paths
 ├── docs/           # Curriculum audit, learning research, roadmap and improvement backlog
@@ -130,19 +139,19 @@ mind-map-study/
 └── README.md       # This file
 ```
 
-## 📚 Chemistry 11 (48 Key Points)
+## 📚 Chemistry 11 (52 Key Points)
 
 | Unit | Topics | Key Points |
 |------|--------|------------|
 | Matter & Atomic Structure | 2 | 9 |
 | Periodic Table & Chemical Bonding | 2 | 7 |
-| The Mole & Stoichiometry | 2 | 6 |
-| Solutions & Solubility | 2 | 5 |
+| The Mole & Stoichiometry | 2 | 8 |
+| Solutions & Solubility | 2 | 6 |
 | Gases & Gas Laws | 1 | 4 |
-| Chemical Reactions & Energy | 2 | 6 |
+| Chemical Reactions & Energy | 2 | 7 |
 | Organic Chemistry Intro | 2 | 8 |
 | Acids, Bases & Equilibrium | 2 | 3 |
-| **Total** | **15** | **48** |
+| **Total** | **15** | **52** |
 
 ## Physics 11 (54 Key Points)
 

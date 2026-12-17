@@ -50,7 +50,11 @@ export const vocabulary = {
     kp45: ['Strong acid', '强酸'],
     kp46: ['Dynamic equilibrium', '动态平衡'],
     kp47: ['Polymer', '聚合物'],
-    kp48: ['Dispersion force', '色散力']
+    kp48: ['Dispersion force', '色散力'],
+    kp49: ['Significant figures', '有效数字'],
+    kp50: ['Thermochemical equation', '热化学方程式'],
+    kp51: ['Dissociation equation', '电离方程式'],
+    kp52: ['Percent error', '百分误差']
   },
   physics: {
     direction: ['Vector', '矢量'],
