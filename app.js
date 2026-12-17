@@ -411,6 +411,7 @@ const chemistry = {
 import { t, title, answer, score, setupLanguage } from './i18n.js';
 import { dayLabel, localDay, readReviews, record, reviewQueue } from './review.js';
 import { forceQuestions, startForceCheck } from './force-check.js';
+import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
 import { physics } from './physics.js';
 import { createMap } from './map.js';
@@ -614,6 +615,7 @@ function showKeyPointDetail(kpId) {
 
   elements.detailContent.innerHTML = `
     <h3>${title(kp)}</h3>
+    ${termPair(COURSE_DATA.id, kp)}
     <div class="answer">${answer(kp)}</div>
   `;
 
@@ -835,7 +837,15 @@ byId('reset-btn').onclick = () => {
   saveProgress();
   updateProgress();
 };
+const englishTopic = byId('english-topic');
+byId('start-english').onclick = () => {
+  const topic = topics.find(item => item.id === englishTopic.value);
+  startEnglish(dialog, card, COURSE_DATA.id, topic, byId('allow-hints').checked);
+};
 function renderRecallTopics() {
+  const selected = englishTopic.value;
+  englishTopic.replaceChildren(...topics.map(topic => new Option(title(topic), topic.id)));
+  if (selected) englishTopic.value = selected;
   byId('recall-nav').replaceChildren();
   topics.forEach(topic => {
     const btn = document.createElement('button');

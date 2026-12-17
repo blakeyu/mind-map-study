@@ -26,7 +26,7 @@ npm run dev       # http://localhost:3000/
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-`npm test` runs the Node review and rebuild tests. `npm run build` is a placeholder. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+`npm test` runs the Node review, rebuild and vocabulary tests. `npm run build` is a placeholder. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -40,6 +40,7 @@ git diff --check  # whitespace checks for unstaged changes
 | `course-zh.js` | Simplified Chinese Chemistry titles and explanations keyed by ID |
 | `chemistry-links.js` | Bilingual concept labels for 16 Chemistry point IDs and 18 directed links. Keep both endpoints valid. |
 | `force-check.js` | Four bilingual Newton’s second law checks, feedback and outcome callbacks. Never changes self-ratings. |
+| `english.js` | One English/Chinese term pair per point, shared by Topics List details and optional vocabulary hints in English practice. |
 | `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry reuses directed links. Session only. |
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
@@ -87,6 +88,7 @@ chem11-language     zh-Hans
 
 ### 3. Recall Mode (`#panel-recall`)
 - Pick a topic or shuffle all points. The shared `#practice` dialog shows one prompt at a time.
+- `#start-english` launches one topic in English, independent of UI language. Keep controls localized. Retry only hinted cards with hints disabled; no storage writes.
 - Physics only: `#start-force-check` opens `startForceCheck(dialog, card, items, onResult)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
 
@@ -96,6 +98,7 @@ chem11-language     zh-Hans
 
 - **Chemistry:** Edit `chemistry.branches` in `app.js`. Units have `id`, `title`, `icon` and `topics`; topics have `id`, `title` and `keyPoints`. Points have `id`, `title` and `answer`. Update `titles[id]` for units/topics and `explanations[id] = [titleZh, answerZh]` for points in `course-zh.js`.
 - **Physics:** Edit `physics.branches` in `physics.js` using `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`. Both languages live together. Missing translations fall back to English, so check Chinese content explicitly.
+- Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. Use a short vocabulary cue, not a worked answer.
 - Keep IDs unique and stable. Never reuse a saved point ID for a different concept. Use trusted plain text, not external HTML; several renderers use `innerHTML`.
 - When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update the counts in both documentation files after content changes.
 - Style with CSS custom properties in `styles.css`. Preserve dark mode, reduced motion, keyboard focus and accessible names. Keep CSS self-contained.
@@ -112,6 +115,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Sidebar expands/collapses, topics navigate to content
 - [ ] Recall: topic and shuffle → reveal → rate → retry missed points → verify counts in all views
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
+- [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)

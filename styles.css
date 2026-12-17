@@ -1683,7 +1683,7 @@ body {
 }
 
 /* Physics checked practice shares the recall dialog, not the progress ring. */
-#force-check, .rebuild-intro {
+:is(#force-check, .rebuild-intro, .english-intro) {
   margin-bottom: 2rem;
   padding: 1.25rem;
   border: 1px solid var(--accent);
@@ -1691,8 +1691,8 @@ body {
   background: var(--bg-card);
   text-align: left;
 }
-#force-check h2, .rebuild-intro h2 { font-size: 1.35rem; margin-bottom: .5rem; }
-#force-check p, .rebuild-intro p { color: var(--text-secondary); margin-bottom: 1rem; }
+:is(#force-check, .rebuild-intro, .english-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+:is(#force-check, .rebuild-intro, .english-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
 #force-form fieldset { border: none; min-width: 0; margin: 1rem 0; }
 #force-form label {
   display: flex;
@@ -1782,3 +1782,32 @@ body {
 .rebuild-path select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rebuild-path ~ h3, .rebuild-path ~ p:not(:empty) { margin-top: .75rem; }
 .rebuild-path ~ .card-actions [hidden] { display: none; }
+
+.english-intro { min-width: 0; }
+#english-topic {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: .35rem;
+  padding: .6rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.hint-option { display: flex; align-items: center; gap: .5rem; padding: .9rem 0; cursor: pointer; }
+.hint-option input { width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--accent); }
+.term-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: .75rem;
+  margin: 1rem 0;
+  padding: .85rem;
+  background: var(--accent-light);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+.term-pair span { border-left: 1px solid var(--accent); padding-left: .75rem; }

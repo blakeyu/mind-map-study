@@ -2,6 +2,10 @@
 
 **Status:** Research and proposed next steps, not an approved release plan. Baseline: `a6fb559` on `main`. No student pilot has been run. This document summarizes the initial competitor and learning-science review; the sources below are starting points, not a new independent verification.
 
+**V1.5 Science in English prototype (December 16, 2026):** All 102 cards have one bilingual vocabulary cue in topic details. The separate English practice session uses English prompts and explanations with localized controls. Students can request a term pair, disable hints or retry hinted cards without support. Counts describe practice, not language proficiency or science mastery. No audio or session results are saved.
+
+**V1.5 verification and handoff:** The vocabulary tests check coverage and language labels. Isolated Chrome checks exercised all 31 topics in both interface languages, including hints, unassisted retry, topic selection across language switches, Escape and unchanged storage. Before classroom use, have a bilingual teacher review the cues. Ask students to explain a related example in English without a cue; distinguish missing vocabulary from missing science knowledge. Include `english.js` in any manual deployment.
+
 **V1.4 Rebuild Map prototype:** Three paths per course progress from one missing concept to a missing relationship and a longer path with three blanks. Chemistry reuses directed links, including polarity → intermolecular forces → boiling point. Physics connects velocity, acceleration and net force. Native dropdowns support keyboard and touch. The session reports first-try path matches only; spoken explanations are not graded or stored. This is guided reconstruction, not free-form mapping.
 
 **V1.4 verification:** Node tests check bilingual paths and distinct choices. Isolated Chrome checks covered both languages and courses at phone widths, retry, reveal, explanation, Escape and unchanged storage. Next, ask students to reconstruct a path without choices and explain a new example before expanding coverage.

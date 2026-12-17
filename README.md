@@ -20,6 +20,16 @@ Choose a course in the header. Chemistry opens by default. To start with Physics
 
 Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to close practice or return from a unit to the overview. The layout adapts to narrow screens and follows your device’s light or dark theme.
 
+### Science in English · 用英语学科学
+
+Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 102 cards has one vocabulary pair.
+
+In **Recall Mode → Science in English**, choose a topic and start practice. Prompts and explanations stay in English even when the controls are in Chinese. Try explaining the idea aloud before revealing the answer. **Chinese hint** shows a term pair, not the solution. Turn hints off before starting for English-only practice, or retry just the hinted cards without help at the end.
+
+The summary counts cards and hints, not accuracy. Speaking is not recorded or graded. This exercise leaves ratings and review dates unchanged.
+
+在 **主题列表 → 查看详情** 中对照中英文术语。在 **回忆练习 → 用英语学科学** 中选择主题，先用英语口头作答，再核对英文答案。可按需查看中文术语提示，也可关闭提示或在结束后用纯英语重练使用过提示的卡片。练习不录音、不评分，不改变自评或复习安排。
+
 ### Rebuild Map · 重建思维导图
 
 Choose **Rebuild Map** on the map or **Start rebuilding** in Recall Mode. Each course has three short paths: choose a missing concept, supply a relationship, then complete a longer path. Use the dropdowns with touch or keyboard and select **Check map**. After a mistake, retry the marked choices or select **Show map**.
@@ -60,7 +70,7 @@ The ring shows the percentage of the current course’s key points last rated **
 ```bash
 cd mind-map-study
 npm ci               # one-time setup
-npm test             # review and rebuild tests
+npm test             # review, rebuild and vocabulary tests
 npm run dev          # starts http://localhost:3000
 ```
 
@@ -68,7 +78,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `rebuild.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
+No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
 
 ## 📁 Project Structure
 
@@ -80,6 +90,7 @@ mind-map-study/
 ├── i18n.js         # Language selection and localized UI helpers
 ├── course-zh.js    # Simplified Chinese chemistry text keyed by ID
 ├── physics.js      # Bilingual Physics 11 data
+├── english.js      # Bilingual term pairs and spoken English practice
 ├── rebuild.js      # Bilingual concept path practice, session only
 ├── review.js       # Local-day scheduling, performance and saved record validation
 ├── force-check.js  # Physics checked practice and session feedback
