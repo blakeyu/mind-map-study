@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { examQuestions, gradeExam, formulaSheet } from '../exam.js';
+import { explanations } from '../course-zh.js';
+import { physics } from '../physics.js';
+
+const expected = {
+  chemistry: [[0.5, 3, 0.4, 125, 250, 3], [0.75, 4, 0.8, 150, 400, 5]],
+  physics: [[3, 4, 24, 50, 1.5, 20], [5, 7, 40, 75, 2.5, 32]]
+};
+const ids = {
+  chemistry: Object.keys(explanations),
+  physics: physics.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))
+};
+for (const [course, [first, second]] of Object.entries(expected)) {
+  const items = examQuestions(course);
+  const retry = examQuestions(course, true);
+  test(`${course} exam and retry cover the same six distinct course skills`, () => {
+    assert.equal(new Set(items.map(q => q.id)).size, 6);
+    assert.deepEqual(items.map(q => q.value), first);
+    assert.deepEqual(retry.map(q => q.value), second);
+    items.forEach((q, i) => {
+      assert.ok(ids[course].includes(q.id));
+      assert.equal(q.id, retry[i].id);
+      assert.notEqual(q.prompt, retry[i].prompt);
+      assert.notEqual(q.value, retry[i].value);
+      assert.ok(formulaSheet(course).includes(q.formula));
+      assert.ok(!formulaSheet(course).includes(q.work));
+    });
+  });
+  test(`${course} grades exact numeric answers without credit for missing or incorrect values`, () => {
+    assert.ok(gradeExam(items, first).every(result => result.correct));
+    const answers = [NaN, first[1] + 1, first[2]];
+    assert.deepEqual(gradeExam(items, answers).map(result => result.correct), [false, false, true, false, false, false]);
+  });
+}

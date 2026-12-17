@@ -411,6 +411,7 @@ const chemistry = {
 import { t, title, answer, score, setupLanguage } from './i18n.js';
 import { dayLabel, localDay, readReviews, record, reviewQueue } from './review.js';
 import { forceQuestions, startForceCheck } from './force-check.js';
+import { formulaSheet, startExam } from './exam.js';
 import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
 import { physics } from './physics.js';
@@ -742,6 +743,7 @@ document.addEventListener('visibilitychange', () => {
 
 function renderCourse() {
   const name = t(COURSE_DATA.course, COURSE_DATA.zh);
+  byId('exam-reference').innerHTML = formulaSheet(COURSE_DATA.id);
   document.title = t(`${name} Mind Map Study Tool (BC)`, `BC 省${name}思维导图`);
   byId('course-heading').textContent = t(`${name} — BC Curriculum`, `BC 省${name}课程`);
   byId('graph-container').setAttribute('aria-label', t(`${name} concept map`, `${name}思维导图`));
@@ -764,7 +766,20 @@ setupLanguage(() => {
 });
 const map = createMap(COURSE_DATA, state, practice);
 
+const weakButton = byId('start-weak');
+const weakCards = () => points.filter(point => state.progress[point.id] === 'unknown');
+weakButton.onclick = () => {
+  dialog.addEventListener('close', () => {
+    if (weakButton.disabled) byId('weak-heading').focus();
+  }, { once: true });
+  practice(weakCards());
+};
+byId('start-exam').onclick = () => startExam(dialog, card, COURSE_DATA.id);
+
 function updateProgress() {
+  const weakCount = weakCards().length;
+  weakButton.disabled = !weakCount;
+  weakButton.textContent = weakCount ? t(`Practise flagged cards · ${weakCount}`, `重练待复习卡片 · ${weakCount}`) : t('No cards flagged', '暂无待复习卡片');
   const count = known(points);
   const ratio = count / points.length;
   byId('progress-ring-fill').style.strokeDashoffset = 125.66 * (1 - ratio);

@@ -26,7 +26,7 @@ npm run dev       # http://localhost:3000/
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-`npm test` runs the Node review, rebuild and vocabulary tests. `npm run build` is a placeholder. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+`npm test` runs the Node review, exam, rebuild and vocabulary tests. `npm run build` is a placeholder. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -40,6 +40,7 @@ git diff --check  # whitespace checks for unstaged changes
 | `course-zh.js` | Simplified Chinese Chemistry titles and explanations keyed by ID |
 | `chemistry-links.js` | Bilingual concept labels for 16 Chemistry point IDs and 18 directed links. Keep both endpoints valid. |
 | `force-check.js` | Four bilingual Newton’s second law checks, feedback and outcome callbacks. Never changes self-ratings. |
+| `exam.js` | Six bilingual calculations per course, formula sheet and a second version for missed skills. Exam results are session-only. |
 | `english.js` | One English/Chinese term pair per point, shared by Topics List details and optional vocabulary hints in English practice. |
 | `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry reuses directed links. Session only. |
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
@@ -88,6 +89,7 @@ chem11-language     zh-Hans
 
 ### 3. Recall Mode (`#panel-recall`)
 - Pick a topic or shuffle all points. The shared `#practice` dialog shows one prompt at a time.
+- `#start-exam` opens an untimed numeric exam. Keep course point IDs consistent across variants. Exact comparison requires terminating answers. Do not write exam results to progress or review storage. `#start-weak` uses ordinary `practice()` on current `unknown` ratings, regardless of due date.
 - `#start-english` launches one topic in English, independent of UI language. Keep controls localized. Retry only hinted cards with hints disabled; no storage writes.
 - Physics only: `#start-force-check` opens `startForceCheck(dialog, card, items, onResult)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
@@ -115,6 +117,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Sidebar expands/collapses, topics navigate to content
 - [ ] Recall: topic and shuffle → reveal → rate → retry missed points → verify counts in all views
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
+- [ ] Exam practice: check required inputs, formula sheet, delayed scoring, changed numbers for misses only, no exam writes, and weak-card rating updates.
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.

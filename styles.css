@@ -1683,7 +1683,7 @@ body {
 }
 
 /* Physics checked practice shares the recall dialog, not the progress ring. */
-:is(#force-check, .rebuild-intro, .english-intro) {
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) {
   margin-bottom: 2rem;
   padding: 1.25rem;
   border: 1px solid var(--accent);
@@ -1691,8 +1691,8 @@ body {
   background: var(--bg-card);
   text-align: left;
 }
-:is(#force-check, .rebuild-intro, .english-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
-:is(#force-check, .rebuild-intro, .english-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
 #force-form fieldset { border: none; min-width: 0; margin: 1rem 0; }
 #force-form label {
   display: flex;
@@ -1811,3 +1811,24 @@ body {
   overflow-wrap: anywhere;
 }
 .term-pair span { border-left: 1px solid var(--accent); padding-left: .75rem; }
+
+#weak-heading { margin: 1.25rem 0 .4rem; font-size: 1rem; }
+#start-weak:disabled { opacity: .7; cursor: default; }
+.formula-sheet { margin: 1rem 0; text-align: left; }
+.formula-sheet summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+.formula-sheet dt { margin-top: .75rem; font-weight: 600; }
+.formula-sheet dd { font-size: .9rem; color: var(--text-secondary); }
+.exam-item { display: block; border-top: 1px solid var(--border); padding: 1rem 0; }
+.exam-item span { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; }
+.exam-item input {
+  width: 9rem;
+  padding: .55rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: inherit;
+  border: 1px solid var(--border-strong);
+  font: inherit;
+}
+.exam-item h3 { font-size: 1rem; }
+.exam-item p { margin: .4rem 0; }
+.exam-item strong { overflow-wrap: anywhere; }
