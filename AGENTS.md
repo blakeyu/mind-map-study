@@ -28,7 +28,7 @@ npm run build     # copy runtime files into dist/ (Netlify publish folder)
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, Chemistry formula data and the published file list, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, Chemistry formula and diagram data and the published file list, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -47,6 +47,7 @@ The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, C
 | `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry reuses directed links. Session only. |
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
 | `formulas.js` | Chemistry formulas grouped as core, support and extension, each linked to a point ID. Reference sheet, print view and session-only self-test. Add a course key to enable it for Physics. |
+| `diagrams.js` | Original inline SVG diagrams for the formula sheet (currently the mole roadmap) and the session-only fill-in task. Uses theme variables; text is escaped. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server; `build` runs `scripts/build.mjs` |
@@ -126,7 +127,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
 - [ ] Exam practice: check required inputs, formula sheet, delayed scoring, changed numbers for misses only, no exam writes, and weak-card rating updates.
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
-- [ ] Formula sheet: three groups, Chinese text, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview, Escape, no storage changes and hidden for Physics.
+- [ ] Formula sheet: mole roadmap in light/dark and Chinese, fill-in task (wrong marks, show answers, back), three groups, Chinese text, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview, Escape, no storage changes and hidden for Physics.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)

@@ -1,4 +1,5 @@
 import { t } from './i18n.js';
+import { moleRoadmap, startRoadmapTask } from './diagrams.js';
 
 // Chemistry 11 formulas grouped by docs/chemistry-formulas-review.md:
 // core = named by the BC curriculum, support = commonly taught alongside,
@@ -172,6 +173,9 @@ export function startFormulas(dialog, card, course, { pointTitle, openPoint }) {
         <button type="button" class="btn btn-secondary" data-test="all">${t('Test all formulas', '自测全部公式')}</button>
         <button type="button" class="btn btn-secondary" id="print-formulas">${t('Print', '打印')}</button>
       </div>
+      ${course === 'chemistry' ? `<figure class="formula-diagram">${moleRoadmap()}
+        <figcaption>${t('Every mole calculation passes through n. Cover the arrows and say each operation before you look.', '所有物质的量计算都经过 n。遮住箭头，先说出每一步运算再看。')}</figcaption>
+        <button type="button" class="btn btn-secondary btn-sm" id="roadmap-task">${t('Fill in the roadmap', '填写路线图')}</button></figure>` : ''}
       ${sheet(items, pointTitle)}`;
     card.querySelectorAll('[data-test]').forEach(button => {
       button.onclick = () => quiz(button.dataset.test === 'core' ? items.filter(item => item.level === 'core') : items);
@@ -180,6 +184,8 @@ export function startFormulas(dialog, card, course, { pointTitle, openPoint }) {
       button.onclick = () => { dialog.close(); openPoint(button.dataset.point); };
     });
     find('#print-formulas').onclick = () => window.print();
+    const task = find('#roadmap-task');
+    if (task) task.onclick = () => startRoadmapTask(card, showSheet);
     find('#question').focus();
   }
 

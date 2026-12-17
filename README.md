@@ -34,9 +34,11 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 
 Open **Recall Mode → Formula sheet** for every Chemistry formula in three groups: **Core BC Chemistry 11** (named in the curriculum), **Also useful** (commonly taught alongside) and **Beyond Chemistry 11** (in this app but not on the Chemistry 11 content list). Each formula shows its symbols and units, when to use it, a common mistake and a link to the card that teaches it. **Print** prints just the sheet.
 
+The sheet opens with a **mole roadmap**: moles in the centre, with the operation on each arrow to and from mass, particles, gas volume at STP and solution concentration, plus the mole-ratio step between two substances. **Fill in the roadmap** hides the nine operations; choose each one, check, fix the marked ones or show the answers. It is session-only.
+
 **Test core formulas** or **Test all formulas** shows each formula's name and when to use it. Write the formula from memory (not graded), reveal it, then choose **Got it** or **Not yet**. You can retry the ones you missed. The self-test is session-only and never changes ratings or reviews. The scope follows [the formula coverage review](docs/chemistry-formulas-review.md), which still needs teacher sign-off.
 
-在 **回忆练习 → 公式表** 中按“核心公式”“常用补充公式”“超出化学 11 范围”三组查看所有化学公式，包括符号和单位、使用场景、常见错误以及对应的知识点。自测时先根据名称和使用场景写出公式，再核对并自评。自测结果不会保存。
+公式表开头的 **物质的量换算路线图** 展示质量、粒子数、标准状况下气体体积和溶液浓度与物质的量之间的换算，可隐藏运算后填写。在 **回忆练习 → 公式表** 中按“核心公式”“常用补充公式”“超出化学 11 范围”三组查看所有化学公式，包括符号和单位、使用场景、常见错误以及对应的知识点。自测时先根据名称和使用场景写出公式，再核对并自评。自测结果不会保存。
 
 ### Exam practice · 考前练习
 
@@ -98,7 +100,7 @@ The ring shows the percentage of the current course’s key points last rated **
 ```bash
 cd mind-map-study
 npm ci               # one-time setup
-npm test             # review, exam, rebuild, vocabulary, formula and build list tests
+npm test             # review, exam, rebuild, vocabulary, formula, diagram and build list tests
 npm run build        # copy the runtime files into dist/
 npm run dev          # starts http://localhost:3000
 ```
@@ -107,7 +109,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/` without changing them: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js` and `formulas.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/` without changing them: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js` and `diagrams.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
 Every response is revalidated (`max-age=0, must-revalidate`) because filenames are not versioned, so returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check both `/` and `/?course=physics` in a fresh browser profile and open **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
@@ -130,6 +132,7 @@ mind-map-study/
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
 ├── formulas.js     # Chemistry formula sheet, print view and self-test
+├── diagrams.js     # Mole roadmap SVG and its fill-in task
 ├── scripts/build.mjs # Runtime file list; copies it to dist/ for Netlify
 ├── tests/          # Node tests for scheduling, exams, vocabulary and map paths
 ├── docs/           # Curriculum audit, learning research, roadmap and improvement backlog

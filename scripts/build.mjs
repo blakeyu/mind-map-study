@@ -19,7 +19,8 @@ export const runtimeFiles = [
   'force-check.js',
   'inline-links.js',
   'chemistry-links.js',
-  'formulas.js'
+  'formulas.js',
+  'diagrams.js'
 ];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');

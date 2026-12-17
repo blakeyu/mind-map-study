@@ -60,5 +60,7 @@ Keep these cards, but label them as going beyond Chemistry 11 on the formula pag
 ## Follow-up
 
 - [x] Add cards for the four gaps (kp49–kp52) and a formula page with core, supporting and extension sections (V1.7).
+- [x] Mole roadmap diagram with a fill-in task at the top of the formula sheet. The BC curriculum documents contain no diagrams (only Ministry logos), so diagrams are original. Its competency "construct, analyze, and interpret graphs, models, and/or diagrams" supports adding them.
+- [ ] Possible next diagrams: exothermic and endothermic energy diagram for ΔH; dilution and mixing beakers.
 - [ ] Rebalance the mock exam toward section 1 skills.
 - [ ] Teacher sign-off on this review.
