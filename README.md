@@ -1,6 +1,6 @@
 # Chemistry 11 & Physics 11 Mind Maps (BC Curriculum)
 
-Study BC Grade 11 science in English or Simplified Chinese. Both courses include an interactive mind map, topic explanations and self-rated recall practice.
+Study BC Grade 11 science in English or Simplified Chinese. Explore the mind map, review vocabulary in both languages, practise due cards or take a short calculation exam.
 
 | Course | Units | Topics | Key points |
 |---|---:|---:|---:|
@@ -14,11 +14,21 @@ Choose a course in the header. Chemistry opens by default. To start with Physics
 
 ## How to study
 
-1. **Mind Map:** Select a unit to explore its topics. Hide labels, try to name each item, then select it to check. Select a visible topic or key point to practise, or the centre node to practise the whole unit or course.
+1. **Mind Map:** Select a unit to explore its topics. Hide labels, try to name each item, then select it to check. Select an unmarked topic or key point to practise, or the centre node to practise the whole unit or course. Chemistry nodes marked ↗ open connections first.
 2. **Topics List:** Expand a unit, select a topic and choose **View Details** to read a full explanation.
 3. **Recall Mode:** Pick a topic or **Shuffle** the current course. Answer from memory, reveal the explanation and choose **Knew it** or **Needs review**. At the end, retry points you missed in that session.
 
 Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to close practice or return from a unit to the overview. The layout adapts to narrow screens and follows your device’s light or dark theme.
+
+### Which activities save progress?
+
+| Activity | What this browser saves |
+|---|---|
+| Self-recall from the map, a topic, Shuffle, Daily review or Weak areas | Latest rating, review schedule and self-recall counts. Only these ratings change the ring. |
+| Physics checked practice, including due questions | A separate schedule and performance counts, not your typed answers. |
+| Exam practice and its retry, Science in English, Rebuild Map | Nothing from the session. These activities do not change ratings or due dates. |
+
+**Daily review** selects items by due date. **Weak areas** selects cards by their latest self-rating. A card can be in both lists.
 
 ### Exam practice · 考前练习
 
@@ -59,7 +69,7 @@ Use **Hint** for a cue. After an incorrect answer, try again or show the worked 
 Open **Recall Mode → Daily review** to practise due items, oldest first. **Review schedule** shows why and when each item returns. Previous ratings without dates appear as due without contributing to performance scores. You can still practise any topic manually.
 
 - Misses, hints, retries and viewed solutions bring the item back tomorrow. A successful self-rating or independent checked answer starts a three-day interval. Success on due dates increases the interval to 7, 14, then 30 days. Early successes don’t advance it.
-- Each item contributes one first attempt per local day, even if you retry. Opening a hint counts as assisted practice. Retention counts only due reviews following a success, separately for self-ratings and checked answers. These scores do not establish mastery.
+- Each item contributes one first attempt per local day, even if you retry. Opening a hint in Physics checked practice counts as assisted practice, even if you close the question. Chinese vocabulary hints in Science in English do not affect reviews. Retention counts only due reviews following a success, separately for self-ratings and checked answers. These scores do not establish mastery.
 
 在 **回忆练习 → 每日复习** 中查看到期项目和复习安排。答错、使用提示、重试或查看解析后，第二天再练。成功后按 3、7、14、30 天的间隔复习。每天每题只统计首次尝试，自评和自动批改分别计算。
 
@@ -90,6 +100,8 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 No build step or backend is required. Publish `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js` and `chemistry-links.js` together. For a manual upload, stage just these files rather than uploading your working directory. `assets/` and `node_modules/` are local-only and not required at runtime. For Netlify, see `netlify.toml` for the publish directory, cache rules and headers.
 
+After deployment, check both `/` and `/?course=physics` in a fresh browser profile. Open **Exam practice** and **Science in English** to confirm the new modules loaded. If a returning browser shows older content, check its cache: the Netlify configuration gives unversioned assets a long cache lifetime. The deployed site does not share progress with localhost.
+
 ## 📁 Project Structure
 
 ```
@@ -108,7 +120,10 @@ mind-map-study/
 ├── inline-links.js # Inline Chemistry relationship questions and navigation
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
-├── package.json    # Dev only: `serve` for local dev
+├── tests/          # Node tests for scheduling, exams, vocabulary and map paths
+├── docs/           # Curriculum audit, learning research, roadmap and improvement backlog
+├── AGENTS.md       # Architecture, editing conventions and browser checks
+├── package.json    # Local server and test commands
 ├── netlify.toml    # Netlify headers, caching, security
 └── README.md       # This file
 ```

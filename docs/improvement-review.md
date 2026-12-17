@@ -1,0 +1,48 @@
+# Improvement review and backlog
+
+**Status:** Suggestions from a repository review on December 16, 2026, at V1.6 (`aa918bb`). Nothing here is implemented or approved. Read alongside [Learning research and proposed roadmap](learning-research.md). Tick items off or move them into the roadmap as decisions are made.
+
+At review time, `npm test` passed 17/17 and `git diff --check` was clean. The app was not checked in a browser during the review.
+
+## Recommended order
+
+1. **Now:** engineering fixes 1–3 in section 4 (about an hour, protects the live site).
+2. **Next:** progress export/import (section 2) and course content in separate data files (section 3).
+3. **Then:** more checked questions and a "Build a branch" mode (section 1).
+4. **In parallel:** teacher content review, then a small student pilot.
+
+## 1. Learning design (highest impact)
+
+**Students view the map more than they build it.** The research cited in `learning-research.md` found larger effects for constructing concept maps than for studying provided ones. The map is fixed; Rebuild Map offers only three dropdown paths per course.
+
+- [ ] Add a **Build a branch** mode: hide a topic's key points, let the student type or place them, then compare with the real map. Support tap and keyboard, not only drag.
+- [ ] Let students add their own notes or example nodes to the map.
+
+**The progress ring measures confidence, not knowledge.** 100% means every card was last self-rated *Knew it*.
+
+- [ ] Replace the single ring with levels based on evidence: *Not started → Learning → Developing → Mastered*. Example rule: "Mastered" needs a correct answer without a hint on a review at least 7 days after the first. Define the rule before showing the label.
+- [ ] Ask for a short typed answer before **Reveal answer**, even if ungraded, to make self-ratings more honest.
+
+**Checked practice covers very little.** Only the Physics `net` point has answer-checked questions, and the exams have six questions per course.
+
+- [ ] Grow the checked question banks (target 2–3 per key point) before adding more modes. Keep stable question IDs.
+
+## 2. Product and user experience
+
+- [ ] **Simplify Recall Mode.** Topic, Shuffle, Daily review, Weak areas, Exam, Science in English, Rebuild Map and checked practice all compete for attention. Add one **Today** session that mixes due, weak and a few new cards. Move the other modes under "More practice".
+- [ ] **Progress export/import.** All progress lives in localStorage and is lost when browser data is cleared or the student changes device. Export/import a JSON file (or QR code). Listed as V2 in the roadmap; suggested earlier.
+- [ ] **Offline use.** Add a service worker and web app manifest so the app works offline and can be added to a phone home screen. Coordinate with the cache fix below.
+
+## 3. Content scaling
+
+- [ ] Move Chemistry content out of `app.js` (about 400 of 899 lines) so each course has its own data file in one shared format.
+- [ ] Add a content check (Node test) for unique IDs, a Chinese translation and a vocabulary entry for every point, and valid link endpoints. This makes adding Biology 11 or Math 11 a content task and lets a teacher edit safely.
+- [ ] **Teacher review is the gating item** before classroom use (see `curriculum-audit.md`).
+
+## 4. Engineering fixes (small, do first)
+
+1. [ ] **Stale code after deploys.** `netlify.toml` sends `max-age=31536000, immutable` for every file except `*.html`, but JS/CSS filenames never change. Use `max-age=0, must-revalidate` (or a short max-age) for `.js` and `.css`, or add version numbers to filenames.
+2. [ ] **Private files are published.** `publish = "."` serves `docs/`, `tests/`, `AGENTS.md` and `package.json`. Publish a dedicated folder or block those paths. Keep the README deployment list in step.
+3. [ ] **Outdated files.** Remove or move `Chemistry 11 mind map (BC).md` (describes an early prototype with 46 points). Update `name` and `description` in `package.json`, which still say Chemistry only.
+4. [ ] **No browser tests.** Add a few Playwright tests based on the manual checklist in `AGENTS.md`: practice dialog, map, saving and reset, keyboard.
+5. [ ] **Tab keyboard support.** Add arrow-key navigation to the tab list (ARIA tabs pattern).

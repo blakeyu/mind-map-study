@@ -14,7 +14,7 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Physics 11 | `/?course=physics` | 8 | 16 | 54 | `physics11-progress` |
 | **Total** | | **16** | **31** | **102** | |
 
-**Next-session handoff:** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. It includes the competitor review, content flags, proposed first experiment and student pilot. The inline Chemistry link prototype implements part of the map proposal. Physics checked practice is implemented for `net` only. The student pilot remains a proposal.
+**Next-session handoff (V1.6):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English and mini mock exams. The exams cover six skills per course, not the full curriculum. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
 
 ## Quick commands
 
@@ -22,11 +22,12 @@ Run from the repository root with Node.js and npm installed:
 
 ```bash
 npm ci            # install locked development dependencies
+npm test          # Node tests in tests/*.test.mjs
 npm run dev       # http://localhost:3000/
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-`npm test` runs the Node review, exam, rebuild and vocabulary tests. `npm run build` is a placeholder. Use the browser checklist below. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover scheduling, exam answers, rebuild paths and vocabulary data, not browser interactions. Use the browser checklist below. `npm run build` is a placeholder. Keep `node_modules/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -80,16 +81,18 @@ chem11-language     zh-Hans
 
 ### 1. Mind Map Graph (`#panel-graph`)
 - Fixed layout with SVG links and native buttons; compact vertical tree on narrow screens.
-- Select a unit to focus its topics and key points. Select a topic, key point, or central node for practice.
+- Select a unit to focus its topics and key points. Unmarked topics, key points and the central node start recall. Chemistry ↗ nodes open inline connections first; the expansion has a practice button.
 - Hide labels and reveal them individually. Leaf markers show saved recall status.
-- Drag to pan; toolbar or +/−/0 to zoom/reset. Escape returns to overview.
+- Drag to pan; toolbar or +/−/0 to zoom/reset. Escape closes an open dialog first, then collapses a connection or returns from a unit to the overview.
 
 ### 2. Topics List (`#panel-list`)
-- Expand units, browse topic cards, and open full explanations.
+- Expand units, browse topic cards, and open full explanations with English/Chinese vocabulary pairs.
 
 ### 3. Recall Mode (`#panel-recall`)
-- Pick a topic or shuffle all points. The shared `#practice` dialog shows one prompt at a time.
-- `#start-exam` opens an untimed numeric exam. Keep course point IDs consistent across variants. Exact comparison requires terminating answers. Do not write exam results to progress or review storage. `#start-weak` uses ordinary `practice()` on current `unknown` ratings, regardless of due date.
+- The shared `#practice` dialog hosts several modes. Topic, shuffle, daily self-recall and weak-card sessions use `practice()` one card at a time. Exams show all questions before submission.
+- `renderReviews()` builds separate self-recall and Physics checked queues. Only self-ratings change the progress ring. Using a hint in Physics checked practice records an assisted attempt immediately, even if the student exits.
+- `[data-rebuild]` launches `startRebuild()` from either the map or Recall Mode. It counts first-try paths only and never updates storage.
+- `#start-exam` opens an untimed numeric exam. Keep course point IDs consistent across variants. Grading uses strict numeric equality. Verify computed values against the intended decimal input for both variants in `tests/exam.test.mjs`. Do not write exam results to progress or review storage. `#start-weak` uses ordinary `practice()` on current `unknown` ratings, regardless of due date.
 - `#start-english` launches one topic in English, independent of UI language. Keep controls localized. Retry only hinted cards with hints disabled; no storage writes.
 - Physics only: `#start-force-check` opens `startForceCheck(dialog, card, items, onResult)` in the same dialog, separately from self-rated recall. A correct retry stays a retry even if a hint was used.
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
@@ -102,7 +105,7 @@ chem11-language     zh-Hans
 - **Physics:** Edit `physics.branches` in `physics.js` using `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`. Both languages live together. Missing translations fall back to English, so check Chinese content explicitly.
 - Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. Use a short vocabulary cue, not a worked answer.
 - Keep IDs unique and stable. Never reuse a saved point ID for a different concept. Use trusted plain text, not external HTML; several renderers use `innerHTML`.
-- When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update the counts in both documentation files after content changes.
+- When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update counts in `README.md` and `AGENTS.md` after content changes. When adding a runtime module, update the README deployment list and project tree.
 - Style with CSS custom properties in `styles.css`. Preserve dark mode, reduced motion, keyboard focus and accessible names. Keep CSS self-contained.
 
 ## Testing Checklist
