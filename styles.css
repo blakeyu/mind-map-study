@@ -1880,25 +1880,40 @@ body {
   .formula-card { break-inside: avoid; }
 }
 
-/* Mole roadmap diagram (diagrams.js) */
+/* Formula sheet diagrams (diagrams.js) */
 .formula-diagram { margin: 1.25rem 0 0; padding: .75rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-secondary); }
 .formula-diagram figcaption { margin: .5rem 0; font-size: .85rem; color: var(--text-secondary); }
-.roadmap { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; font-family: inherit; }
-.roadmap .node rect { fill: var(--bg-tertiary); stroke: var(--border-strong); }
-.roadmap .node.hub rect { fill: var(--accent-light); stroke: var(--accent); stroke-width: 1.5; }
-.roadmap .node-title { fill: var(--text-primary); font-size: 14px; font-weight: 600; }
-.roadmap .node-detail { fill: var(--text-secondary); font-size: 13px; }
-.roadmap .arrows line { stroke: var(--text-secondary); stroke-width: 1.6; }
-.roadmap marker path { fill: var(--text-secondary); }
-.roadmap .op { fill: var(--accent-strong); font-size: 14px; font-weight: 700; }
-.roadmap .op.blank { fill: var(--text-primary); font-size: 16px; }
-.roadmap .op.right { fill: var(--success); }
-.roadmap .op.wrong { fill: var(--danger); }
-.roadmap .section { fill: var(--text-primary); font-size: 13px; font-weight: 600; }
-.roadmap .note { fill: var(--text-secondary); font-size: 12px; }
-.roadmap-task label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: .4rem 0; border-bottom: 1px dashed var(--border); font-size: .9rem; }
-.roadmap-task select { min-width: 9.5rem; padding: .35rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-secondary); color: var(--text-primary); font: inherit; }
-.roadmap-task select[aria-invalid="true"] { border-color: var(--danger); }
-#card-body .roadmap-status { min-height: 1.5em; margin-top: .75rem; color: var(--text-primary); font-weight: 600; }
+.diagram { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; font-family: inherit; }
+.diagram .node rect { fill: var(--bg-tertiary); stroke: var(--border-strong); }
+.diagram .node.hub rect { fill: var(--accent-light); stroke: var(--accent); stroke-width: 1.5; }
+.diagram .node-title { fill: var(--text-primary); font-size: 14px; font-weight: 600; }
+.diagram .node-detail { fill: var(--text-secondary); font-size: 13px; }
+.diagram .arrows line { stroke: var(--text-secondary); stroke-width: 1.6; }
+.diagram marker path { fill: var(--text-secondary); }
+.diagram .op { fill: var(--accent-strong); font-size: 14px; font-weight: 700; }
+.diagram .op.blank { fill: var(--text-primary); font-size: 16px; }
+.diagram .op.right { fill: var(--success); }
+.diagram .op.wrong { fill: var(--danger); }
+.diagram .section { fill: var(--text-primary); font-size: 13px; font-weight: 600; }
+.diagram .note { fill: var(--text-secondary); font-size: 12px; }
+.diagram-task label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: .4rem 0; border-bottom: 1px dashed var(--border); font-size: .9rem; }
+.diagram-task select { min-width: 9.5rem; padding: .35rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-secondary); color: var(--text-primary); font: inherit; }
+.diagram-task select[aria-invalid="true"] { border-color: var(--danger); }
+#card-body .diagram-status { min-height: 1.5em; margin-top: .75rem; color: var(--text-primary); font-weight: 600; }
 @media print { .formula-diagram .btn { display: none; } .formula-diagram { break-inside: avoid; } }
 @media (max-width: 480px) { .formula-diagram { padding: .5rem 0; border: 0; background: none; } }
+
+.diagram .axis, .diagram .beaker path { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; }
+.diagram .level { fill: none; stroke: var(--border-strong); stroke-dasharray: 4 4; }
+.diagram .curve { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.diagram .arrows .dh { stroke: var(--accent-strong); stroke-width: 2; }
+.diagram .vertical { transform-box: fill-box; transform-origin: center; transform: rotate(-90deg); }
+.diagram .note.strong { font-weight: 700; fill: var(--text-primary); }
+.diagram .formula { fill: var(--text-primary); font-size: 15px; font-weight: 700; }
+.diagram .beaker .liquid { fill: var(--accent-light); stroke: none; }
+.diagram .ion { stroke: var(--bg-secondary); stroke-width: 1; }
+.diagram .ion.solute { fill: var(--accent); }
+.diagram .ion.na { fill: var(--accent); }
+.diagram .ion.ca { fill: var(--warning); }
+.diagram .ion.cl { fill: var(--success); }
+.formula-diagram + .formula-card { border-top: 0; }

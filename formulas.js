@@ -1,5 +1,5 @@
 import { t } from './i18n.js';
-import { moleRoadmap, startRoadmapTask } from './diagrams.js';
+import { diagrams, diagramFigure, startDiagramTask } from './diagrams.js';
 
 // Chemistry 11 formulas grouped by docs/chemistry-formulas-review.md:
 // core = named by the BC curriculum, support = commonly taught alongside,
@@ -144,6 +144,9 @@ export const formulas = {
 const esc = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pair = text => esc(t(...text));
 
+// Diagrams shown on the sheet: one at the top, others after the formula they explain.
+const diagramAfter = { enthalpy: 'energy', mixing: 'solutions' };
+
 // Reference view: every formula grouped by level, with a link to its key point.
 function sheet(items, pointTitle) {
   return Object.entries(levels).map(([level, [heading, intro]]) => {
@@ -156,7 +159,7 @@ function sheet(items, pointTitle) {
         <p><strong>${t('Use when', '何时使用')}:</strong> ${pair(item.use)}</p>
         <p><strong>${t('Watch out', '注意')}:</strong> ${pair(item.mistake)}</p>
         <button type="button" class="btn btn-secondary btn-sm" data-point="${item.point}">${t('Study card', '查看知识点')} · ${pointTitle(item.point)}</button>
-      </article>`).join('')}</section>`;
+      </article>${diagramAfter[item.id] ? diagramFigure(diagrams[diagramAfter[item.id]]) : ''}`).join('')}</section>`;
   }).join('');
 }
 
@@ -173,9 +176,7 @@ export function startFormulas(dialog, card, course, { pointTitle, openPoint }) {
         <button type="button" class="btn btn-secondary" data-test="all">${t('Test all formulas', '自测全部公式')}</button>
         <button type="button" class="btn btn-secondary" id="print-formulas">${t('Print', '打印')}</button>
       </div>
-      ${course === 'chemistry' ? `<figure class="formula-diagram">${moleRoadmap()}
-        <figcaption>${t('Every mole calculation passes through n. Cover the arrows and say each operation before you look.', '所有物质的量计算都经过 n。遮住箭头，先说出每一步运算再看。')}</figcaption>
-        <button type="button" class="btn btn-secondary btn-sm" id="roadmap-task">${t('Fill in the roadmap', '填写路线图')}</button></figure>` : ''}
+      ${course === 'chemistry' ? diagramFigure(diagrams.roadmap) : ''}
       ${sheet(items, pointTitle)}`;
     card.querySelectorAll('[data-test]').forEach(button => {
       button.onclick = () => quiz(button.dataset.test === 'core' ? items.filter(item => item.level === 'core') : items);
@@ -184,8 +185,9 @@ export function startFormulas(dialog, card, course, { pointTitle, openPoint }) {
       button.onclick = () => { dialog.close(); openPoint(button.dataset.point); };
     });
     find('#print-formulas').onclick = () => window.print();
-    const task = find('#roadmap-task');
-    if (task) task.onclick = () => startRoadmapTask(card, showSheet);
+    card.querySelectorAll('[data-diagram]').forEach(button => {
+      button.onclick = () => startDiagramTask(card, diagrams[button.dataset.diagram], showSheet);
+    });
     find('#question').focus();
   }
 
