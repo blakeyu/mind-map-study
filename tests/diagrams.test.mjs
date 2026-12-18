@@ -203,3 +203,35 @@ test('sinusoid features follow from a = 3, b = 2, c = π/4, d = 1', () => {
   const fn = x => a * Math.sin(b * (x - Math.PI / 4)) + d;
   assert.ok(Math.abs(fn(Math.PI / 2) - 4) < 1e-12 && Math.abs(fn(Math.PI) + 2) < 1e-12);
 });
+
+// Physics 12: seesaw 30 kg at 2.0 m, 40 kg; loop r = 10 m, 60 kg at 14 m/s; plates 100 V across 0.25 m.
+const g = 9.8;
+test('seesaw torques balance and the pivot carries both weights', () => {
+  const answer = id => diagrams.beam.steps.find(step => step.id === id).answer;
+  const [w1, w2] = [30 * g, 40 * g].map(w => Math.round(w));
+  assert.equal(answer('w1'), `${w1} N`);
+  assert.equal(answer('w2'), `${w2} N`);
+  assert.equal(answer('t1'), `${w1 * 2} N·m`);
+  assert.equal(Number(answer('d2').split(' ')[0]), w1 * 2 / w2);
+  assert.equal(answer('pivot'), `${w1 + w2} N`);
+});
+
+test('loop normal forces follow from N = m(v²/r ± g)', () => {
+  const answer = id => diagrams.loop.steps.find(step => step.id === id).answer;
+  const [m, v, r] = [60, 14, 10];
+  const a = v * v / r;
+  assert.equal(answer('accel'), `${a} m/s²`);
+  assert.equal(answer('weight'), `${Math.round(m * g)} N`);
+  assert.equal(answer('bottom'), `${Math.round(m * (g + a))} N`);
+  assert.equal(answer('top'), `${Math.round(m * (a - g))} N`);
+  assert.equal(answer('vmin'), `${Math.sqrt(g * r).toFixed(1)} m/s`);
+});
+
+test('plates field, force and energy use E = ΔV/d, F = qE and W = qΔV', () => {
+  const answer = id => diagrams.plates.steps.find(step => step.id === id).answer;
+  const [volts, d, e] = [100, 0.25, 1.6e-19];
+  assert.equal(answer('field'), `${volts / d} V/m`);
+  assert.equal(answer('mid'), `${volts / 2} V`);
+  assert.equal(answer('force'), `${(e * volts / d / 1e-17).toFixed(1)} × 10⁻¹⁷ N`);
+  assert.equal(answer('energy'), `${(e * volts / 1e-17).toFixed(1)} × 10⁻¹⁷ J`);
+});

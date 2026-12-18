@@ -4,8 +4,9 @@
 import chemistry from './chemistry/index.js';
 import chemistry12 from './chemistry12/index.js';
 import physics from './physics/index.js';
+import physics12 from './physics12/index.js';
 import math10 from './math10/index.js';
 import precalc12 from './precalc12/index.js';
 
-export const courses = [chemistry, chemistry12, physics, math10, precalc12];
+export const courses = [chemistry, chemistry12, physics, physics12, math10, precalc12];
 export const defaultCourse = courses[0];

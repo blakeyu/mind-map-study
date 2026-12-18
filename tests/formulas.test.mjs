@@ -48,7 +48,14 @@ const curriculumCore = {
     'geometric-sum', 'infinite-sum', 'sigma', 'log-definition', 'log-laws', 'change-base', 'common-natural',
     'log-function', 'remainder', 'factor-theorem', 'end-behaviour', 'multiplicity', 'rational-asymptotes', 'hole',
     'radian', 'coterminal', 'unit-circle', 'special-values', 'sinusoidal', 'tangent', 'general-solution',
-    'pythagorean-identity', 'quotient-identity', 'sum-difference', 'double-angle', 'reciprocal-ratios']
+    'pythagorean-identity', 'quotient-identity', 'sum-difference', 'double-angle', 'reciprocal-ratios'],
+  // docs/physics12-curriculum-review.md.
+  physics12: ['relative-velocity', 'lorentz', 'time-dilation', 'length-contraction', 'relativistic-mass',
+    'translational', 'torque', 'rotational', 'centripetal-acceleration', 'centripetal-force', 'apparent-weight',
+    'gravitation', 'gravitational-field', 'gravitational-pe', 'orbital-speed', 'escape-velocity', 'coulomb',
+    'electric-field', 'plates-field', 'electric-pe', 'electric-potential', 'work-charge', 'force-charge', 'force-wire',
+    'wire-field', 'solenoid', 'flux', 'faraday', 'motional-emf', 'transformer', 'impulse', 'conservation', 'elastic',
+    'ballistic', 'slope', 'linearize', 'graph-area']
 };
 
 test('every course lists the formulas its curriculum requires', () => {

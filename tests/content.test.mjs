@@ -87,6 +87,19 @@ const savedIds = {
     'sine-cosine-graphs', 'sinusoidal-transformations', 'tangent-graph', 'sinusoidal-model', 'first-degree-trig',
     'general-solution', 'second-degree-trig', 'calculator-trig', 'basic-identities', 'sum-difference',
     'double-angle', 'prove-identity', 'identity-equations'],
+  physics12: [
+    'frames-of-reference', 'relative-velocity', 'river-crossing', 'postulates', 'time-dilation',
+    'length-contraction', 'relativistic-mass', 'translational-equilibrium', 'tension-ropes', 'torque',
+    'rotational-equilibrium', 'centre-of-gravity', 'supported-beam', 'traditional-technologies', 'uniform-circular',
+    'centripetal-acceleration', 'centripetal-force', 'flat-curve', 'vertical-circle', 'loop-top', 'over-hill',
+    'universal-gravitation', 'gravitational-field', 'field-altitude', 'satellite-motion', 'gravitational-pe',
+    'orbit-change', 'escape-velocity', 'coulomb-law', 'electric-field', 'forces-2d', 'parallel-plates',
+    'electric-pe', 'electric-potential', 'potential-difference', 'accelerating-charges', 'charge-orbit',
+    'magnetic-field', 'wire-field', 'solenoid', 'force-on-charge', 'circular-path', 'force-on-wire',
+    'right-hand-rules', 'magnetic-flux', 'faraday-law', 'lenz-law', 'moving-rod', 'dc-motor', 'back-emf',
+    'generator', 'transformer', 'momentum', 'impulse', 'force-time-graph', 'conservation-momentum',
+    'collision-types', 'collisions-1d', 'collisions-2d', 'ballistic-pendulum', 'linearize', 'best-fit-slope',
+    'interpolate', 'area-under-curve'],
   physics: ['direction', 'components', 'resultant', 'slope', 'estimate', 'area', 'error', 'uniform', 'acceleration',
     'kinematics', 'vertical', 'horizontal', 'angled', 'inertia', 'net', 'pairs', 'normal', 'friction', 'spring', 'weight',
     'elevator', 'equilibrium-force', 'incline', 'angled-pull', 'machines', 'wedge', 'two-carts', 'work', 'kinetic',
@@ -104,7 +117,7 @@ test('saved card IDs are never removed or renamed', () => {
 });
 
 // Shipped courses keep their URL id and storage key; a new course needs new, unique ones.
-const shippedKeys = { chemistry: 'chem11-progress', chemistry12: 'chem12-progress', physics: 'physics11-progress', math10: 'math10-progress', precalc12: 'precalc12-progress' };
+const shippedKeys = { chemistry: 'chem11-progress', chemistry12: 'chem12-progress', physics: 'physics11-progress', math10: 'math10-progress', precalc12: 'precalc12-progress', physics12: 'physics12-progress' };
 test('courses keep their storage keys', () => {
   for (const [id, key] of Object.entries(shippedKeys)) assert.equal(courses.find(course => course.id === id)?.progressKey, key, id);
   assert.equal(new Set(courses.map(course => course.id)).size, courses.length, 'course ids are unique');
