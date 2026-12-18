@@ -365,7 +365,11 @@ const esc = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 const pair = text => esc(t(...text));
 
 // Diagrams shown on the sheet: one at the top, others after the formula they explain.
-const diagramAfter = { enthalpy: 'energy', mixing: 'solutions' };
+// Diagrams shown after a formula card, by course and formula id.
+export const diagramAfter = {
+  chemistry: { enthalpy: 'energy', mixing: 'solutions' },
+  physics: { 'graph-area': 'motion', incline: 'incline', parallel: 'circuits' }
+};
 
 // Reference view: every formula grouped by level, with a link to its key point.
 function sheet(items, pointTitle, course) {
@@ -381,7 +385,7 @@ function sheet(items, pointTitle, course) {
         <p><strong>${t('Use when', '何时使用')}:</strong> ${pair(item.use)}</p>
         <p><strong>${t('Watch out', '注意')}:</strong> ${pair(item.mistake)}</p>
         <button type="button" class="btn btn-secondary btn-sm" data-point="${item.point}">${t('Study card', '查看知识点')} · ${pointTitle(item.point)}</button>
-      </article>${diagramAfter[item.id] ? diagramFigure(diagrams[diagramAfter[item.id]]) : ''}`).join('')}</section>`;
+      </article>${diagramAfter[course]?.[item.id] ? diagramFigure(diagrams[diagramAfter[course][item.id]]) : ''}`).join('')}</section>`;
   }).join('');
 }
 

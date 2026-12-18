@@ -38,6 +38,10 @@ The Chemistry sheet opens with a **mole roadmap**: moles in the centre, with the
 
 Two more diagrams sit beside their formulas: **energy diagrams for ΔH** (exothermic and endothermic, with activation energy) after *Enthalpy change*, and **dilution and mixing beakers** after *Mixing two solutions*. Each has its own fill-in task.
 
+The Physics sheet has three diagrams of its own: a **velocity–time graph** (slope is acceleration, area is displacement) after *Area under a graph*, **forces on a ramp** (gravity, normal force, friction and the two components of gravity) after *Inclined plane*, and **series and parallel circuits** after *Parallel resistors*. Each has a fill-in task.
+
+物理公式表也有三幅可填写的图：速度–时间图（斜率与面积）、斜面受力图，以及串联与并联电路。
+
 **Test core formulas** or **Test all formulas** shows each formula's name and when to use it. Write the formula from memory (not graded), reveal it, then choose **Got it** or **Not yet**. You can retry the ones you missed. The self-test is session-only and never changes ratings or reviews. The scope follows [the formula coverage review](docs/chemistry-formulas-review.md), which still needs teacher sign-off.
 
 公式表开头的 **物质的量换算路线图** 展示质量、粒子数、标准状况下气体体积和溶液浓度与物质的量之间的换算，可隐藏运算后填写。在 **公式** 标签页中按“核心公式”“常用补充公式”（化学另有“超出化学 11 范围”）分组查看本课程的所有公式，包括符号和单位、使用场景、常见错误以及对应的知识点。自测时先根据名称和使用场景写出公式，再核对并自评。自测结果不会保存。
@@ -134,7 +138,7 @@ mind-map-study/
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
 ├── formulas.js     # Chemistry formula sheet, print view and self-test
-├── diagrams.js     # Formula sheet diagrams (mole roadmap, ΔH, dilution and mixing) and fill-in tasks
+├── diagrams.js     # Formula sheet diagrams (Chemistry and Physics) and fill-in tasks
 ├── scripts/build.mjs # Runtime file list; copies it to dist/ for Netlify
 ├── tests/          # Node tests for scheduling, exams, vocabulary and map paths
 ├── docs/           # Curriculum audit, learning research, roadmap and improvement backlog

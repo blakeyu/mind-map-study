@@ -49,5 +49,5 @@ The curriculum names these topics, but the app teaches them only qualitatively. 
 - [x] New card `error` (Graphical Analysis): percent error, percent difference, random and systematic error, significant figures. Physics now has 55 cards.
 - [x] `area` card: added area under a force–displacement graph as work.
 - [x] Physics formulas in the Formulas tab: 49 core and 5 supporting, each linked to its card. The tab now appears for both courses.
-- [ ] Possible Physics diagrams: motion graphs (x–t, v–t with slope and area), a free-body diagram on an incline, series and parallel circuits.
+- [x] Physics diagrams with fill-in tasks: a velocity–time graph (slope and area), forces on a ramp, and series and parallel circuits using the `series` and `parallel` card numbers. A position–time graph could follow.
 - [ ] Teacher sign-off on this review.
