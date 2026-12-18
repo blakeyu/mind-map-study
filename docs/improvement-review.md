@@ -33,7 +33,7 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 ## 2. Product and user experience
 
 - [ ] **Simplify Recall Mode.** Topic, Shuffle, Daily review, Weak areas, Exam, Science in English, Rebuild Map and checked practice all compete for attention. Add one **Today** session that mixes due, weak and a few new cards. Move the other modes under "More practice".
-- [x] **Progress export/import** (December 17, 2026): Recall Mode → Back up your progress saves both courses to one JSON file and loads it back after validation and confirmation (`progress-file.js`). A QR code or sync is not planned. Original note: all progress lives in localStorage and is lost when browser data is cleared or the student changes device. Export/import a JSON file (or QR code). Listed as V2 in the roadmap; suggested earlier.
+- [x] **Progress export/import** (December 17, 2026): Recall Mode → Back up your progress saves both courses to one JSON file and loads it back after validation and confirmation (`progress-file.js`). Automatic sync remains unapproved; see the [cross-device progress proposal and agent review brief](cross-device-progress.md). Original note: all progress lives in localStorage and is lost when browser data is cleared or the student changes device. Export/import a JSON file (or QR code). Listed as V2 in the roadmap; suggested earlier.
 - [ ] **Offline use.** Add a service worker and web app manifest so the app works offline and can be added to a phone home screen. Coordinate with the cache fix below.
 
 ## 3. Content scaling
