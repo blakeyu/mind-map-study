@@ -52,10 +52,19 @@ test('export then load restores both courses exactly', () => {
   assert.equal(fresh.getItem('chem11-language'), null, 'the language preference is not part of the file');
 });
 
-test('export survives missing or corrupt storage', () => {
+test('export survives missing or corrupt storage and leaves out empty courses', () => {
   const file = exportProgress(courses, new Storage({ 'chem11-progress': '{not json', 'physics11-progress-review-v1': '[]' }));
-  assert.deepEqual(file.courses.chemistry, { ratings: {}, reviews: { recall: {}, checked: {} } });
-  assert.deepEqual(file.courses.physics, { ratings: {}, reviews: { recall: {}, checked: {} } });
+  assert.deepEqual(file.courses, {});
+});
+
+test('a course with no progress is not in the file, so loading leaves it alone', () => {
+  const storage = new Storage({ 'chem11-progress': JSON.stringify({ kp1: 'known' }) });
+  const file = exportProgress(courses, storage);
+  assert.deepEqual(Object.keys(file.courses), ['chemistry']);
+  const other = new Storage({ 'physics11-progress': JSON.stringify({ net: 'known' }) });
+  applyProgress(parseProgressFile(JSON.stringify(file), courses), courses, other);
+  assert.equal(other.getItem('physics11-progress'), JSON.stringify({ net: 'known' }));
+  assert.equal(other.getItem('chem11-progress'), JSON.stringify({ kp1: 'known' }));
 });
 
 test('loading drops unknown cards, bad ratings and invalid review records', () => {

@@ -61,11 +61,13 @@ function read(storage, key) {
 
 export function exportProgress(courses, storage, now = new Date()) {
   const file = { app: APP, format: FORMAT, saved: now.toISOString(), courses: {} };
+  // Courses with no progress are left out: loading a file replaces every course in it,
+  // so an empty entry would only erase progress made in another browser.
   for (const course of courses) {
-    file.courses[course.id] = {
-      ratings: cleanRatings(read(storage, course.progressKey), course).ratings,
-      reviews: cleanReviews(read(storage, reviewKey(course)), course).reviews
-    };
+    const ratings = cleanRatings(read(storage, course.progressKey), course).ratings;
+    const reviews = cleanReviews(read(storage, reviewKey(course)), course).reviews;
+    const empty = !Object.keys(ratings).length && !Object.keys(reviews.recall).length && !Object.keys(reviews.checked).length;
+    if (!empty) file.courses[course.id] = { ratings, reviews };
   }
   return file;
 }

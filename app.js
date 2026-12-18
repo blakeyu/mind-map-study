@@ -510,13 +510,20 @@ function renderBackupStatus() {
 byId('export-progress').onclick = () => {
   const now = new Date();
   const name = progressFileName(now);
-  const blob = new Blob([JSON.stringify(exportProgress(backupCourses, localStorage, now), null, 2)], { type: 'application/json' });
+  const progress = exportProgress(backupCourses, localStorage, now);
+  const saved = backupCourses.filter(course => course.id in progress.courses);
+  if (!saved.length) {
+    showBackupStatus(['Nothing to save yet. Rate some cards first.', '暂无可保存的进度。请先练习并自评一些卡片。'], true);
+    return;
+  }
+  const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
   const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  showBackupStatus([`Saved ${name}. Keep it somewhere safe, such as your school drive.`, `已保存 ${name}。请把文件存放在安全的地方，例如学校网盘。`]);
+  const list = language => saved.map(course => course.label[language]).join(language ? '、' : ', ');
+  showBackupStatus([`Saved ${name} (${list(0)}). Keep it somewhere safe, such as your school drive.`, `已保存 ${name}（${list(1)}）。请把文件存放在安全的地方，例如学校网盘。`]);
 };
 const importFile = byId('import-file');
 byId('import-progress').onclick = () => importFile.click();
