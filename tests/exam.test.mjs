@@ -9,7 +9,9 @@ const expected = {
   chemistry: [[0.5, 3, 0.4, 4, 0.6, 858], [0.75, 4, 0.8, 6, 0.35, 1430]],
   chemistry12: [[24, 64, 2, 3, 0.072, 1.1], [15, 100, 3, 4, 0.15, 1.56]],
   physics: [[3, 4, 24, 50, 1.5, 20], [5, 7, 40, 75, 2.5, 32]],
-  math10: [[36, 3, 83, 3, 5, 607.5], [24, -0.5, 8, 4, 9, 595]]
+  math10: [[36, 3, 83, 3, 5, 607.5], [24, -0.5, 8, 4, 9, 595]],
+  // 3·2⁷; 8/(1 − 1/2); log₂ 16; 2x = 3(x − 1); P(2); sin θ = 1/2 in quadrant II. Retry: 5·3⁵; 27/(1 − 1/3); log₃ 27; 2(x + 1) = 3x; P(−1); cos θ = −1/2.
+  precalc12: [[384, 16, 4, 3, -4, 150], [1215, 40.5, 3, 2, 8, 120]]
 };
 const byId = Object.fromEntries(courses.map(course => [course.id, course]));
 const ids = Object.fromEntries(courses.map(course => [course.id,

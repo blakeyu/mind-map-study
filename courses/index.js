@@ -5,6 +5,7 @@ import chemistry from './chemistry/index.js';
 import chemistry12 from './chemistry12/index.js';
 import physics from './physics/index.js';
 import math10 from './math10/index.js';
+import precalc12 from './precalc12/index.js';
 
-export const courses = [chemistry, chemistry12, physics, math10];
+export const courses = [chemistry, chemistry12, physics, math10, precalc12];
 export const defaultCourse = courses[0];

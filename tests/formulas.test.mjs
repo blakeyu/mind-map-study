@@ -42,7 +42,13 @@ const curriculumCore = {
   math10: ['exponent-laws', 'zero-negative', 'gcf-lcm', 'distributive', 'binomial', 'common-factor', 'trinomial',
     'difference-squares', 'function-notation', 'slope', 'slope-intercept', 'point-slope', 'general-form',
     'parallel-perpendicular', 'horizontal-vertical', 'general-term', 'pythagorean', 'trig-ratios', 'inverse-trig',
-    'gross-pay', 'net-pay']
+    'gross-pay', 'net-pay'],
+  // docs/precalc12-curriculum-review.md.
+  precalc12: ['transformation', 'reflection', 'inverse', 'exponential', 'base-e', 'growth', 'geometric-term',
+    'geometric-sum', 'infinite-sum', 'sigma', 'log-definition', 'log-laws', 'change-base', 'common-natural',
+    'log-function', 'remainder', 'factor-theorem', 'end-behaviour', 'multiplicity', 'rational-asymptotes', 'hole',
+    'radian', 'coterminal', 'unit-circle', 'special-values', 'sinusoidal', 'tangent', 'general-solution',
+    'pythagorean-identity', 'quotient-identity', 'sum-difference', 'double-angle', 'reciprocal-ratios']
 };
 
 test('every course lists the formulas its curriculum requires', () => {

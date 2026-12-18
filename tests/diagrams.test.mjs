@@ -163,3 +163,43 @@ test('triangle ratios and angle match a 6-8-10 right triangle', () => {
   assert.equal(Number(answer('tan')), 6 / 8);
   assert.equal(answer('theta'), `${(Math.atan(6 / 8) * 180 / Math.PI).toFixed(1)}°`);
 });
+
+// Pre-calculus 12: unit circle; y = 2ˣ and y = log₂ x; y = 3 sin(2(x − π/4)) + 1.
+// Exact values such as −√3/2: an optional sign, an integer or √integer, and an optional denominator.
+const value = text => {
+  const [, sign, root, number, denominator = '1'] = text.match(/^(−?)(√?)(\d+)(?:\/(\d+))?$/);
+  return (sign ? -1 : 1) * (root ? Math.sqrt(number) : Number(number)) / Number(denominator);
+};
+test('unit circle coordinates are (cos θ, sin θ)', () => {
+  const answer = id => diagrams.unitcircle.steps.find(step => step.id === id).answer;
+  for (const [id, angle] of [['p30', Math.PI / 6], ['p45', Math.PI / 4], ['p60', Math.PI / 3], ['p90', Math.PI / 2], ['p150', 5 * Math.PI / 6]]) {
+    const [x, y] = answer(id).slice(1, -1).split(', ').map(value);
+    assert.ok(Math.abs(x - Math.cos(angle)) < 1e-12 && Math.abs(y - Math.sin(angle)) < 1e-12, id);
+    assert.ok(Math.abs(x * x + y * y - 1) < 1e-12, `${id} is on x² + y² = 1`);
+  }
+  assert.equal(answer('ref'), 'π/6', 'π − 5π/6');
+});
+
+test('exponential and logarithm diagram swaps coordinates', () => {
+  const answer = id => diagrams['exp-log'].steps.find(step => step.id === id).answer;
+  assert.equal(2 ** 3, 8);
+  assert.equal(answer('image'), '(8, 3)');
+  assert.equal(answer('log8'), String(Math.log2(8)));
+  assert.equal(answer('yint'), `(0, ${2 ** 0})`);
+  assert.equal(answer('xint'), `(${2 ** 0}, 0)`);
+});
+
+test('sinusoid features follow from a = 3, b = 2, c = π/4, d = 1', () => {
+  const answer = id => diagrams.sinusoid.steps.find(step => step.id === id).answer;
+  const [a, b, d] = [3, 2, 1];
+  assert.equal(answer('midline'), `y = ${d}`);
+  assert.equal(answer('amplitude'), String(a));
+  assert.equal(answer('max'), String(d + a));
+  assert.equal(answer('min'), `−${a - d}`);
+  assert.equal(2 * Math.PI / b, Math.PI);
+  // The cycle starts at π/4; the maximum is a quarter period (π/4) later and the cycle ends one period later.
+  assert.equal(answer('peak'), 'π/2');
+  assert.equal(answer('end'), '5π/4');
+  const fn = x => a * Math.sin(b * (x - Math.PI / 4)) + d;
+  assert.ok(Math.abs(fn(Math.PI / 2) - 4) < 1e-12 && Math.abs(fn(Math.PI) + 2) < 1e-12);
+});

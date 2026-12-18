@@ -73,6 +73,20 @@ const savedIds = {
     'compare-plans', 'pythagorean', 'trig-ratios', 'similar-triangles', 'missing-side', 'missing-angle',
     'elevation-depression', 'indirect-measurement', 'calculator-mode', 'income-types', 'gross-pay', 'commission',
     'deductions', 'net-pay', 'tax-brackets'],
+  precalc12: [
+    'parent-functions', 'translations', 'stretches', 'reflections', 'combined-transformations', 'inverse',
+    'inverse-graph', 'absolute-value', 'reciprocal-graph', 'composition', 'exponential-function',
+    'exponential-transformations', 'base-e', 'same-base', 'different-base', 'growth-decay', 'compound-interest',
+    'common-ratio', 'geometric-general-term', 'sequence-exponential', 'geometric-series', 'infinite-series',
+    'sigma-notation', 'series-applications', 'log-definition', 'common-natural', 'log-laws', 'change-of-base',
+    'log-function-graph', 'log-transformations', 'log-equations', 'doubling-time', 'log-scales',
+    'polynomial-division', 'remainder-theorem', 'factor-theorem', 'end-behaviour', 'zeros-multiplicity',
+    'turning-points', 'polynomial-equations', 'sketch-polynomial', 'rational-function', 'vertical-asymptote',
+    'horizontal-asymptote', 'point-discontinuity', 'rational-intercepts', 'rational-transform', 'radians',
+    'standard-position', 'unit-circle-point', 'special-angles', 'signs-quadrants', 'reciprocal-ratios',
+    'sine-cosine-graphs', 'sinusoidal-transformations', 'tangent-graph', 'sinusoidal-model', 'first-degree-trig',
+    'general-solution', 'second-degree-trig', 'calculator-trig', 'basic-identities', 'sum-difference',
+    'double-angle', 'prove-identity', 'identity-equations'],
   physics: ['direction', 'components', 'resultant', 'slope', 'estimate', 'area', 'error', 'uniform', 'acceleration',
     'kinematics', 'vertical', 'horizontal', 'angled', 'inertia', 'net', 'pairs', 'normal', 'friction', 'spring', 'weight',
     'elevator', 'equilibrium-force', 'incline', 'angled-pull', 'machines', 'wedge', 'two-carts', 'work', 'kinetic',
@@ -90,7 +104,7 @@ test('saved card IDs are never removed or renamed', () => {
 });
 
 // Shipped courses keep their URL id and storage key; a new course needs new, unique ones.
-const shippedKeys = { chemistry: 'chem11-progress', chemistry12: 'chem12-progress', physics: 'physics11-progress', math10: 'math10-progress' };
+const shippedKeys = { chemistry: 'chem11-progress', chemistry12: 'chem12-progress', physics: 'physics11-progress', math10: 'math10-progress', precalc12: 'precalc12-progress' };
 test('courses keep their storage keys', () => {
   for (const [id, key] of Object.entries(shippedKeys)) assert.equal(courses.find(course => course.id === id)?.progressKey, key, id);
   assert.equal(new Set(courses.map(course => course.id)).size, courses.length, 'course ids are unique');

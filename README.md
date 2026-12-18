@@ -1,4 +1,4 @@
-# BC Science and Math Mind Maps: Chemistry 11 & 12, Physics 11, Math 10
+# BC Science and Math Mind Maps: Chemistry 11 & 12, Physics 11, Math 10, Pre-calculus 12
 
 [简体中文说明](README.zh-CN.md)
 
@@ -10,9 +10,10 @@ Study BC Grade 10–12 science and math in English or Simplified Chinese. Explor
 | Chemistry 12 | 6 | 16 | 62 |
 | Physics 11 | 8 | 16 | 55 |
 | Math 10 | 8 | 15 | 59 |
-| **Total** | **30** | **62** | **228** |
+| Pre-calculus 12 | 8 | 16 | 66 |
+| **Total** | **38** | **78** | **294** |
 
-Choose a course in the header. Chemistry 11 opens by default. To start with another course next time, bookmark the page with `?course=chemistry12`, `?course=physics` or `?course=math10` in the URL. Math 10 is BC Foundations of Mathematics and Pre-calculus 10. Use the language button in the header to switch between English and Simplified Chinese. The browser remembers your choice, and both languages share the same progress. Resetting one course does not affect the others.
+Choose a course in the header. Chemistry 11 opens by default. To start with another course next time, bookmark the page with `?course=chemistry12`, `?course=physics`, `?course=math10` or `?course=precalc12` in the URL. Math 10 is BC Foundations of Mathematics and Pre-calculus 10; Pre-calculus 12 is the BC Grade 12 university-track course. Use the language button in the header to switch between English and Simplified Chinese. The browser remembers your choice, and both languages share the same progress. Resetting one course does not affect the others.
 
 ## How to study
 
@@ -35,13 +36,13 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 
 ### Formulas tab
 
-Open the **Formulas** tab, or go straight to `/#formulas`, `/?course=chemistry12#formulas`, `/?course=physics#formulas` or `/?course=math10#formulas`, to see every formula in the course. Recall Mode also links to it. Formulas are grouped by what the BC course requires:
+Open the **Formulas** tab, or go straight to `/#formulas`, `/?course=chemistry12#formulas`, `/?course=physics#formulas`, `/?course=math10#formulas` or `/?course=precalc12#formulas`, to see every formula in the course. Recall Mode also links to it. Formulas are grouped by what the BC course requires:
 
-- **Core BC Chemistry 11**, **Core BC Chemistry 12**, **Core BC Physics 11** or **Core BC Math 10:** named in the curriculum.
+- **Core BC Chemistry 11**, **Core BC Chemistry 12**, **Core BC Physics 11**, **Core BC Math 10** or **Core BC Pre-calculus 12:** named in the curriculum.
 - **Also useful:** commonly taught alongside the core formulas.
 - **Beyond Chemistry 11** (Chemistry 11 only): taught in this app but not on the course content list. Check with your teacher.
 
-Chemistry 11 has 30 formulas, Chemistry 12 has 24 (19 core and 5 supporting) Physics 11 has 54 (49 core and 5 supporting) and Math 10 has 28 (25 core and 3 supporting). Each formula shows its symbols and units, when to use it, a common mistake and a **Study card** link to the card that teaches it. **Print** prints the whole page without the menu or buttons.
+Chemistry 11 has 30 formulas, Chemistry 12 has 24 (19 core and 5 supporting), Physics 11 has 54 (49 core and 5 supporting) Math 10 has 28 (25 core and 3 supporting) and Pre-calculus 12 has 43 (36 core, 5 supporting and 2 extension). Each formula shows its symbols and units, when to use it, a common mistake and a **Study card** link to the card that teaches it. **Print** prints the whole page without the menu or buttons.
 
 Each course has three diagrams:
 
@@ -59,12 +60,15 @@ Each course has three diagrams:
 | Math 10 | **Slope and the equation of a line:** rise, run, y-intercept, a parallel line and the perpendicular slope | After *Slope-intercept form* |
 | Math 10 | **Area model:** (x + 4)(x + 2) split into four parts | After *Product of two binomials* |
 | Math 10 | **Right triangle:** opposite, adjacent and hypotenuse with sin, cos, tan and the angle | After *Primary trigonometric ratios* |
+| Pre-calculus 12 | **Unit circle:** exact coordinates at π/6, π/4, π/3, π/2 and 5π/6, with a reference angle | After *Exact values* |
+| Pre-calculus 12 | **Exponential and logarithm:** y = 2ˣ and y = log₂ x reflected in y = x, with intercepts and asymptotes | After *Logarithmic function* |
+| Pre-calculus 12 | **Transformed sine graph:** midline, amplitude, period and phase shift of y = 3 sin(2(x − π/4)) + 1 | After *Sinusoidal function* |
 
 **Fill in this diagram** hides the diagram's labels behind numbered blanks. Choose each label, check, fix the marked ones or show the answers.
 
 **Test core formulas** or **Test all formulas** shows each formula's name and when to use it. Write the formula from memory (not graded), reveal it, then choose **Got it** or **Not yet**. You can retry the ones you missed.
 
-Formula self-tests and diagram fill-ins are session-only and never change ratings or reviews. The groups follow the [Chemistry 11](docs/chemistry-formulas-review.md), [Chemistry 12](docs/chemistry12-curriculum-review.md), [Physics 11](docs/physics-formulas-review.md) and [Math 10](docs/math10-curriculum-review.md) reviews, which still need teacher sign-off.
+Formula self-tests and diagram fill-ins are session-only and never change ratings or reviews. The groups follow the [Chemistry 11](docs/chemistry-formulas-review.md), [Chemistry 12](docs/chemistry12-curriculum-review.md), [Physics 11](docs/physics-formulas-review.md), [Math 10](docs/math10-curriculum-review.md) and [Pre-calculus 12](docs/precalc12-curriculum-review.md) reviews, which still need teacher sign-off.
 
 ### Exam practice
 
@@ -76,7 +80,7 @@ Open **Recall Mode → Exam practice** for a six-question, untimed calculation q
 
 ### Science in English
 
-Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 228 cards has one vocabulary pair. The activity works the same way for Math 10.
+Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 294 cards has one vocabulary pair. The activity works the same way for Math 10 and Pre-calculus 12.
 
 In **Recall Mode → Science in English**, choose a topic and start practice. Prompts and explanations stay in English even when the controls are in Chinese. Try explaining the idea aloud before revealing the answer. **Chinese hint** shows a term pair, not the solution. Turn hints off before starting for English-only practice, or retry just the hinted cards without help at the end.
 
@@ -130,13 +134,13 @@ npm run build        # copy the runtime files into dist/ with version stamps
 npm run dev          # starts http://localhost:3000
 ```
 
-Open [Chemistry 11](http://localhost:3000/), [Chemistry 12](http://localhost:3000/?course=chemistry12), [Physics 11](http://localhost:3000/?course=physics) or [Math 10](http://localhost:3000/?course=math10) on the local server. Serve the app over HTTP rather than opening `index.html` directly because it uses JavaScript modules.
+Open [Chemistry 11](http://localhost:3000/), [Chemistry 12](http://localhost:3000/?course=chemistry12), [Physics 11](http://localhost:3000/?course=physics) , [Math 10](http://localhost:3000/?course=math10) or [Pre-calculus 12](http://localhost:3000/?course=precalc12) on the local server. Serve the app over HTTP rather than opening `index.html` directly because it uses JavaScript modules.
 
 ## Static deployment
 
 No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, the shared modules and the `courses/` folder. `scripts/build.mjs` finds the files by following `index.html` and its imports, so a new course is published once `courses/index.js` imports it; `npm test` fails if a file in `courses/` is never imported. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
-The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check `/`, `/?course=chemistry12`, `/?course=physics` and `/?course=math10` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
+The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check `/`, `/?course=chemistry12`, `/?course=physics`, `/?course=math10` and `/?course=precalc12` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
 ## 📁 Project Structure
 
@@ -233,11 +237,27 @@ Worked examples use common BC data-booklet values at 25 °C; see the [Chemistry 
 
 The finance cards use example payroll amounts and tax rates, because the real ones change every year. See the [Math 10 review](docs/math10-curriculum-review.md) for coverage and open questions.
 
+## Pre-calculus 12 (66 Key Points)
+
+| Unit | Topics | Key Points |
+|------|-------:|-----------:|
+| Transformations & Inverses | 2 | 10 |
+| Exponential Functions | 2 | 7 |
+| Geometric Sequences & Series | 2 | 7 |
+| Logarithms | 2 | 9 |
+| Polynomial Functions | 2 | 8 |
+| Rational Functions | 2 | 6 |
+| Angles & Trig Functions | 2 | 10 |
+| Trig Equations & Identities | 2 | 9 |
+| **Total** | **16** | **66** |
+
+Angles are in radians unless a degree sign is shown. Operations on and composition of functions are an extension in the curriculum and are marked as one on the card. See the [Pre-calculus 12 review](docs/precalc12-curriculum-review.md) for coverage and open questions.
+
 The unit order is a study aid, not an official teaching sequence.
 
-References: [BC Chemistry 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry), [BC Chemistry 12 curriculum](https://curriculum.gov.bc.ca/curriculum/science/12/chemistry), [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics), [BC Foundations of Mathematics and Pre-calculus 10 curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics/10/foundations-of-mathematics-and-pre-calculus) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
+References: [BC Chemistry 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry), [BC Chemistry 12 curriculum](https://curriculum.gov.bc.ca/curriculum/science/12/chemistry), [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics), [BC Foundations of Mathematics and Pre-calculus 10 curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics/10/foundations-of-mathematics-and-pre-calculus), [BC Pre-calculus 12 curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics/12/pre-calculus) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
 
-> ⚠️ These are study aids, not complete courses. See the [bilingual curriculum audit](docs/curriculum-audit.md) for gaps and sample checks. All four courses still need human teacher sign-off before classroom use.
+> ⚠️ These are study aids, not complete courses. See the [bilingual curriculum audit](docs/curriculum-audit.md) for gaps and sample checks. All five courses still need human teacher sign-off before classroom use.
 
 ## Learning research
 
