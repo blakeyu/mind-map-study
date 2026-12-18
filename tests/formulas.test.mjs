@@ -4,24 +4,20 @@ import { courses } from '../courses/index.js';
 import { levels } from '../formulas.js';
 
 const byId = Object.fromEntries(courses.map(course => [course.id, course]));
-const pairs = ['name', 'symbols', 'use', 'mistake'];
+const fields = ['name', 'symbols', 'use', 'mistake'];
 const ids = level => course => course.formulas.filter(item => item.level === level).map(item => item.id);
 const core = ids('core');
 
 for (const course of courses) {
   const pointIds = new Set(course.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id))));
-  test(`${course.id}: every formula links to one of its cards and has both languages`, () => {
+  test(`${course.id}: every formula links to one of its cards and has text`, () => {
     assert.ok(course.formulas.length, 'a formula sheet');
     assert.equal(new Set(course.formulas.map(item => item.id)).size, course.formulas.length);
     for (const item of course.formulas) {
       assert.ok(pointIds.has(item.point), `${item.id} → ${item.point}`);
       assert.ok(item.level in levels, item.id);
       assert.match(item.formula, /\S/, item.id);
-      for (const key of pairs) {
-        const [en, zh] = item[key];
-        assert.match(en, /[a-z]/i, `${item.id}.${key} English`);
-        assert.match(zh, /\p{Script=Han}|[=×÷]/u, `${item.id}.${key} Chinese`);
-      }
+      for (const key of fields) assert.match(item[key], /[a-z]/i, `${item.id}.${key} English`);
     }
   });
 }
@@ -70,10 +66,9 @@ test('arithmetic series is support level: the Math 10 curriculum lists it as an 
 });
 
 test('group headings name the course and its region', () => {
-  assert.deepEqual(levels.core(['Physics 11', '物理 11'], 'BC')[0], ['Core BC Physics 11', 'BC 物理 11 核心公式']);
+  assert.deepEqual(levels.core('Physics 11', 'BC'), ['Core BC Physics 11', 'Named in the BC Physics 11 curriculum.']);
   for (const course of courses) {
-    assert.equal(course.sheetName.length, 2, course.id);
-    assert.match(course.sheetName[1], /\p{Script=Han}/u, course.id);
+    assert.match(course.sheetName, /\S/, course.id);
     assert.match(course.region.code, /^[A-Z]{2,}$/, course.id);
   }
   assert.ok(!byId.physics.formulas.some(item => item.level === 'extension'), 'no Physics formulas beyond the course yet');

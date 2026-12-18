@@ -5,7 +5,6 @@ import { courses, defaultCourse } from '../courses/index.js';
 
 // Content checks for every registered course (courses/<id>/content.js, format:
 // course-format.js). They make adding or editing cards a content task: run npm test.
-const han = /\p{Script=Han}/u;
 // Several renderers use innerHTML, so content must be plain text.
 const markup = /<[a-z/!]|&[#a-z0-9]+;/i;
 
@@ -15,34 +14,31 @@ const points = course => topics(course).flatMap(topic => topic.keyPoints);
 
 for (const course of courses) {
   test(`${course.id}: course fields and shared format`, () => {
-    assert.deepEqual(Object.keys(course).slice(0, 5), ['id', 'course', 'zh', 'progressKey', 'branches']);
+    assert.deepEqual(Object.keys(course).slice(0, 4), ['id', 'course', 'progressKey', 'branches']);
     assert.match(course.id, /^[a-z0-9]+$/, 'course id is used in URLs and storage');
-    assert.match(course.zh, han);
-    for (const unit of units(course)) assert.deepEqual(Object.keys(unit), ['id', 'icon', 'title', 'zh', 'topics'], unit.id);
-    for (const topic of topics(course)) assert.deepEqual(Object.keys(topic), ['id', 'title', 'zh', 'keyPoints'], topic.id);
-    for (const point of points(course)) assert.deepEqual(Object.keys(point), ['id', 'title', 'zh', 'answer', 'answerZh'], point.id);
+    for (const unit of units(course)) assert.deepEqual(Object.keys(unit), ['id', 'icon', 'title', 'topics'], unit.id);
+    for (const topic of topics(course)) assert.deepEqual(Object.keys(topic), ['id', 'title', 'keyPoints'], topic.id);
+    for (const point of points(course)) assert.deepEqual(Object.keys(point), ['id', 'title', 'answer'], point.id);
   });
 
-  test(`${course.id}: IDs are unique and every unit, topic and card has both languages`, () => {
+  test(`${course.id}: IDs are unique and every unit, topic and card has text`, () => {
     const items = [...units(course), ...topics(course), ...points(course)];
     const ids = items.map(item => item.id);
     assert.equal(new Set(ids).size, ids.length, 'duplicate ID');
     for (const item of items) {
       assert.match(item.id, /^[a-z0-9-]+$/, item.id);
       assert.ok(item.title.trim() && item.title === item.title.trim(), `${item.id} title`);
-      assert.match(item.zh, han, `${item.id} Chinese title`);
     }
     for (const unit of units(course)) assert.ok(unit.icon && unit.topics.length, unit.id);
     for (const topic of topics(course)) assert.ok(topic.keyPoints.length, topic.id);
     for (const point of points(course)) {
       assert.ok(point.answer.trim().length > 40, `${point.id} answer`);
-      assert.match(point.answerZh, han, `${point.id} Chinese answer`);
     }
   });
 
   test(`${course.id}: content is plain text`, () => {
     for (const item of [...units(course), ...topics(course), ...points(course)]) {
-      for (const text of [item.title, item.zh, item.answer, item.answerZh].filter(Boolean)) {
+      for (const text of [item.title, item.answer].filter(Boolean)) {
         assert.doesNotMatch(text, markup, item.id);
       }
     }
@@ -104,6 +100,8 @@ test('courses keep their storage keys', () => {
 });
 
 // The count tables in README.md, README.zh-CN.md and AGENTS.md must match the data.
+// The Chinese README labels its total row (he ji), written as escapes to keep the code free of Chinese.
+const zhTotal = '\u5408\u8ba1';
 test('documented unit, topic and card counts match the course files', () => {
   const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
   const counts = course => [units(course).length, topics(course).length, points(course).length].join(' | ');
@@ -111,7 +109,7 @@ test('documented unit, topic and card counts match the course files', () => {
   const url = course => course === defaultCourse ? '/' : `/?course=${course.id}`;
   const docs = {
     'README.md': [...courses.map(course => `| ${course.course} | ${counts(course)} |`), `| **Total** | **${total.join('** | **')}** |`],
-    'README.zh-CN.md': [...courses.map(course => `| ${course.zh} | ${counts(course)} |`), `| **合计** | **${total.join('** | **')}** |`],
+    'README.zh-CN.md': [...courses.map(course => `| ${course.locales['zh-Hans'].course} | ${counts(course)} |`), `| **${zhTotal}** | **${total.join('** | **')}** |`],
     'AGENTS.md': [...courses.map(course => `| ${course.course} | \`${url(course)}\` | ${counts(course)} |`), `| **Total** | | **${total.join('** | **')}** |`]
   };
   for (const [file, rows] of Object.entries(docs)) {

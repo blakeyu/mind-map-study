@@ -16,11 +16,11 @@ function chemistryPath(ids, gaps, relation) {
 export const paths = [
   chemistryPath(['kp9', 'kp13'], { 2: [concepts.kp16, concepts.kp36] }),
   chemistryPath(['kp18', 'kp24'], {
-    1: [['× solution volume', '乘以溶液体积得到'], ['÷ solute mass', '除以溶质质量得到']]
-  }, ['÷ solution volume', '除以溶液体积']),
+    1: ['× solution volume', '÷ solute mass']
+  }, '÷ solution volume'),
   chemistryPath(['kp15', 'kp16', 'kp3'], {
     2: [concepts.kp9, concepts.kp21],
-    3: [['alone determine', '单独决定'], ['have no effect on', '不影响']],
+    3: ['alone determine', 'have no effect on'],
     4: [concepts.kp18, concepts.kp9]
   })
 ];

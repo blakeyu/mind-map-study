@@ -8,7 +8,7 @@
 // State Management
 // ========================================
 
-import { t, title, answer, score, setupLanguage } from './i18n.js';
+import { t, title, answer, score, setupLanguage, courseName, plural, locale, useCourse } from './i18n.js';
 import { dayLabel, localDay, readReviews, record, reviewQueue } from './review.js';
 import { startCheckedPractice } from './checked-practice.js';
 import { formulaSheet, startExam } from './exam.js';
@@ -24,12 +24,13 @@ const byId = id => document.getElementById(id);
 const courseSelect = byId('course');
 const courseId = new URL(location.href).searchParams.get('course');
 const COURSE_DATA = courses.find(course => course.id === courseId) ?? defaultCourse;
+useCourse(COURSE_DATA);
 // The menu lists every registered course, grouped by region once there is more than one.
 function renderCourseMenu() {
-  const option = course => `<option value="${course.id}">${t(course.course, course.zh)}</option>`;
+  const option = course => `<option value="${course.id}">${courseName(course)}</option>`;
   const regions = [...new Set(courses.map(course => course.region))];
   courseSelect.innerHTML = regions.length === 1 ? courses.map(option).join('') : regions.map(region =>
-    `<optgroup label="${t(...region.name)}">${courses.filter(course => course.region === region).map(option).join('')}</optgroup>`).join('');
+    `<optgroup label="${t(region.name)}">${courses.filter(course => course.region === region).map(option).join('')}</optgroup>`).join('');
   courseSelect.value = COURSE_DATA.id;
 }
 renderCourseMenu();
@@ -190,11 +191,11 @@ function renderKeyPoints(topic) {
     html += `
       <article class="key-point-card">
         <div class="key-point-header">
-          <span class="key-point-number">${t('KP', '知识点')} ${index + 1}</span>
+          <span class="key-point-number">${t('KP')} ${index + 1}</span>
           <h3 class="key-point-title">${title(kp)}</h3>
         </div>
         <p class="key-point-preview">${answer(kp)}</p>
-        <button class="btn btn-primary btn-sm" data-keypoint="${kp.id}">${t('View Details', '查看详情')}</button>
+        <button class="btn btn-primary btn-sm" data-keypoint="${kp.id}">${t('View Details')}</button>
       </article>`;
   });
   elements.keyPoints.innerHTML = html;
@@ -289,29 +290,29 @@ function renderReviews() {
   const queues = byId('review-queues');
   let dueCount = 0;
   const reasons = new Map([
-    ['unknown', t('Needs review', '待复习')], ['miss', t('Missed', '答错')],
-    ['hinted', t('Used a hint', '使用了提示')], ['retry', t('Retried', '重试后答对')],
-    ['shown', t('Viewed solution', '查看了解析')], ['known', t('Rated known', '自评记得')],
-    ['first', t('Correct without help', '独立答对')]
+    ['unknown', t('Needs review')], ['miss', t('Missed')],
+    ['hinted', t('Used a hint')], ['retry', t('Retried')],
+    ['shown', t('Viewed solution')], ['known', t('Rated known')],
+    ['first', t('Correct without help')]
   ]);
   function section(mode, items, ratings, start) {
     const records = reviews[mode];
     const { scheduled, due, upcoming, attempts, successes, returns, retained } = reviewQueue(items, records, ratings, today);
     const self = mode === 'recall';
-    const name = self ? t('Self-recall', '自评回忆') : t('Checked · Newton’s second law', '自动批改 · 牛顿第二定律');
-    const measure = self ? t('Rated “Knew it”', '自评记得') : t('Correct without help', '首次独立答对');
-    const later = self ? t('Self-rated retention', '自评保持情况') : t('Checked retention', '独立答对保持情况');
-    const empty = self ? t('Rate a topic to schedule reviews.', '练习主题并自评后即可安排复习。') : t('Start checked practice below to schedule reviews.', '完成下方自动批改练习后即可安排复习。');
+    const name = self ? t('Self-recall') : t('Checked · Newton’s second law');
+    const measure = self ? t('Rated “Knew it”') : t('Correct without help');
+    const later = self ? t('Self-rated retention') : t('Checked retention');
+    const empty = self ? t('Rate a topic to schedule reviews.') : t('Start checked practice below to schedule reviews.');
     dueCount += due.length;
     const row = document.createElement('section');
     row.className = 'review-group';
     row.innerHTML = `<h3>${name}</h3>
-      ${due.length ? `<button class="btn btn-primary">${self ? t('Review cards', '复习卡片') : t('Review questions', '复习习题')} · ${due.length} ${t('due', '项到期')}</button>` :
-        `<p>${upcoming === Infinity ? empty : t(`All caught up · Next review ${date(upcoming)}`, `已完成 · 下次复习：${date(upcoming)}`)}</p>`}
+      ${due.length ? `<button class="btn btn-primary">${self ? t('Review cards') : t('Review questions')} · ${due.length} ${t('due')}</button>` :
+        `<p>${upcoming === Infinity ? empty : t('All caught up · Next review {date}', { date: date(upcoming) })}</p>`}
       ${scheduled.length ? `<dl>
         <div><dt>${measure}</dt><dd>${attempts ? `${successes} / ${attempts}` : '—'}</dd></div>
-        <div><dt>${later}</dt><dd>${returns ? `${retained} / ${returns}` : t('Not tested yet', '尚未复测')}</dd></div>
-      </dl><details><summary>${t('Review schedule', '复习安排')}</summary><ul></ul></details>` : ''}`;
+        <div><dt>${later}</dt><dd>${returns ? `${retained} / ${returns}` : t('Not tested yet')}</dd></div>
+      </dl><details><summary>${t('Review schedule')}</summary><ul></ul></details>` : ''}`;
     if (due.length) row.querySelector('button').onclick = () => {
       // Answering can remove the launching button from the queue.
       dialog.addEventListener('close', () => byId('review-title').focus(), { once: true });
@@ -319,8 +320,8 @@ function renderReviews() {
     };
     for (const item of scheduled) {
       const entry = records[item.id];
-      const when = !entry || entry.due <= today ? t('Due now', '已到期') : date(entry.due);
-      const reason = entry ? reasons.get(entry.outcome) : t('Earlier rating without a date', '以前的自评没有日期');
+      const when = !entry || entry.due <= today ? t('Due now') : date(entry.due);
+      const reason = entry ? reasons.get(entry.outcome) : t('Earlier rating without a date');
       const li = document.createElement('li');
       li.textContent = `${self ? title(item) : item.level} · ${when} · ${reason}`;
       row.querySelector('ul').append(li);
@@ -331,8 +332,8 @@ function renderReviews() {
   section('recall', points, state.progress, practice);
   if (COURSE_DATA.checked) section('checked', COURSE_DATA.checked.questions(), {}, checkedPractice);
   byId('due-count').textContent = dueCount || '';
-  byId('due-count').title = t('Reviews due', '到期复习');
-  byId('review-warning').textContent = reviewWarning ? t('Review data may not be saved in this browser.', '此浏览器可能无法保存复习数据。') : '';
+  byId('due-count').title = t('Reviews due');
+  byId('review-warning').textContent = reviewWarning ? t('Review data may not be saved in this browser.') : '';
 }
 
 // Keep an open tab current across local midnight, including after sleep.
@@ -353,21 +354,22 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function renderCourse() {
-  const name = t(COURSE_DATA.course, COURSE_DATA.zh);
+  const name = courseName(COURSE_DATA);
   byId('exam-reference').innerHTML = formulaSheet(COURSE_DATA);
   const region = COURSE_DATA.region;
   renderCourseMenu();
   byId('region-badge').textContent = region.code;
-  byId('region-badge').title = t(...region.name);
-  document.title = t(`${name} Mind Map Study Tool (${region.code})`, `${region.name[1]}${name}思维导图`);
-  byId('course-heading').textContent = t(`${name} — ${region.code} Curriculum`, `${region.name[1]}${name}课程`);
-  byId('disclaimer').textContent = t(`⚠️ Prototype from public ${region.code} outlines. Content needs teacher review against official curriculum.`,
-    `⚠️ 本工具依据 ${region.name[1]}公开课程大纲编写，内容仍需教师对照正式课程标准审核。`);
+  // English shows the region code (BC); a translation may use a longer form.
+  const where = { course: name, region: t(region.code) };
+  byId('region-badge').title = t(region.name);
+  document.title = t('{course} Mind Map Study Tool ({region})', where);
+  byId('course-heading').textContent = t('{course} — {region} Curriculum', where);
+  byId('disclaimer').textContent = t('⚠️ Prototype from public {region} outlines. Content needs teacher review against official curriculum.', where);
   if (COURSE_DATA.checked) {
-    byId('checked-title').textContent = t(...COURSE_DATA.checked.title);
-    byId('checked-intro').textContent = t(...COURSE_DATA.checked.intro);
+    byId('checked-title').textContent = t(COURSE_DATA.checked.title);
+    byId('checked-intro').textContent = t(COURSE_DATA.checked.intro);
   }
-  byId('graph-container').setAttribute('aria-label', t(`${name} concept map`, `${name}思维导图`));
+  byId('graph-container').setAttribute('aria-label', t('{name} concept map', { name }));
 }
 
 byId('stat-branches').textContent = COURSE_DATA.branches.length;
@@ -402,7 +404,7 @@ byId('start-exam').onclick = () => startExam(dialog, card, COURSE_DATA);
 function updateProgress() {
   const weakCount = weakCards().length;
   weakButton.disabled = !weakCount;
-  weakButton.textContent = weakCount ? t(`Practise flagged cards · ${weakCount}`, `重练待复习卡片 · ${weakCount}`) : t('No cards flagged', '暂无待复习卡片');
+  weakButton.textContent = weakCount ? t('Practise flagged cards · {weakCount}', { weakCount }) : t('No cards flagged');
   const count = known(points);
   const ratio = count / points.length;
   byId('progress-ring-fill').style.strokeDashoffset = 125.66 * (1 - ratio);
@@ -429,19 +431,19 @@ function practice(items) {
     const point = items[index];
     if (!point) {
       card.innerHTML = `<h2 id="question">${score(items.length - missed.length, items.length)}</h2>
-        <div class="card-actions">${missed.length ? `<button class="btn btn-secondary" id="retry">${t('Review missed points', '重练待复习的知识点')}</button>` : ''}
-        <button class="btn btn-primary" id="done">${t('Back to study', '返回学习')}</button></div>`;
+        <div class="card-actions">${missed.length ? `<button class="btn btn-secondary" id="retry">${t('Review missed points')}</button>` : ''}
+        <button class="btn btn-primary" id="done">${t('Back to study')}</button></div>`;
       if (missed.length) byId('retry').onclick = () => practice(missed);
       byId('done').onclick = () => dialog.close();
     } else {
       const topic = topics.find(t => t.keyPoints.includes(point));
       card.innerHTML = `<small>${title(topic)} · ${index + 1} / ${items.length}</small>
-        <h2 id="question">${title(point)}</h2><p>${t('Explain this in your own words before you check.', '先用自己的话解释这个知识点，再核对答案。')}</p>
-        <div class="card-actions"><button class="btn btn-primary">${t('Reveal answer', '查看答案')}</button></div>`;
+        <h2 id="question">${title(point)}</h2><p>${t('Explain this in your own words before you check.')}</p>
+        <div class="card-actions"><button class="btn btn-primary">${t('Reveal answer')}</button></div>`;
       card.querySelector('button').onclick = () => {
         card.querySelector('p').textContent = answer(point);
-        card.querySelector('.card-actions').innerHTML = `<button class="btn btn-secondary" data-score="unknown">${t('Needs review', '待复习')}</button>
-          <button class="btn btn-primary" data-score="known">${t('Knew it', '记得')}</button>`;
+        card.querySelector('.card-actions').innerHTML = `<button class="btn btn-secondary" data-score="unknown">${t('Needs review')}</button>
+          <button class="btn btn-primary" data-score="known">${t('Knew it')}</button>`;
         card.querySelectorAll('[data-score]').forEach(btn => btn.onclick = () => {
           state.progress[point.id] = btn.dataset.score;
           if (btn.dataset.score === 'unknown') missed.push(point);
@@ -493,7 +495,7 @@ document.querySelectorAll('[data-rebuild]').forEach(button => {
 });
 byId('close-card').onclick = () => dialog.close();
 byId('reset-btn').onclick = () => {
-  if (!confirm(t(`Reset ${COURSE_DATA.course} ratings, review schedule and performance? This cannot be undone.`, `确定要重置${COURSE_DATA.zh}的自评、复习安排和练习成绩吗？此操作无法撤销。`))) return;
+  if (!confirm(t('Reset {course} ratings, review schedule and performance? This cannot be undone.', { course: courseName(COURSE_DATA) }))) return;
   state.progress = {};
   reviews = readReviews(null);
   saveReviews();
@@ -506,13 +508,12 @@ byId('reset-btn').onclick = () => {
 const backupCourses = courses.map(course => ({
   id: course.id,
   progressKey: course.progressKey,
-  label: [course.course, course.zh],
+  course,
   recall: new Set(course.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))),
   checked: new Set(course.checked ? course.checked.questions().map(question => question.id) : [])
 }));
 const backupStatus = byId('backup-status');
-const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-// Messages are [English, Chinese] pairs so a language switch can redraw them.
+// Messages are functions so a language switch can redraw them in the new language.
 let backupMessage = null;
 function showBackupStatus(message, error = false) {
   backupMessage = message;
@@ -520,7 +521,7 @@ function showBackupStatus(message, error = false) {
   renderBackupStatus();
 }
 function renderBackupStatus() {
-  backupStatus.textContent = backupMessage ? t(...backupMessage) : '';
+  backupStatus.textContent = backupMessage ? backupMessage() : '';
 }
 byId('export-progress').onclick = () => {
   const now = new Date();
@@ -528,7 +529,7 @@ byId('export-progress').onclick = () => {
   const progress = exportProgress(backupCourses, localStorage, now);
   const saved = backupCourses.filter(course => course.id in progress.courses);
   if (!saved.length) {
-    showBackupStatus(['Nothing to save yet. Rate some cards first.', '暂无可保存的进度。请先练习并自评一些卡片。'], true);
+    showBackupStatus(() => t('Nothing to save yet. Rate some cards first.'), true);
     return;
   }
   const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
@@ -537,8 +538,8 @@ byId('export-progress').onclick = () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  const list = language => saved.map(course => course.label[language]).join(language ? '、' : ', ');
-  showBackupStatus([`Saved ${name} (${list(0)}). Keep it somewhere safe, such as your school drive.`, `已保存 ${name}（${list(1)}）。请把文件存放在安全的地方，例如学校网盘。`]);
+  showBackupStatus(() => t('Saved {file} ({courses}). Keep it somewhere safe, such as your school drive.',
+    { file: name, courses: saved.map(course => courseName(course.course)).join(t(', ')) }));
 };
 const importFile = byId('import-file');
 byId('import-progress').onclick = () => importFile.click();
@@ -546,42 +547,43 @@ importFile.onchange = async () => {
   const file = importFile.files[0];
   importFile.value = '';
   if (!file) return;
-  const notBackup = ['This file is not a progress backup. Choose a file saved with “Save to file”.', '这不是学习进度备份文件。请选择用“保存到文件”保存的文件。'];
+  const notBackup = 'This file is not a progress backup. Choose a file saved with “Save to file”.';
   const problems = {
-    'too-large': ['This file is too large to be a progress backup.', '文件太大，不是学习进度备份。'],
+    'too-large': 'This file is too large to be a progress backup.',
     'not-json': notBackup,
     'not-progress': notBackup,
-    'newer-format': ['This file was saved by a newer version of the app. Reload the page and try again.', '此文件由较新版本的应用保存。请刷新页面后再试。'],
-    'no-courses': ['This file has no progress for any course in this app.', '此文件中没有本应用任何课程的学习进度。']
+    'newer-format': 'This file was saved by a newer version of the app. Reload the page and try again.',
+    'no-courses': 'This file has no progress for any course in this app.'
   };
   let parsed;
   try {
     if (file.size > MAX_BYTES) throw Object.assign(new Error(), { code: 'too-large' });
     parsed = parseProgressFile(await file.text(), backupCourses);
   } catch (error) {
-    showBackupStatus(problems[error.code] ?? notBackup, true);
+    showBackupStatus(() => t(problems[error.code] ?? notBackup), true);
     return;
   }
   const lines = backupCourses.filter(course => parsed.courses[course.id]).map(course => {
     const entry = parsed.courses[course.id];
-    return t(`${course.label[0]}: ${plural(entry.rated, 'card')} rated (${entry.known} Knew it), ${plural(entry.scheduled, 'review record')}`,
-      `${course.label[1]}：已自评 ${entry.rated} 张卡片（记得 ${entry.known} 张），复习记录 ${entry.scheduled} 条`);
+    return t('{course}: {cards} rated ({known} Knew it), {records}', {
+      course: courseName(course.course), known: entry.known,
+      cards: plural(entry.rated, '{count} card', '{count} cards'),
+      records: plural(entry.scheduled, '{count} review record', '{count} review records')
+    });
   });
-  const when = parsed.saved ? parsed.saved.toLocaleString(t('en-CA', 'zh-CN'), { dateStyle: 'medium', timeStyle: 'short' }) : t('an unknown date', '未知日期');
-  if (!confirm(t(`Load progress saved on ${when}?\n\n${lines.join('\n')}\n\nThis replaces the progress for these courses in this browser. It cannot be undone.`,
-    `载入 ${when} 保存的学习进度？\n\n${lines.join('\n')}\n\n这会替换本浏览器中这些课程的学习进度，且无法撤销。`))) return;
+  const when = parsed.saved ? parsed.saved.toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' }) : t('an unknown date');
+  if (!confirm(t('Load progress saved on {when}?\n\n{lines}\n\nThis replaces the progress for these courses in this browser. It cannot be undone.', { when, lines: lines.join('\n') }))) return;
   try {
     applyProgress(parsed, backupCourses, localStorage);
   } catch {
-    showBackupStatus(['This browser could not save the progress. Check that site storage is allowed.', '浏览器无法保存学习进度。请检查是否允许网站存储数据。'], true);
+    showBackupStatus(() => t('This browser could not save the progress. Check that site storage is allowed.'), true);
     return;
   }
   loadProgress();
   loadReviews();
   updateProgress();
   const skipped = Object.values(parsed.courses).reduce((sum, entry) => sum + entry.skipped, 0);
-  showBackupStatus([`Progress loaded.${skipped ? ` Skipped ${skipped} invalid or outdated ${skipped === 1 ? 'entry' : 'entries'}.` : ''}`,
-    `学习进度已载入。${skipped ? `已跳过 ${skipped} 条无效或已过时的记录。` : ''}`]);
+  showBackupStatus(() => skipped ? plural(skipped, 'Progress loaded. Skipped {count} invalid or outdated entry.', 'Progress loaded. Skipped {count} invalid or outdated entries.') : t('Progress loaded.'));
 };
 const englishTopic = byId('english-topic');
 byId('start-english').onclick = () => {

@@ -13,7 +13,6 @@ test('diagram ids are unique across courses and match their keys', () => {
 });
 
 const escaped = text => text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const english = answer => typeof answer === 'string' ? answer : answer[0];
 
 for (const diagram of Object.values(diagrams)) {
   test(`${diagram.id}: every step has one labelled slot and a choosable answer`, () => {
@@ -22,11 +21,9 @@ for (const diagram of Object.values(diagrams)) {
     assert.ok(diagram.steps.length <= 9, 'numbered marks run out after 9');
     for (const step of diagram.steps) {
       assert.equal(svg.split(`data-step="${step.id}"`).length, 2, step.id);
-      assert.ok(svg.includes(escaped(english(step.answer))), step.id);
-      assert.ok(answerChoices(diagram).includes(english(step.answer)), step.id);
-      for (const text of [step.prompt, ...(typeof step.answer === 'string' ? [] : [step.answer])]) {
-        assert.match(text[1], /\p{Script=Han}|[\[→]/u, `${step.id} Chinese`);
-      }
+      assert.ok(svg.includes(escaped(step.answer)), step.id);
+      assert.ok(answerChoices(diagram).includes(step.answer), step.id);
+      assert.match(step.prompt, /[a-z]/i, `${step.id} prompt`);
     }
     assert.ok(svg.includes(`id="${diagram.id}-title"`));
     for (const [, ref] of svg.matchAll(/marker-end="url\(#([^)]+)\)"/g)) assert.equal(ref, `${diagram.id}-head`);
@@ -35,9 +32,9 @@ for (const diagram of Object.values(diagrams)) {
   test(`${diagram.id}: the fill-in version hides every answer`, () => {
     const svg = renderDiagram(diagram, { blanks: true });
     for (const step of diagram.steps) {
-      assert.ok(!svg.includes(`data-step="${step.id}">${escaped(english(step.answer))}<`), step.id);
+      assert.ok(!svg.includes(`data-step="${step.id}">${escaped(step.answer)}<`), step.id);
     }
-    assert.ok(!svg.includes(escaped(diagram.description[0])), 'description gives answers away');
+    assert.ok(!svg.includes(escaped(diagram.description)), 'description gives answers away');
   });
 }
 
@@ -63,8 +60,8 @@ test('dilution and mixing answers are arithmetically correct', () => {
 
 test('energy diagram signs match the reaction type', () => {
   const answer = id => diagrams.energy.steps.find(step => step.id === id).answer;
-  assert.deepEqual([english(answer('left-type')), answer('left-dh')], ['Exothermic', 'ΔH < 0']);
-  assert.deepEqual([english(answer('right-type')), answer('right-dh')], ['Endothermic', 'ΔH > 0']);
+  assert.deepEqual([answer('left-type'), answer('left-dh')], ['Exothermic', 'ΔH < 0']);
+  assert.deepEqual([answer('right-type'), answer('right-dh')], ['Endothermic', 'ΔH > 0']);
 });
 
 for (const course of courses) {

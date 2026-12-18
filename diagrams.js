@@ -6,11 +6,12 @@ import { t } from './i18n.js';
 // fill-in task can hide. Labels are trusted plain text and are escaped.
 
 export const esc = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-export const pair = text => esc(t(...text));
+// Translated, escaped text for SVG and HTML.
+export const pair = text => esc(t(text));
 const marks = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'];
 // An answer is either language-neutral text or an [English, Chinese] pair; English is the key.
 const key = answer => typeof answer === 'string' ? answer : answer[0];
-const shown = answer => typeof answer === 'string' ? answer : t(...answer);
+const shown = answer => t(answer);
 
 // One answer slot: its text, or a numbered blank in the fill-in task.
 export function op(diagram, id, blanks) {
@@ -40,7 +41,7 @@ export function frame(d, viewBox, blanks, body) {
   const id = svgId(d, blanks);
   return `<svg class="diagram ${d.id}" viewBox="${viewBox}" role="img" aria-labelledby="${id}-title ${id}-desc">
     <title id="${id}-title">${pair(d.title)}</title>
-    <desc id="${id}-desc">${blanks ? esc(t('Some labels are replaced by numbered blanks.', '部分标签换成了编号空格。')) : pair(d.description)}</desc>
+    <desc id="${id}-desc">${blanks ? esc(t('Some labels are replaced by numbered blanks.')) : pair(d.description)}</desc>
     <defs><marker id="${id}-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
     ${body}</svg>`;
 }
@@ -53,7 +54,7 @@ export function renderDiagram(diagram, { blanks = false } = {}) {
 export function diagramFigure(diagram) {
   return `<figure class="formula-diagram">${renderDiagram(diagram)}
     <figcaption>${pair(diagram.caption)}</figcaption>
-    <button type="button" class="btn btn-secondary btn-sm" data-diagram="${diagram.id}">${t('Fill in this diagram', '填写此图')}</button></figure>`;
+    <button type="button" class="btn btn-secondary btn-sm" data-diagram="${diagram.id}">${t('Fill in this diagram')}</button></figure>`;
 }
 
 export function answerChoices(diagram) {
@@ -65,18 +66,18 @@ export function startDiagramTask(container, diagram, onBack) {
   const choices = answerChoices(diagram);
   const display = value => shown([...diagram.steps.map(step => step.answer), ...(diagram.distractors ?? [])].find(answer => key(answer) === value) ?? value);
   let firstTry = null;
-  container.innerHTML = `<h2 id="question" tabindex="-1">${t('Fill in', '填写')}: ${pair(diagram.title)}</h2>
-    <p>${t('Choose the label for each numbered blank, then check.', '为每个编号空格选择标签，然后核对。')}</p>
+  container.innerHTML = `<h2 id="question" tabindex="-1">${t('Fill in')}: ${pair(diagram.title)}</h2>
+    <p>${t('Choose the label for each numbered blank, then check.')}</p>
     <figure class="formula-diagram">${renderDiagram(diagram, { blanks: true })}</figure>
     <form class="diagram-task">
       ${diagram.steps.map((step, i) => `<label>${marks[i]} ${pair(step.prompt)}
-        <select name="${step.id}" required><option value="">${t('Choose', '选择')}</option>
+        <select name="${step.id}" required><option value="">${t('Choose')}</option>
         ${choices.map(value => `<option value="${esc(value)}">${esc(display(value))}</option>`).join('')}</select></label>`).join('')}
       <p role="status" class="diagram-status"></p>
       <div class="card-actions">
-        <button class="btn btn-primary">${t('Check', '核对')}</button>
-        <button type="button" class="btn btn-secondary" id="diagram-show" hidden>${t('Show answers', '查看答案')}</button>
-        <button type="button" class="btn btn-secondary" id="diagram-back">${t('Back to formula sheet', '返回公式表')}</button>
+        <button class="btn btn-primary">${t('Check')}</button>
+        <button type="button" class="btn btn-secondary" id="diagram-show" hidden>${t('Show answers')}</button>
+        <button type="button" class="btn btn-secondary" id="diagram-back">${t('Back to formula sheet')}</button>
       </div>
     </form>`;
   const form = container.querySelector('form');
@@ -104,8 +105,8 @@ export function startDiagramTask(container, diagram, onBack) {
     const total = diagram.steps.length;
     firstTry ??= right;
     status.textContent = right === total
-      ? t(`All ${right} correct. First try: ${firstTry} / ${total}.`, `全部 ${right} 个正确。首次核对：${firstTry} / ${total}。`)
-      : t(`${right} / ${total} correct. Change the marked choices and check again.`, `答对 ${right} / ${total}。修改标记的选项后再次核对。`);
+      ? t('All {right} correct. First try: {firstTry} / {total}.', { right, firstTry, total })
+      : t('{right} / {total} correct. Change the marked choices and check again.', { right, total });
     show.hidden = right === total;
   };
   show.onclick = () => {
@@ -114,7 +115,7 @@ export function startDiagramTask(container, diagram, onBack) {
       form.elements[step.id].removeAttribute('aria-invalid');
       mark(step, shown(step.answer), true);
     }
-    status.textContent = t('Answers shown. Explain each label aloud before you go back.', '已显示答案。返回前请口头解释每个标签。');
+    status.textContent = t('Answers shown. Explain each label aloud before you go back.');
     show.hidden = true;
   };
   form.querySelector('#diagram-back').onclick = onBack;

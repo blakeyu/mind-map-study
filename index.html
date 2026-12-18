@@ -11,39 +11,39 @@
     <header class="header">
       <div class="header-left">
         <div class="course-picker">
-          <select id="course" aria-label="Choose course" data-zh-label="选择课程">
+          <select id="course" aria-label="Choose course" data-i18n-label>
           </select>
           <span class="badge" id="region-badge">BC</span>
         </div>
-        <nav class="view-tabs" role="tablist" aria-label="View modes" data-zh-label="学习模式">
+        <nav class="view-tabs" role="tablist" aria-label="View modes" data-i18n-label>
           <button role="tab" id="tab-graph" class="tab-btn active" aria-selected="true" aria-controls="panel-graph">
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" d="M5 9h5v6H4V9h1m5 3h4V5h2m-2 7v7h2M16 3h5v4h-5zM16 17h5v4h-5z"/></svg>
-            <span data-zh="思维导图">Mind Map</span>
+            <span data-i18n>Mind Map</span>
           </button>
           <button role="tab" id="tab-list" class="tab-btn" aria-selected="false" aria-controls="panel-list">
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>
-            <span data-zh="主题列表">Topics List</span>
+            <span data-i18n>Topics List</span>
           </button>
           <button role="tab" id="tab-recall" class="tab-btn" aria-selected="false" aria-controls="panel-recall">
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" d="M12 3a9 9 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M12 12h.01"/></svg>
-            <span data-zh="回忆练习">Recall Mode</span><span id="due-count"></span>
+            <span data-i18n>Recall Mode</span><span id="due-count"></span>
           </button>
           <button role="tab" id="tab-formulas" class="tab-btn" aria-selected="false" aria-controls="panel-formulas" hidden>
             <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M18 4H6l6 8-6 8h12"/></svg>
-            <span data-zh="公式">Formulas</span>
+            <span data-i18n>Formulas</span>
           </button>
         </nav>
       </div>
       <div class="header-right">
-        <button id="language" class="btn btn-secondary btn-sm" lang="zh-Hans">中文</button>
-        <div class="progress-ring" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-label="Self-rated recall progress" data-zh-label="自评回忆进度">
+        <button id="language" class="btn btn-secondary btn-sm"></button>
+        <div class="progress-ring" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-label="Self-rated recall progress" data-i18n-label>
           <svg width="48" height="48">
             <circle class="progress-ring-bg" cx="24" cy="24" r="20" fill="none" stroke="var(--border)" stroke-width="4"/>
             <circle class="progress-ring-fill" id="progress-ring-fill" cx="24" cy="24" r="20" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" transform="rotate(-90 24 24)"/>
           </svg>
           <span class="progress-ring-text" id="progress-ring-text">0%</span>
         </div>
-        <span id="known-count"></span><button id="reset-btn" class="btn btn-icon" aria-label="Reset course progress" data-zh-label="重置本课程学习进度" title="Reset Progress" data-zh-title="重置进度">
+        <span id="known-count"></span><button id="reset-btn" class="btn btn-icon" aria-label="Reset course progress" data-i18n-label title="Reset Progress" data-i18n-title>
           <svg class="icon" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
         </button>
       </div>
@@ -53,9 +53,9 @@
       <!-- ============ GRAPH VIEW ============ -->
       <section role="tabpanel" id="panel-graph" class="panel active" aria-labelledby="tab-graph">
         <div class="map-heading">
-          <div><button id="map-back" class="btn btn-back hidden" data-zh="← 返回课程导图">← Course map</button><h2 id="map-title" data-zh="课程概览">Course overview</h2><p id="map-hint"></p></div>
+          <div><button id="map-back" class="btn btn-back hidden" data-i18n>← Course map</button><h2 id="map-title" data-i18n>Course overview</h2><p id="map-hint"></p></div>
           <div class="map-tools">
-            <button class="btn btn-primary" data-rebuild data-zh="重建思维导图">Rebuild Map</button>
+            <button class="btn btn-primary" data-rebuild data-i18n>Rebuild Map</button>
             <button class="btn btn-secondary" id="mask" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM3 3l18 18"/><circle cx="12" cy="12" r="3"/></svg><span>Hide topics</span></button>
           </div>
         </div>
@@ -63,10 +63,10 @@
           <div id="map-plane"></div>
         </div>
         <div class="map-bottom">
-          <div class="map-key"><span data-zh="未学习">Not studied</span><span data-zh="待复习">Needs review</span><span data-zh="自评记得">Self-rated known</span></div>
+          <div class="map-key"><span data-i18n>Not studied</span><span data-i18n>Needs review</span><span data-i18n>Self-rated known</span></div>
           <div class="graph-controls">
-            <button id="zoom-out" aria-label="Zoom out" data-zh-label="缩小">−</button><output id="zoom-level">100%</output><button id="zoom-in" aria-label="Zoom in" data-zh-label="放大">+</button>
-            <button id="zoom-reset" aria-label="Fit map" data-zh-label="适应窗口" title="Fit map" data-zh-title="适应窗口"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+            <button id="zoom-out" aria-label="Zoom out" data-i18n-label>−</button><output id="zoom-level">100%</output><button id="zoom-in" aria-label="Zoom in" data-i18n-label>+</button>
+            <button id="zoom-reset" aria-label="Fit map" data-i18n-label title="Fit map" data-i18n-title><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
           </div>
         </div>
       </section>
@@ -74,30 +74,30 @@
       <!-- ============ LIST VIEW ============ -->
       <section role="tabpanel" id="panel-list" class="panel hidden" aria-labelledby="tab-list">
         <div class="list-layout">
-          <aside class="sidebar" id="sidebar" aria-label="Course navigation" data-zh-label="课程导航">
+          <aside class="sidebar" id="sidebar" aria-label="Course navigation" data-i18n-label>
             <nav class="mind-map-nav" id="mind-map-nav"></nav>
           </aside>
           <div class="content-area" id="content-area">
             <div class="welcome-screen" id="welcome-screen">
               <div class="welcome-content">
                 <h2 id="course-heading"></h2>
-                <p class="lead" data-zh="从侧栏选择一个主题，或在思维导图中选择一个节点，开始学习。">Select a topic from the sidebar or a node on the Mind Map to begin studying.</p>
+                <p class="lead" data-i18n>Select a topic from the sidebar or a node on the Mind Map to begin studying.</p>
                 <div class="stats-grid">
                   <div class="stat-card">
                     <span class="stat-value" id="stat-branches"></span>
-                    <span class="stat-label" data-zh="单元">Units</span>
+                    <span class="stat-label" data-i18n>Units</span>
                   </div>
                   <div class="stat-card">
                     <span class="stat-value" id="stat-topics"></span>
-                    <span class="stat-label" data-zh="主题">Topics</span>
+                    <span class="stat-label" data-i18n>Topics</span>
                   </div>
                   <div class="stat-card">
                     <span class="stat-value" id="stat-keypoints"></span>
-                    <span class="stat-label" data-zh="知识点">Key Points</span>
+                    <span class="stat-label" data-i18n>Key Points</span>
                   </div>
                   <div class="stat-card">
                     <span class="stat-value" id="stat-mastered">0</span>
-                    <span class="stat-label" data-zh="自评记得">Self-rated known</span>
+                    <span class="stat-label" data-i18n>Self-rated known</span>
                   </div>
                 </div>
                 <p class="disclaimer" id="disclaimer">⚠️ Prototype from public BC outlines. Content needs teacher review against official curriculum.</p>
@@ -106,9 +106,9 @@
 
             <div class="topic-view hidden" id="topic-view" aria-live="polite">
               <div class="topic-header">
-                <button class="btn btn-back" id="back-btn" aria-label="Back to topics" data-zh-label="返回主题列表">
+                <button class="btn btn-back" id="back-btn" aria-label="Back to topics" data-i18n-label>
                   <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                  <span data-zh="返回">Back</span>
+                  <span data-i18n>Back</span>
                 </button>
                 <div>
                   <span class="topic-branch-badge" id="topic-branch-badge"></span>
@@ -120,9 +120,9 @@
 
             <div class="key-point-detail hidden" id="key-point-detail" aria-live="polite">
               <div class="detail-header">
-                <button class="btn btn-back" id="detail-back-btn" aria-label="Back to key points" data-zh-label="返回知识点列表">
+                <button class="btn btn-back" id="detail-back-btn" aria-label="Back to key points" data-i18n-label>
                   <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                  <span data-zh="返回">Back</span>
+                  <span data-i18n>Back</span>
                 </button>
               </div>
               <div class="detail-content" id="detail-content"></div>
@@ -137,12 +137,12 @@
       <!-- ============ RECALL VIEW ============ -->
       <section role="tabpanel" id="panel-recall" class="panel hidden" aria-labelledby="tab-recall">
         <div class="recall-layout">
-          <aside class="recall-sidebar" id="recall-sidebar" aria-label="Recall progress by topic" data-zh-label="各主题练习进度">
+          <aside class="recall-sidebar" id="recall-sidebar" aria-label="Recall progress by topic" data-i18n-label>
             <div class="recall-sidebar-header">
-              <h3 data-zh="练习进度">Recall Progress</h3>
-              <button class="btn btn-secondary btn-sm" id="recall-shuffle" aria-label="Shuffle topics" data-zh-label="随机练习所有知识点">
+              <h3 data-i18n>Recall Progress</h3>
+              <button class="btn btn-secondary btn-sm" id="recall-shuffle" aria-label="Shuffle topics" data-i18n-label>
                 <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M10.59 9.17L5.41 4 4 5.41 9.17 10.59 4 15.76 5.41 17.17 10.59 12 15.77 17.17 17.18 15.77 12.01 10.59 17.17 9.17 15.76 4 14.35 5.41 9.17 10.59zM14.5 4l2.05 2.05L18.54 4 20 5.46 14.5 11 18.54 16.54 20 18 16.54 14.54 11 20 9.46 20 8 14.5 12.54z"/></svg>
-                <span data-zh="随机练习">Shuffle</span>
+                <span data-i18n>Shuffle</span>
               </button>
             </div>
             <nav class="recall-nav" id="recall-nav"></nav>
@@ -150,62 +150,62 @@
           <div class="recall-main" id="recall-main">
             <div class="recall-welcome" id="recall-welcome">
               <section id="daily-review" aria-labelledby="review-title">
-                <h2 id="review-title" tabindex="-1" data-zh="每日复习">Daily review</h2>
+                <h2 id="review-title" tabindex="-1" data-i18n>Daily review</h2>
                 <div id="review-queues"></div>
                 <details>
-                  <summary data-zh="如何安排复习和计算表现？">How scheduling and scores work</summary>
-                  <p data-zh="答错、使用提示或重试后，明天再练。成功后间隔 3 天，到期再次成功后依次间隔 7、14、30 天。每天每题只统计首次尝试，打开提示即算一次尝试。">Missed, hinted or retried items return tomorrow. Success starts a 3-day interval. Success on due reviews increases it to 7, 14, then 30 days. Scores count only the first attempt per item each day. Opening a hint counts as an attempt.</p>
-                  <p data-zh="保持情况只统计上次成功后到期的复习。自评与自动批改分别计算，只有自评会改变进度环。">Retention counts due reviews after a previous success. Self-ratings and checked answers are separate. Only self-ratings change the ring.</p>
+                  <summary data-i18n>How scheduling and scores work</summary>
+                  <p data-i18n>Missed, hinted or retried items return tomorrow. Success starts a 3-day interval. Success on due reviews increases it to 7, 14, then 30 days. Scores count only the first attempt per item each day. Opening a hint counts as an attempt.</p>
+                  <p data-i18n>Retention counts due reviews after a previous success. Self-ratings and checked answers are separate. Only self-ratings change the ring.</p>
                 </details>
                 <p id="review-warning" role="status"></p>
               </section>
               <section class="backup-intro" id="progress-backup" aria-labelledby="backup-heading">
-                <h2 id="backup-heading" data-zh="备份学习进度">Back up your progress</h2>
-                <p data-zh="学习进度只保存在这个浏览器中，清除浏览器数据就会丢失。请不时保存到文件；换设备或清除数据后，可在这里载入。文件包含所有课程的自评和复习安排。">Progress is saved only in this browser and is lost if browser data is cleared. Save it to a file now and then, and load the file here after clearing data or on another device. The file holds ratings and review schedules for every course.</p>
+                <h2 id="backup-heading" data-i18n>Back up your progress</h2>
+                <p data-i18n>Progress is saved only in this browser and is lost if browser data is cleared. Save it to a file now and then, and load the file here after clearing data or on another device. The file holds ratings and review schedules for every course.</p>
                 <div class="backup-actions">
-                  <button type="button" class="btn btn-secondary" id="export-progress" data-zh="保存到文件">Save to file</button>
-                  <button type="button" class="btn btn-secondary" id="import-progress" data-zh="从文件载入">Load from file</button>
+                  <button type="button" class="btn btn-secondary" id="export-progress" data-i18n>Save to file</button>
+                  <button type="button" class="btn btn-secondary" id="import-progress" data-i18n>Load from file</button>
                   <input type="file" id="import-file" accept=".json,application/json" hidden>
                 </div>
                 <p id="backup-status" role="status"></p>
               </section>
-              <p class="formula-link" id="formula-link" hidden><span data-zh="公式表、换算图和公式自测在">Formula sheet, diagrams and formula self-tests are in the</span> <button type="button" class="btn-link" id="open-formulas" data-zh="公式标签页">Formulas tab</button></p>
+              <p class="formula-link" id="formula-link" hidden><span data-i18n>Formula sheet, diagrams and formula self-tests are in the</span> <button type="button" class="btn-link" id="open-formulas" data-i18n>Formulas tab</button></p>
               <section class="exam-intro" aria-labelledby="exam-heading">
-                <h2 id="exam-heading" data-zh="考前练习">Exam practice</h2>
-                <p data-zh="完成 6 道计算题，交卷后查看解题步骤，再换数字重练错题。成绩仅限本次练习，不影响自评和复习安排。">Solve six calculation problems. Submit to see worked answers, then retry missed skills with new numbers. Exam scores stay in this session and don’t affect reviews.</p>
+                <h2 id="exam-heading" data-i18n>Exam practice</h2>
+                <p data-i18n>Solve six calculation problems. Submit to see worked answers, then retry missed skills with new numbers. Exam scores stay in this session and don’t affect reviews.</p>
                 <div id="exam-reference"></div>
-                <button id="start-exam" class="btn btn-primary" data-zh="开始模拟考试">Start mock exam</button>
-                <h3 tabindex="-1" id="weak-heading" data-zh="薄弱知识点">Weak areas</h3>
-                <p data-zh="重练本课程中自评为“待复习”的所有卡片，不限到期日期。练习中的自评会更新进度和复习安排。">Practise all cards last rated “Needs review”, even if not due yet. Rating these cards updates your progress and schedule.</p>
+                <button id="start-exam" class="btn btn-primary" data-i18n>Start mock exam</button>
+                <h3 tabindex="-1" id="weak-heading" data-i18n>Weak areas</h3>
+                <p data-i18n>Practise all cards last rated “Needs review”, even if not due yet. Rating these cards updates your progress and schedule.</p>
                 <button id="start-weak" class="btn btn-secondary"></button>
               </section>
               <section class="english-intro" aria-labelledby="english-heading">
-                <h2 id="english-heading" data-zh="用英语学科学">Science in English</h2>
-                <p data-zh="用英语口头作答，再核对英文答案。关闭中文提示即可进行纯英语练习。不会改变自评或复习安排。">Answer aloud, then check the English explanation. Turn off Chinese hints for English-only practice. Ratings and reviews stay unchanged.</p>
-                <label for="english-topic" data-zh="选择主题">Choose a topic</label>
+                <h2 id="english-heading" data-i18n>Science in English</h2>
+                <p data-i18n>Answer aloud, then check the English explanation. Turn off Chinese hints for English-only practice. Ratings and reviews stay unchanged.</p>
+                <label for="english-topic" data-i18n>Choose a topic</label>
                 <select id="english-topic"></select>
-                <label class="hint-option"><input type="checkbox" id="allow-hints" checked> <span data-zh="允许查看中文术语提示">Allow Chinese vocabulary hints</span></label>
-                <button class="btn btn-primary" id="start-english" data-zh="开始英语练习">Start English practice</button>
+                <label class="hint-option"><input type="checkbox" id="allow-hints" checked> <span data-i18n>Allow Chinese vocabulary hints</span></label>
+                <button class="btn btn-primary" id="start-english" data-i18n>Start English practice</button>
               </section>
               <section class="rebuild-intro">
-                <h2 data-zh="重建思维导图">Rebuild Map</h2>
-                <p data-zh="补全三条概念路径，再解释其中的联系。本次练习不影响自评和复习安排。">Complete three paths and explain the connections. This won’t change your ratings or review schedule.</p>
-                <button class="btn btn-primary" data-rebuild data-zh="开始重建">Start rebuilding</button>
+                <h2 data-i18n>Rebuild Map</h2>
+                <p data-i18n>Complete three paths and explain the connections. This won’t change your ratings or review schedule.</p>
+                <button class="btn btn-primary" data-rebuild data-i18n>Start rebuilding</button>
               </section>
               <section id="force-check" hidden>
                 <h2 id="checked-title"></h2>
                 <p id="checked-intro"></p>
-                <button class="btn btn-primary" id="start-force-check" data-zh="开始答题">Start checked practice</button>
+                <button class="btn btn-primary" id="start-force-check" data-i18n>Start checked practice</button>
               </section>
               <div class="recall-icon">🧠</div>
-              <h2 data-zh="主动回忆练习">Active Recall Practice</h2>
-              <p data-zh="与其反复阅读，不如先试着回忆。选择一个主题，然后按以下步骤练习：">Research shows testing yourself beats re-reading. Pick a topic from the left, then:</p>
+              <h2 data-i18n>Active Recall Practice</h2>
+              <p data-i18n>Research shows testing yourself beats re-reading. Pick a topic from the left, then:</p>
               <ol class="recall-steps">
-                <li><strong data-zh="回想">Think</strong> — <span data-zh="阅读知识点标题，大声说出答案。">Read the key point title, say the answer out loud</span></li>
-                <li><strong data-zh="核对">Reveal</strong> — <span data-zh="查看完整解析，核对自己的答案。">Click to see the full explanation</span></li>
-                <li><strong data-zh="自评">Rate</strong> — <span data-zh="选择“记得”或“待复习”，记录学习进度。">Mark "Knew it" or "Needs review" to track your recall</span></li>
+                <li><strong data-i18n>Think</strong> — <span data-i18n>Read the key point title, say the answer out loud</span></li>
+                <li><strong data-i18n>Reveal</strong> — <span data-i18n>Click to see the full explanation</span></li>
+                <li><strong data-i18n>Rate</strong> — <span data-i18n>Mark "Knew it" or "Needs review" to track your recall</span></li>
               </ol>
-              <p class="recall-tip" data-zh="💡 间隔复习：明天再练一次标为“待复习”的知识点。">💡 Spaced repetition: Review "Needs review" items again tomorrow.</p>
+              <p class="recall-tip" data-i18n>💡 Spaced repetition: Review "Needs review" items again tomorrow.</p>
             </div>
           </div>
         </div>
@@ -213,10 +213,10 @@
     </main>
     <dialog id="link-explanation" aria-labelledby="link-prompt">
       <h2 id="link-prompt"></h2><p></p>
-      <form method="dialog"><button class="btn btn-primary" data-zh="返回导图">Back to map</button></form>
+      <form method="dialog"><button class="btn btn-primary" data-i18n>Back to map</button></form>
     </dialog>
     <dialog aria-labelledby="question" id="practice">
-      <button class="btn btn-icon" id="close-card" aria-label="Close practice" data-zh-label="关闭练习">×</button>
+      <button class="btn btn-icon" id="close-card" aria-label="Close practice" data-i18n-label>×</button>
       <div id="card-body" aria-live="polite"></div>
     </dialog>    
   </div>

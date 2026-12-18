@@ -148,9 +148,11 @@ mind-map-study/
 ├── courses/        # One folder per course, plus the course list
 │   ├── index.js    # Course registry: menu order and the default course
 │   ├── regions.js  # Curriculum regions (BC today), shown in the badge and titles
-│   └── math10/     # One course: content, vocabulary, exam, rebuild paths,
-│                   # formulas, diagrams, icons (and optional links or checked questions)
-├── i18n.js         # Language selection and localized UI helpers
+│   └── math10/     # One course in English: content, vocabulary, exam, rebuild paths,
+│                   # formulas, diagrams, icons (and optional links or checked questions),
+│                   # plus locales/ with its translations
+├── i18n.js         # Language selection and translation lookup
+├── locales/        # Interface translations, one file per language
 ├── course-format.js # Shared unit, topic and point format for course data
 ├── map.js          # Interactive map and layout
 ├── exam.js         # Mini mock exam engine, exam formula sheet and targeted retry
@@ -164,7 +166,7 @@ mind-map-study/
 ├── progress-file.js # Save and load progress backup files, with validation
 ├── scripts/build.mjs # Finds the runtime files; copies them to dist/ with version stamps
 ├── tests/          # Node tests for every course, scheduling, exams, formulas, diagrams, backups and the build
-├── docs/           # Adding a course, curriculum and formula reviews, learning research and improvement backlog
+├── docs/           # Adding a course or language, curriculum and formula reviews, learning research and improvement backlog
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
 ├── package.json    # Local server, test and build commands
 ├── netlify.toml    # Netlify build, publish folder, caching and security headers
@@ -242,7 +244,7 @@ See [How to evaluate whether the map helps students learn](docs/learning-researc
 
 ## Contributing
 
-To add a course, follow [Adding a course](docs/adding-a-course.md). See [AGENTS.md](AGENTS.md) for course data formats, translation conventions, storage keys and the manual test checklist. Keep key point IDs stable so existing scores remain attached to the right prompts. When you change how the app works, update both `README.md` and `README.zh-CN.md`.
+To add a course, follow [Adding a course](docs/adding-a-course.md); to add a language, follow [Language support](docs/adding-a-language.md). Code is English only: translations go in `locales/` files. See [AGENTS.md](AGENTS.md) for course data formats, translation conventions, storage keys and the manual test checklist. Keep key point IDs stable so existing scores remain attached to the right prompts. When you change how the app works, update both `README.md` and `README.zh-CN.md`.
 
 ## License
 

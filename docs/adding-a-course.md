@@ -8,9 +8,9 @@ Each course lives in its own folder, `courses/<id>/`. The app, the course menu, 
 |---|---|---|
 | `id` | Lowercase letters and digits. Appears in the URL (`?course=<id>`) and in backup files. Never change it after release. | `math10` |
 | `progressKey` | `<something>-progress`, unique. Ratings are stored under it, and review records under `<progressKey>-review-v1`. Never change it after release. | `math10-progress` |
-| `course`, `zh` | Menu and heading names in English and Simplified Chinese. | `Math 10`, `十年级数学` |
+| `course` | Menu and heading name in English; each translation sets `course` in its locale file. | `Math 10` |
 | `region` | An entry in `courses/regions.js`. Add a new region (for example `us: { code: 'US', name: ['United States', '美国'] }`) before its first course. With two or more regions, the course menu groups courses by region. | `regions.bc` |
-| `sheetName` | Short name for formula sheet headings, `[English, Chinese]`. | `['Math 10', '数学 10']` |
+| `sheetName` | Short name for formula sheet headings in English; each translation sets `sheetName` too. | `Math 10` |
 
 The first course in `courses/index.js` opens when the URL has no `?course=`. Keep Chemistry 11 first so existing bookmarks still work.
 
@@ -24,14 +24,15 @@ Copy an existing course folder that is close to the new one, then replace its co
 
 | File | Exports | Notes |
 |---|---|---|
-| `content.js` | the course object: `{ id, course, zh, progressKey, branches }` | Build units, topics and cards with `unit`, `topic` and `point` from `course-format.js`. Unit, topic and card IDs must all be unique within the course. Text must be plain, with no HTML. |
-| `vocabulary.js` | `vocabulary` | One `[English term, Chinese term]` pair for every card ID: a short cue, not the answer. |
+| `content.js` | the course object: `{ id, course, progressKey, branches }` | Build units, topics and cards with `unit`, `topic` and `point` from `course-format.js`. Unit, topic and card IDs must all be unique within the course. Text is English and plain, with no HTML. |
+| `vocabulary.js` | `vocabulary` | One English term for every card ID: a short cue, not the answer. |
 | `exam.js` | `examQuestions(retry)` | Six questions, each linked to a card by `id`. The retry version uses different numbers. Compute values as a student would type them (exact decimals). |
 | `rebuild.js` | `paths` | Three paths: a 3-item path with a gap at index 2, a 3-item path with a gap at index 1, and a 5-item path with 3 gaps. Choices must differ in both languages. |
 | `formulas.js` | `formulas` | Build each entry with `f(id, level, cardId, name, formula, symbols, use, mistake)`, imported from `../../formulas.js`. Every entry links to one of the course's cards. |
-| `diagrams.js` | `diagrams` | Original SVG diagrams built with the kit in `../../diagrams.js`. Each has at most 9 steps, Chinese text in every prompt, and numbers that match its card. Diagram IDs are also CSS classes, so they must be unique across all courses. |
+| `diagrams.js` | `diagrams` | Original SVG diagrams built with the kit in `../../diagrams.js`. Each has at most 9 steps and numbers that match its card. Diagram IDs are also CSS classes, so they must be unique across all courses. |
 | `icons.js` | `icons` | One SVG icon per unit, drawn in a −14 to 14 box. |
-| `index.js` | the default export | Combines the files above. It also sets `region`, `sheetName` and the diagram placement: `diagramAfter` (formula ID → diagram ID) and, optionally, `diagramTop`. |
+| `locales/<code>.js` | the default export | One per language other than English: `course`, `sheetName`, `vocabulary` by card ID, and `messages` keyed by the English text of every file above. See [Language support](adding-a-language.md). |
+| `index.js` | the default export | Combines the files above. It also sets `region`, `sheetName`, `locales` (by language code) and the diagram placement: `diagramAfter` (formula ID → diagram ID) and, optionally, `diagramTop`. |
 
 Two optional features:
 
@@ -54,7 +55,7 @@ No other code changes are needed: `index.html`, `app.js`, `map.js`, `scripts/bui
 
 ## 5. Check in a browser
 
-Serve `dist/` and open `/?course=<id>` in English and Chinese, on a desktop and at 360 px:
+Serve `dist/` and open `/?course=<id>` in every language, on a desktop and at 360 px:
 
 - The map overview and each unit: labels must not overlap.
 - Topics List details with vocabulary pairs.
@@ -68,5 +69,5 @@ Serve `dist/` and open `/?course=<id>` in English and Chinese, on a desktop and 
 ## Limits to know
 
 - The checked-practice engine asks either multiple-choice questions or a magnitude-and-direction answer (left or right). Other answer types need engine work in `checked-practice.js`.
-- The interface is in English and Simplified Chinese. Every text field takes exactly these two languages.
+- Write the course in English first, then translate it. `npm test` lists every English text that still needs a translation, so you can write the English and run the tests to get the list.
 - Exam answers are graded by exact equality. Avoid answers that need rounding until the exam has a tolerance (improvement backlog item 7).

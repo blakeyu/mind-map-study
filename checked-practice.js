@@ -16,10 +16,10 @@ function check(q, form) {
 
 export function startCheckedPractice(dialog, card, items, onResult) {
   const labels = {
-    first: t('Correct on first try without a hint', '首次独立答对'),
-    hinted: t('Correct on first try with a hint', '首次借助提示答对'),
-    retry: t('Correct on retry', '重试后答对'),
-    shown: t('Solution viewed without solving', '未答对即查看解析')
+    first: t('Correct on first try without a hint'),
+    hinted: t('Correct on first try with a hint'),
+    retry: t('Correct on retry'),
+    shown: t('Solution viewed without solving')
   };
   const results = [];
   const find = selector => card.querySelector(selector);
@@ -27,27 +27,27 @@ export function startCheckedPractice(dialog, card, items, onResult) {
   function next() {
     const q = items[results.length];
     if (!q) {
-      card.innerHTML = `<h2 id="question">${t('Session results', '本次练习结果')}</h2>
+      card.innerHTML = `<h2 id="question">${t('Session results')}</h2>
         ${Object.entries(labels).map(([key, label]) => `<p>${label}: ${results.filter(r => r === key).length}</p>`).join('')}
-        <div class="card-actions"><button class="btn btn-primary">${t('Back to study', '返回学习')}</button></div>`;
+        <div class="card-actions"><button class="btn btn-primary">${t('Back to study')}</button></div>`;
       find('button').onclick = () => dialog.close();
       find('button').focus();
       return;
     }
     let hinted = false;
     let retry = false;
-    const choices = q.choices ?? [t('Left', '向左'), t('Right', '向右')];
+    const choices = q.choices ?? [t('Left'), t('Right')];
     card.innerHTML = `<small>${q.level} · ${results.length + 1} / ${items.length}</small>
       <h2 id="question" tabindex="-1">${q.prompt}</h2>
       <form id="force-form">
-        ${q.choices ? '' : `<label>${t('Magnitude', '大小')} <input name="magnitude" type="number" inputmode="decimal" min="0" step="any" required> ${q.unit}</label>`}
-        <fieldset><legend>${q.choices ? t('Choose one', '单选') : t('Direction', '方向')}</legend>
+        ${q.choices ? '' : `<label>${t('Magnitude')} <input name="magnitude" type="number" inputmode="decimal" min="0" step="any" required> ${q.unit}</label>`}
+        <fieldset><legend>${q.choices ? t('Choose one') : t('Direction')}</legend>
           ${choices.map((text, i) => `<label><input type="radio" name="choice" value="${q.choices ? i : ['left', 'right'][i]}" required> ${text}</label>`).join('')}
         </fieldset>
         <p id="force-hint"></p><p id="force-feedback" tabindex="-1"></p>
         <div class="card-actions">
-          <button class="btn btn-primary" type="submit">${t('Check answer', '核对答案')}</button>
-          <button class="btn btn-secondary" type="button" id="hint">${t('Hint', '提示')}</button>
+          <button class="btn btn-primary" type="submit">${t('Check answer')}</button>
+          <button class="btn btn-secondary" type="button" id="hint">${t('Hint')}</button>
         </div>
       </form>`;
     find('#question').focus();
@@ -67,7 +67,7 @@ export function startCheckedPractice(dialog, card, items, onResult) {
       results.push(outcome);
       onResult(q.id, outcome);
       form.innerHTML = `<strong>${labels[outcome]}</strong><p>${q.solution}</p>
-        <div class="card-actions"><button type="button" class="btn btn-primary">${results.length === items.length ? t('See results', '查看结果') : t('Next question', '下一题')}</button></div>`;
+        <div class="card-actions"><button type="button" class="btn btn-primary">${results.length === items.length ? t('See results') : t('Next question')}</button></div>`;
       form.onsubmit = null;
       find('button').onclick = next;
       find('button').focus();
@@ -83,11 +83,11 @@ export function startCheckedPractice(dialog, card, items, onResult) {
         // Closing after feedback must not turn a miss into a fresh independent try.
         onResult(q.id, 'miss');
         retry = true;
-        find('[type=submit]').textContent = t('Try again', '重试');
+        find('[type=submit]').textContent = t('Try again');
         const reveal = document.createElement('button');
         reveal.type = 'button';
         reveal.className = 'btn btn-secondary';
-        reveal.textContent = t('Show solution', '查看解析');
+        reveal.textContent = t('Show solution');
         reveal.onclick = () => finish('shown');
         find('.card-actions').append(reveal);
       }
