@@ -98,3 +98,31 @@ test('ramp components match the formula sheet', () => {
   assert.ok(answers.includes('mg sin θ') && sheet.includes('mg sin θ'));
   assert.ok(answers.includes('mg cos θ') && sheet.includes('mg cos θ'));
 });
+
+// Chemistry 12. Energy diagram: card pe-diagram (reactants 50, peak 120, products 20) with a catalysed peak of 80 kJ.
+test('catalysis diagram energies are arithmetically correct', () => {
+  const answer = id => Number.parseFloat(diagrams.catalysis.steps.find(step => step.id === id).answer.replace('−', '-'));
+  assert.equal(answer('ea'), 120 - 50);
+  assert.equal(answer('dh'), 20 - 50);
+  assert.equal(answer('ea-rev'), answer('ea') - answer('dh'));
+  assert.equal(answer('ea-cat'), 80 - 50);
+});
+
+// Titration: 25.0 mL of 0.10 mol/L CH₃COOH with 0.10 mol/L NaOH, Ka = 1.8 × 10⁻⁵ (cards ka, titration-curves).
+test('titration curve labels match the computed curve', async () => {
+  const { titrationPH } = await import('../diagrams.js');
+  const answer = id => diagrams.titration.steps.find(step => step.id === id).answer;
+  assert.equal(titrationPH(0).toFixed(2), answer('start'));
+  assert.equal(titrationPH(12.5).toFixed(2), answer('pka'));
+  assert.equal((-Math.log10(1.8e-5)).toFixed(2), answer('pka'));
+  assert.equal(titrationPH(25).toFixed(2), answer('eq-ph'));
+  assert.equal(answer('eq-v'), `${(0.10 * 25.0 / 0.10).toFixed(1)} mL`);
+  assert.equal(answer('half'), `${(25.0 / 2).toFixed(1)} mL`);
+  assert.ok(titrationPH(25) > 8.2 && titrationPH(25) < 10, 'equivalence pH is inside the phenolphthalein range');
+  for (let v = 0.5; v <= 50; v += 0.5) assert.ok(titrationPH(v) >= titrationPH(v - 0.5), `pH rises at ${v} mL`);
+});
+
+test('galvanic cell voltage matches the reduction potentials on the card', () => {
+  const answer = diagrams.galvanic.steps.find(step => step.id === 'voltage').answer;
+  assert.equal(answer, `${(0.34 - -0.76).toFixed(2)} V`);
+});

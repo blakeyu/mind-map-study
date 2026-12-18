@@ -1935,6 +1935,13 @@ body {
 .diagram .wire, .diagram .resistor, .diagram .cell { fill: none; stroke: var(--text-secondary); stroke-width: 1.8; stroke-linejoin: round; }
 .diagram .resistor { stroke: var(--accent); stroke-width: 2; }
 .diagram .cell { stroke: var(--text-primary); stroke-width: 2.4; }
+.diagram .curve.cat { stroke: var(--success); stroke-dasharray: 6 4; }
+.diagram .point { fill: var(--accent-strong); }
+.diagram .bridge { fill: none; stroke: var(--border-strong); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.diagram .meter { fill: var(--bg-secondary); stroke: var(--text-secondary); stroke-width: 1.8; }
+.diagram .electrode { stroke: var(--text-secondary); stroke-width: 1.2; }
+.diagram .electrode.zn { fill: var(--border-strong); }
+.diagram .electrode.cu { fill: var(--warning); }
 .formula-diagram + .formula-card { border-top: 0; }
 
 /* Formulas tab (formulas.js renderFormulaPage) */

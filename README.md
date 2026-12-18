@@ -42,7 +42,7 @@ Open the **Formulas** tab, or go straight to `/#formulas`, `/?course=chemistry12
 
 Chemistry 11 has 30 formulas, Chemistry 12 has 24 (19 core and 5 supporting) and Physics 11 has 54 (49 core and 5 supporting). Each formula shows its symbols and units, when to use it, a common mistake and a **Study card** link to the card that teaches it. **Print** prints the whole page without the menu or buttons.
 
-Chemistry 11 and Physics 11 each have three diagrams. Chemistry 12 has no diagrams yet.
+Each course has three diagrams:
 
 | Course | Diagram | Where it appears |
 |---|---|---|
@@ -52,6 +52,9 @@ Chemistry 11 and Physics 11 each have three diagrams. Chemistry 12 has no diagra
 | Physics 11 | **Velocity–time graph:** slope is acceleration, area is displacement | After *Area under a graph* |
 | Physics 11 | **Forces on a ramp:** gravity, normal force, friction and the two components of gravity | After *Inclined plane* |
 | Physics 11 | **Series and parallel circuits** | After *Parallel resistors* |
+| Chemistry 12 | **Potential energy diagram with a catalyst:** Ea, ΔH, reverse Ea and the catalysed path | After *Activation energy and ΔH* |
+| Chemistry 12 | **Titration curve:** weak acid with strong base, buffer region, half-equivalence and indicator range | After *Indicator transition point* |
+| Chemistry 12 | **Electrochemical cell:** Zn–Cu cell with half-reactions, electron flow and E°cell | After *Standard cell voltage* |
 
 **Fill in this diagram** hides the diagram's labels behind numbered blanks. Choose each label, check, fix the marked ones or show the answers.
 
@@ -104,7 +107,7 @@ The ↗ marker appears on linked topics and key points. Use **Practice topic** o
 
 Your progress is saved only in this browser, so clearing browser data or switching devices loses it. In **Recall Mode → Back up your progress**:
 
-- **Save to file** downloads one file, such as `grade11-science-progress-2026-12-17.json`, with the ratings and review schedules for every course. Keep it somewhere safe, such as a school drive.
+- **Save to file** downloads one file, such as `grade11-science-progress-2026-12-17.json`, with the ratings and review schedules for each course you have studied. Courses with no progress are left out, so loading the file never erases them in another browser. If nothing has been rated yet, there is nothing to save. Keep it somewhere safe, such as a school drive.
 - **Load from file** checks the file, shows its date and how many cards each course has rated, and asks before replacing anything. Loading replaces the saved progress for the courses in the file; other courses are unchanged.
 
 The file holds no answers you typed and no language setting. Entries for cards that no longer exist, or that are invalid, are skipped and counted. Loading cannot be undone, so save a new file first if you might want your current progress back.
@@ -152,7 +155,7 @@ mind-map-study/
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
 ├── formulas.js     # Formula sheets for all three courses, print view and self-tests
-├── diagrams.js     # Formula sheet diagrams (Chemistry 11 and Physics 11) and fill-in tasks
+├── diagrams.js     # Formula sheet diagrams for all three courses and fill-in tasks
 ├── progress-file.js # Save and load progress backup files, with validation
 ├── scripts/build.mjs # Runtime file list; copies it to dist/ with version stamps
 ├── tests/          # Node tests for scheduling, exams, vocabulary, formulas, diagrams, backups and the build

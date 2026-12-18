@@ -108,7 +108,8 @@ A class booklet may differ slightly. I checked the worked examples' arithmetic w
   - weak acid → conjugate base
   - table order → E°cell → spontaneity
 - **Science in English:** one term pair per card.
-- **Not yet built:** formula sheet diagrams, checked practice and inline map links. Good candidates for diagrams are a PE diagram with a catalysed path, titration curves and an electrochemical cell.
+- **Diagrams:** a PE diagram with a catalysed path (the `pe-diagram` card's numbers), a weak acid–strong base titration curve computed from Ka = 1.8 × 10⁻⁵ (start pH 2.87, pKa 4.74, equivalence pH 8.72 at 25.0 mL) and a Zn–Cu cell (1.10 V). Each has a fill-in task; `tests/diagrams.test.mjs` checks the numbers.
+- **Not yet built:** checked practice and inline map links.
 
 ## Open questions for a teacher
 

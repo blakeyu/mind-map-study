@@ -467,6 +467,7 @@ const pair = text => esc(t(...text));
 // Diagrams shown after a formula card, by course and formula id.
 export const diagramAfter = {
   chemistry: { enthalpy: 'energy', mixing: 'solutions' },
+  chemistry12: { 'pe-diagram': 'catalysis', indicator: 'titration', 'cell-voltage': 'galvanic' },
   physics: { 'graph-area': 'motion', incline: 'incline', parallel: 'circuits' }
 };
 
