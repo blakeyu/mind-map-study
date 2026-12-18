@@ -1,30 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { runtimeFiles } from '../scripts/build.mjs';
 
 const root = new URL('../', import.meta.url);
-const read = file => readFileSync(new URL(file, root), 'utf8');
 
-// Follow index.html's stylesheet and script, then every relative ES import.
-function referencedFiles() {
-  const found = new Set();
-  const queue = ['index.html'];
-  while (queue.length) {
-    const file = queue.pop();
-    if (found.has(file)) continue;
-    found.add(file);
-    const text = read(file);
-    const pattern = file.endsWith('.html')
-      ? /(?:href|src)="(?!https?:|#)([^"]+)"/g
-      : /from\s+['"]\.\/([^'"]+)['"]/g;
-    for (const [, ref] of text.matchAll(pattern)) queue.push(ref);
-  }
-  return found;
-}
-
-test('the published file list matches the files the app loads', () => {
-  assert.deepEqual([...referencedFiles()].sort(), [...runtimeFiles].sort());
+// The list is found by following imports, so a course file that nothing imports
+// would silently stay unpublished. Every file in courses/ must be reachable.
+test('every course file is published and every published file exists', () => {
+  const published = new Set(runtimeFiles);
+  for (const file of ['index.html', 'styles.css', 'app.js', 'courses/index.js', 'courses/regions.js']) assert.ok(published.has(file), file);
+  const walk = dir => readdirSync(new URL(dir, root), { withFileTypes: true })
+    .flatMap(entry => entry.isDirectory() ? walk(`${dir}${entry.name}/`) : [`${dir}${entry.name}`]);
+  for (const file of walk('courses/').filter(file => file.endsWith('.js'))) assert.ok(published.has(file), `${file} is not imported by its course`);
+  for (const file of runtimeFiles) assert.ok(existsSync(new URL(file, root)), file);
 });
 
 test('the build stamps every local URL with the same content version', async () => {
@@ -40,7 +29,7 @@ test('the build stamps every local URL with the same content version', async () 
     for (const file of runtimeFiles) {
       const text = readFileSync(join(out, file), 'utf8');
       const pattern = file.endsWith('.html') ? /(?:href|src)="(?!https?:|#)([^"]+)"/g
-        : file.endsWith('.js') ? /from\s+['"](\.\/[^'"]+)['"]/g : null;
+        : file.endsWith('.js') ? /from\s+['"](\.{1,2}\/[^'"]+)['"]/g : null;
       if (!pattern) continue;
       for (const [, ref] of text.matchAll(pattern)) {
         refs++;

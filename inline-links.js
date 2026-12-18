@@ -1,11 +1,11 @@
-import { concepts, links } from './chemistry-links.js';
 import { t, title } from './i18n.js';
 
-const name = id => t(...concepts[id]);
-const related = id => links.filter(edge => edge.a === id || edge.b === id);
-
-// Keep the chemistry graph independent of the map's topic / unit layout.
-export function createLinks(branches, practice) {
+// Concept connections across units, for courses that export `links` from
+// courses/<id>/links.js ({ concepts, links }). Kept independent of the map's
+// topic / unit layout.
+export function createLinks(branches, practice, { concepts, links }) {
+  const name = id => t(...concepts[id]);
+  const related = id => links.filter(edge => edge.a === id || edge.b === id);
   const entries = new Map();
   branches.forEach((unit, index) => {
     for (const topic of unit.topics) {

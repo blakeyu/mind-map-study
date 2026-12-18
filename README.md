@@ -134,7 +134,7 @@ Open [Chemistry 11](http://localhost:3000/), [Chemistry 12](http://localhost:300
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-format.js`, `chemistry.js`, `physics.js`, `chemistry12.js`, `math10.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, the shared modules and the `courses/` folder. `scripts/build.mjs` finds the files by following `index.html` and its imports, so a new course is published once `courses/index.js` imports it; `npm test` fails if a file in `courses/` is never imported. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
 The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check `/`, `/?course=chemistry12`, `/?course=physics` and `/?course=math10` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
@@ -145,26 +145,26 @@ mind-map-study/
 ├── index.html      # Single-page app with 4 tab panels
 ├── styles.css      # Complete styling (CSS custom properties, light/dark)
 ├── app.js          # Course selection, state, tabs, practice and backups
+├── courses/        # One folder per course, plus the course list
+│   ├── index.js    # Course registry: menu order and the default course
+│   ├── regions.js  # Curriculum regions (BC today), shown in the badge and titles
+│   └── math10/     # One course: content, vocabulary, exam, rebuild paths,
+│                   # formulas, diagrams, icons (and optional links or checked questions)
 ├── i18n.js         # Language selection and localized UI helpers
 ├── course-format.js # Shared unit, topic and point format for course data
-├── chemistry.js    # Bilingual Chemistry 11 data
-├── physics.js      # Bilingual Physics 11 data
-├── chemistry12.js  # Bilingual Chemistry 12 data
-├── math10.js       # Bilingual Math 10 data
-├── exam.js         # Mini mock exams, exam formula sheets and targeted retry
-├── english.js      # Bilingual term pairs and spoken English practice
-├── rebuild.js      # Bilingual concept path practice, session only
+├── map.js          # Interactive map and layout
+├── exam.js         # Mini mock exam engine, exam formula sheet and targeted retry
+├── english.js      # Science in English practice
+├── rebuild.js      # Rebuild Map practice, session only
 ├── review.js       # Local-day scheduling, performance and saved record validation
-├── force-check.js  # Physics checked practice and session feedback
-├── inline-links.js # Inline Chemistry relationship questions and navigation
-├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
-├── map.js          # Interactive map and diagram layout
-├── formulas.js     # Formula sheets for every course, print view and self-tests
-├── diagrams.js     # Formula sheet diagrams for every course and fill-in tasks
+├── checked-practice.js # Auto-checked questions with hints (Physics 11 today)
+├── inline-links.js # Concept connections on the map (Chemistry 11 today)
+├── formulas.js     # Formula sheet page, print view and self-tests
+├── diagrams.js     # Shared SVG kit for formula diagrams and fill-in tasks
 ├── progress-file.js # Save and load progress backup files, with validation
-├── scripts/build.mjs # Runtime file list; copies it to dist/ with version stamps
-├── tests/          # Node tests for scheduling, exams, vocabulary, formulas, diagrams, backups and the build
-├── docs/           # Curriculum audit, Chemistry 12 and Math 10 reviews, formula reviews, learning research and improvement backlog
+├── scripts/build.mjs # Finds the runtime files; copies them to dist/ with version stamps
+├── tests/          # Node tests for every course, scheduling, exams, formulas, diagrams, backups and the build
+├── docs/           # Adding a course, curriculum and formula reviews, learning research and improvement backlog
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
 ├── package.json    # Local server, test and build commands
 ├── netlify.toml    # Netlify build, publish folder, caching and security headers
@@ -242,7 +242,7 @@ See [How to evaluate whether the map helps students learn](docs/learning-researc
 
 ## Contributing
 
-See [AGENTS.md](AGENTS.md) for course data formats, translation conventions, storage keys and the manual test checklist. Keep key point IDs stable so existing scores remain attached to the right prompts. When you change how the app works, update both `README.md` and `README.zh-CN.md`.
+To add a course, follow [Adding a course](docs/adding-a-course.md). See [AGENTS.md](AGENTS.md) for course data formats, translation conventions, storage keys and the manual test checklist. Keep key point IDs stable so existing scores remain attached to the right prompts. When you change how the app works, update both `README.md` and `README.zh-CN.md`.
 
 ## License
 

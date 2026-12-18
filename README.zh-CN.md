@@ -134,7 +134,7 @@ npm run dev          # 启动 http://localhost:3000
 
 ## 静态部署
 
-不需要后端。`npm run build` 把运行所需的文件复制到 `dist/`，文件清单位于 `scripts/build.mjs`。如果清单与应用实际加载的文件不一致，`npm test` 会失败。Netlify 运行构建后只发布 `dist/`，因此 `docs/`、`tests/` 和项目说明不会公开。手动上传时，请先运行 `npm run build`，再上传 `dist/`，不要上传整个工作目录。
+不需要后端。`npm run build` 把运行所需的文件复制到 `dist/`：`index.html`、`styles.css`、共用模块和 `courses/` 文件夹。`scripts/build.mjs` 从 `index.html` 出发，沿着各模块的导入找到所需文件，所以只要 `courses/index.js` 导入了新课程，它就会被发布；如果 `courses/` 中有文件从未被导入，`npm test` 会失败。Netlify 运行构建后只发布 `dist/`，因此 `docs/`、`tests/` 和项目说明不会公开。手动上传时，请先运行 `npm run build`，再上传 `dist/`，不要上传整个工作目录。
 
 构建时会给 `dist/` 中每个样式表、脚本和导入地址加上内容哈希版本号（`?v=…`），因此刷新页面时总会取得完整的新版本，而不会混用新旧文件。`index.html` 本身没有版本号，所以每次访问都会重新验证（`max-age=0, must-revalidate`），学生再次访问时即可看到新部署的内容。网站没有兜底重定向，缺失的文件会返回 404。部署后，请在全新的浏览器配置中检查 `/`、`/?course=chemistry12`、`/?course=physics` 和 `/?course=math10`，并打开 **公式**、**考前练习** 和 **用英语学科学**，确认模块已加载。部署后的网站与 localhost 不共享学习进度。
 
@@ -145,26 +145,26 @@ mind-map-study/
 ├── index.html      # 单页应用，含 4 个标签页面板
 ├── styles.css      # 全部样式（CSS 自定义属性、浅色/深色主题）
 ├── app.js          # 课程选择、状态、标签页、练习和备份
+├── courses/        # 每门课一个文件夹，外加课程清单
+│   ├── index.js    # 课程清单：菜单顺序和默认课程
+│   ├── regions.js  # 课程所属地区（目前为 BC），显示在标记和标题中
+│   └── math10/     # 一门课：知识点、术语、考试、重建路径、
+│                   # 公式、示意图、图标（以及可选的概念联系或自动批改题）
 ├── i18n.js         # 语言选择和界面本地化工具
 ├── course-format.js # 课程数据的统一格式（单元、主题、知识点）
-├── chemistry.js    # 中英双语化学数据
-├── physics.js      # 中英双语物理数据
-├── chemistry12.js  # 中英双语十二年级化学数据
-├── math10.js       # 中英双语十年级数学数据
-├── exam.js         # 模拟考试、考试公式表和错题重练
-├── english.js      # 中英文术语对照和英语口语练习
-├── rebuild.js      # 中英双语概念路径练习（仅限本次）
-├── review.js       # 按本地日期的复习安排、答题统计和存档校验
-├── force-check.js  # 物理自动批改练习和本次反馈
-├── inline-links.js # 化学导图中的概念联系问题和导航
-├── chemistry-links.js # 按化学 ID 存放的双语概念和联系
 ├── map.js          # 交互式导图和布局
-├── formulas.js     # 各门课的公式表、打印视图和自测
-├── diagrams.js     # 各门课的公式表示意图和填写练习
+├── exam.js         # 模拟考试引擎、考试公式表和错题重练
+├── english.js      # 用英语学科学练习
+├── rebuild.js      # 重建思维导图练习（仅限本次）
+├── review.js       # 按本地日期的复习安排、答题统计和存档校验
+├── checked-practice.js # 带提示的自动批改题（目前用于十一年级物理）
+├── inline-links.js # 导图中的概念联系（目前用于十一年级化学）
+├── formulas.js     # 公式表页面、打印视图和自测
+├── diagrams.js     # 公式示意图的共用 SVG 工具和填写练习
 ├── progress-file.js # 保存和载入学习进度备份文件，并校验内容
-├── scripts/build.mjs # 运行文件清单；复制到 dist/ 并加上版本号
-├── tests/          # 复习安排、考试、术语、公式、示意图、备份和构建的 Node 测试
-├── docs/           # 课程审查、十二年级化学与十年级数学审查、公式审查、学习研究和改进清单（英文）
+├── scripts/build.mjs # 找出运行所需文件；复制到 dist/ 并加上版本号
+├── tests/          # 各门课、复习安排、考试、公式、示意图、备份和构建的 Node 测试
+├── docs/           # 添加课程指南、课程与公式审查、学习研究和改进清单（英文）
 ├── AGENTS.md       # 架构、编辑规范和浏览器检查清单（英文）
 ├── package.json    # 本地服务器、测试和构建命令
 ├── netlify.toml    # Netlify 构建、发布目录、缓存和安全响应头
@@ -242,7 +242,7 @@ mind-map-study/
 
 ## 参与贡献
 
-课程数据格式、翻译规范、存储键和手动测试清单见 [AGENTS.md](AGENTS.md)（英文）。请保持知识点 ID 不变，以免已有分数对应到错误的题目。修改应用功能时，请同时更新 `README.md` 和 `README.zh-CN.md`。
+添加新课程请按照[添加课程指南](docs/adding-a-course.md)（英文）操作。课程数据格式、翻译规范、存储键和手动测试清单见 [AGENTS.md](AGENTS.md)（英文）。请保持知识点 ID 不变，以免已有分数对应到错误的题目。修改应用功能时，请同时更新 `README.md` 和 `README.zh-CN.md`。
 
 ## 许可证
 

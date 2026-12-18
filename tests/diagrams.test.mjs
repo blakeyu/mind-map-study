@@ -1,7 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { diagrams, renderDiagram, answerChoices } from '../diagrams.js';
-import { formulas, diagramAfter } from '../formulas.js';
+import { renderDiagram, answerChoices } from '../diagrams.js';
+import { courses } from '../courses/index.js';
+
+// Diagram ids are also CSS classes and SVG id prefixes, so they are unique across courses.
+const diagrams = Object.assign({}, ...courses.map(course => course.diagrams));
+const formulas = Object.fromEntries(courses.map(course => [course.id, course.formulas]));
+test('diagram ids are unique across courses and match their keys', () => {
+  const all = courses.flatMap(course => Object.entries(course.diagrams));
+  assert.equal(new Set(all.map(([key]) => key)).size, all.length);
+  for (const [key, diagram] of all) assert.equal(diagram.id, key);
+});
 
 const escaped = text => text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const english = answer => typeof answer === 'string' ? answer : answer[0];
@@ -58,14 +67,17 @@ test('energy diagram signs match the reaction type', () => {
   assert.deepEqual([english(answer('right-type')), answer('right-dh')], ['Endothermic', 'ΔH > 0']);
 });
 
-test('each diagram follows a formula in its own course and appears once', () => {
-  const placed = Object.entries(diagramAfter).flatMap(([course, after]) => Object.entries(after).map(([formula, id]) => {
-    assert.ok(formulas[course].some(item => item.id === formula), `${course}: ${formula}`);
-    assert.ok(id in diagrams, id);
-    return id;
-  }));
-  assert.deepEqual([...placed, 'roadmap'].sort(), Object.keys(diagrams).sort());
-});
+for (const course of courses) {
+  test(`${course.id}: each diagram is placed once, at the top or after one of its formulas`, () => {
+    const placed = Object.entries(course.diagramAfter ?? {}).map(([formula, id]) => {
+      assert.ok(course.formulas.some(item => item.id === formula), formula);
+      assert.ok(id in course.diagrams, id);
+      return id;
+    });
+    if (course.diagramTop) placed.push(course.diagramTop);
+    assert.deepEqual(placed.sort(), Object.keys(course.diagrams).sort());
+  });
+}
 
 const physicsAnswer = (diagram, id) => Number.parseFloat(diagrams[diagram].steps.find(step => step.id === id).answer);
 
@@ -110,7 +122,7 @@ test('catalysis diagram energies are arithmetically correct', () => {
 
 // Titration: 25.0 mL of 0.10 mol/L CH₃COOH with 0.10 mol/L NaOH, Ka = 1.8 × 10⁻⁵ (cards ka, titration-curves).
 test('titration curve labels match the computed curve', async () => {
-  const { titrationPH } = await import('../diagrams.js');
+  const { titrationPH } = await import('../courses/chemistry12/diagrams.js');
   const answer = id => diagrams.titration.steps.find(step => step.id === id).answer;
   assert.equal(titrationPH(0).toFixed(2), answer('start'));
   assert.equal(titrationPH(12.5).toFixed(2), answer('pka'));

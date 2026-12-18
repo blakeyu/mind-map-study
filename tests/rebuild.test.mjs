@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { branches } from '../rebuild.js';
+import { courses } from '../courses/index.js';
 
-for (const course of ['chemistry', 'chemistry12', 'physics', 'math10']) {
-  test(`${course} paths progress from a concept to a relationship to a full branch`, () => {
-    const rounds = branches[course];
+for (const course of courses) {
+  test(`${course.id} paths progress from a concept to a relationship to a full branch`, () => {
+    const rounds = course.rebuild;
     assert.equal(rounds.length, 3);
     assert.deepEqual(Object.keys(rounds[0].gaps), ['2']);
     assert.deepEqual(Object.keys(rounds[1].gaps), ['1']);

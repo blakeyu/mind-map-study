@@ -1,60 +1,20 @@
 import { createLinks } from './inline-links.js';
 import { t, title, score } from './i18n.js';
 
-// Stable positions and matching icons keep each unit recognizable during practice.
-const styles = [
-  ['#5865df', '<ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(-60)"/><circle r="1"/>'],
-  ['#8d51ce', '<path d="M-10 9V-9h5v6H5v-6h5V9ZM-5-3V9M0-3V9M5-3V9M-10 3h20"/>'],
-  ['#008e82', '<path d="M0-9V9M-6 9H6M-8-5H8M-8-5l-4 9h8zM8-5l-4 9h8z"/>'],
-  ['#1685d0', '<path d="M0-10C-2-6-8 0-8 3a8 8 0 0 0 16 0C8 0 2-6 0-10ZM-4 3q0 3 3 4"/>'],
-  ['#d47b13', '<path d="M-10-4H0a3 3 0 1 0-3-3M-10 1H7a3 3 0 1 0-3-3M-8 6h9a3 3 0 1 1-3 3"/>'],
-  ['#de5756', '<path d="M2-11-8 2H0l-2 9L8-2H0Z"/>'],
-  ['#259358', '<path d="M0-9 8-4V5L0 10-8 5V-4ZM-5-2v5M0 6l5-3M5-2 0-5"/>'],
-  ['#ce4588', '<path d="M-4-10H4M-2-10v7L-9 8q-1 2 2 2H7q3 0 2-2L2-3v-7M-5 3H5"/>']
-];
-const physicsIcons = [
-  '<path d="M-10-10v20h20M-6 6 9-9M1-9h8v8"/>',
-  '<circle cx="-7" cy="5" r="5"/><circle cx="7" cy="5" r="5"/><path d="M-7 5 0-4l7 9M-10-7h5M-12-2h4"/>',
-  '<path d="M-12 0h24M-7-5l-5 5 5 5M7-5l5 5-5 5"/>',
-  '<path d="M-11 9h22v-13zM-4-4l7-4 3 6-7 4z"/>',
-  styles[5][1],
-  '<rect x="-11" y="-7" width="20" height="14" rx="2"/><path d="M9-3h2v6H9M-8 0h5M0 0h6M3-3v6"/>',
-  '<path d="M-12 0Q-6-18 0 0T12 0M-12 0h24"/>',
-  '<path d="M-11-4h4l6-5V9l-6-5h-4zM3-5q5 5 0 10M7-9q9 9 0 18"/>'
-];
-// Chemistry 12: stopwatch, balance, salt crystal, flask, burette, battery.
-const chemistry12Icons = [
-  '<circle cy="2" r="8"/><path d="M0 2V-3M-3-10h6M0-10v4M6-5l2-2"/>',
-  '<path d="M0-10V9M-6 9H6M-10-6H10M-10-6l-3 7h6zM10-6l-3 7h6z"/>',
-  '<path d="M-8-8H8V8H-8ZM-8 0H8M0-8V8"/>',
-  styles[7][1],
-  '<path d="M-3-12h6v16l-3 4-3-4ZM-3-6h6M-3 0h6M0 8v4"/>',
-  '<rect x="-11" y="-6" width="20" height="12" rx="2"/><path d="M9-2h2v4H9M-7 0h4M3 0h4M5-2v4"/>'
-];
-// Math 10: power, area model, function curve, line, sequence, crossing lines, right triangle, coin.
-const math10Icons = [
-  '<path d="M-10 8 2-8M-10-8 2 8M5-8q1-3 3.5-2.5t.5 3L5-2h5"/>',
-  '<path d="M-10-10H10V10H-10ZM-3-10V10M-10-3H10"/>',
-  '<path d="M-11 10V-11M-11 10H11M-9 6Q-2-14 9-6"/>',
-  '<path d="M-11 9 11-9M-11 9h22v-18"/>',
-  '<circle cx="-8" cy="6" r="2"/><circle cx="-3" cy="2" r="2"/><circle cx="2" cy="-2" r="2"/><circle cx="7" cy="-6" r="2"/>',
-  '<path d="M-11 7 11-7M-11-9 11 9"/><circle r="2.5"/>',
-  '<path d="M-10 9H10L-10-9ZM-10 4h5v5"/>',
-  '<circle r="10"/><path d="M3-5q-2-2-5-1-3 1-1 4l4 2q3 2 0 4-3 1-5-1M0-9v18"/>'
-];
-const unitIcons = { physics: physicsIcons, chemistry12: chemistry12Icons, math10: math10Icons };
-const icon = (i, courseId) => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${unitIcons[courseId]?.[i] ?? styles[i][1]}</svg>`;
+// Unit colours by position; each course supplies its own icons (courses/<id>/icons.js).
+const colors = ['#5865df', '#8d51ce', '#008e82', '#1685d0', '#d47b13', '#de5756', '#259358', '#ce4588'];
+const icon = (course, i) => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${course.icons[i]}</svg>`;
 const el = id => document.getElementById(id);
 
 export function createMap(course, state, practice) {
   const { branches } = course;
-  const unitIcon = index => icon(index, course.id);
+  const unitIcon = index => icon(course, index);
   const viewport = el('graph-container');
   const plane = el('map-plane');
   const mask = el('mask');
   const back = el('map-back');
   const leaves = [];
-  const network = course.id === 'chemistry' ? createLinks(branches, practice) : null;
+  const network = course.links ? createLinks(branches, practice, course.links) : null;
   let selected = null, selectedEdge = null, expansion = null;
   const currentChild = id => {
     const entry = network.entries.get(id);
@@ -137,7 +97,7 @@ export function createMap(course, state, practice) {
       // Compact leaves begin 132px into each group and their centres are 66px apart.
       cut = compact ? 110 + 105 * index + 132 + (n - 1) * 66 + 33
         : unit ? height * n / total : (row + 1) * rowStep;
-      expansion = network.build(selected, active, styles.map(style => style[0]),
+      expansion = network.build(selected, active, colors,
         explore, collapse, selectedEdge, edge => { selectedEdge = edge; });
       expansion.style.width = `${width - 28}px`;
       expansion.style.top = `${cut + 12}px`;
@@ -150,15 +110,15 @@ export function createMap(course, state, practice) {
     // A central hub can otherwise straddle the new row boundary.
     if (active && !compact && Math.abs(root.y - cut) < 100) root.y = cut + (root.y < cut ? -100 : 100);
     const points = unit ? unit.topics.flatMap(t => t.keyPoints) : branches.flatMap(b => b.topics.flatMap(t => t.keyPoints));
-    const hub = node('hub', root, unit ? 250 : 204, `${unitIcon(unit ? branches.indexOf(unit) % styles.length : 0)}
+    const hub = node('hub', root, unit ? 250 : 204, `${unitIcon(unit ? branches.indexOf(unit) % colors.length : 0)}
       <strong>${unit ? title(unit) : t(course.course, course.zh)}</strong><span>${unit ? t('Practice unit →', '练习本单元 →') : t(`${branches.length} units · ${total} topics`, `${branches.length} 个单元 · ${total} 个主题`)}</span>`, () => practice(points));
     hub.title = unit ? t('Practice this unit', '练习本单元') : t('Practice the whole course', '练习全部知识点');
     let cursor = compact ? 110 : 0;
     if (compact) connect(root, {x:18,y:root.y}, 'var(--border-strong)');
     groups.forEach((group, i) => {
       const children = unit ? group.keyPoints : group.topics;
-      const index = (unit ? branches.indexOf(unit) : i) % styles.length;
-      const [color] = styles[index];
+      const index = (unit ? branches.indexOf(unit) : i) % colors.length;
+      const color = colors[index];
       const left = i < Math.ceil(groups.length / 2);
       const row = left ? i : i - Math.ceil(groups.length / 2);
       const step = height / total;

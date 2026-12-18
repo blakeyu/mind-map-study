@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BC Science and Math Mind Maps</title>
+  <title>Science and Math Mind Maps</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,12 +12,8 @@
       <div class="header-left">
         <div class="course-picker">
           <select id="course" aria-label="Choose course" data-zh-label="选择课程">
-            <option value="chemistry" data-zh="十一年级化学">Chemistry 11</option>
-            <option value="chemistry12" data-zh="十二年级化学">Chemistry 12</option>
-            <option value="physics" data-zh="十一年级物理">Physics 11</option>
-            <option value="math10" data-zh="十年级数学">Math 10</option>
           </select>
-          <span class="badge">BC</span>
+          <span class="badge" id="region-badge">BC</span>
         </div>
         <nav class="view-tabs" role="tablist" aria-label="View modes" data-zh-label="学习模式">
           <button role="tab" id="tab-graph" class="tab-btn active" aria-selected="true" aria-controls="panel-graph">
@@ -104,7 +100,7 @@
                     <span class="stat-label" data-zh="自评记得">Self-rated known</span>
                   </div>
                 </div>
-                <p class="disclaimer" data-zh="⚠️ 本工具依据 BC 省公开课程大纲编写，内容仍需教师对照正式课程标准审核。">⚠️ Prototype from public BC outlines. Content needs teacher review against official curriculum.</p>
+                <p class="disclaimer" id="disclaimer">⚠️ Prototype from public BC outlines. Content needs teacher review against official curriculum.</p>
               </div>
             </div>
 
@@ -197,8 +193,8 @@
                 <button class="btn btn-primary" data-rebuild data-zh="开始重建">Start rebuilding</button>
               </section>
               <section id="force-check" hidden>
-                <h2 data-zh="牛顿第二定律">Newton’s second law</h2>
-                <p data-zh="4 道自动批改题，提供提示和解题步骤。结果用于安排复习，不影响自评进度。">4 checked questions with hints and worked solutions. Results schedule reviews without changing your self-ratings.</p>
+                <h2 id="checked-title"></h2>
+                <p id="checked-intro"></p>
                 <button class="btn btn-primary" id="start-force-check" data-zh="开始答题">Start checked practice</button>
               </section>
               <div class="recall-icon">🧠</div>

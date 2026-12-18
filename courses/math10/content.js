@@ -2,7 +2,7 @@
 // https://curriculum.gov.bc.ca/curriculum/mathematics/10/foundations-of-mathematics-and-pre-calculus
 // Coverage: docs/math10-curriculum-review.md. Keep IDs stable: progress is stored by point ID.
 // Payroll amounts and tax rates in the finance cards are examples, not current CRA values.
-import { unit, topic, point } from './course-format.js';
+import { unit, topic, point } from '../../course-format.js';
 
 export const math10 = {
   id: 'math10', course: 'Math 10', zh: '十年级数学', progressKey: 'math10-progress',

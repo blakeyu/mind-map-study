@@ -1,7 +1,7 @@
 /**
- * BC Mind Map Study Tool (Chemistry 11, Chemistry 12, Physics 11, Math 10)
- * Course selection, tabs, topics list, practice and progress.
- * Course content lives in chemistry.js, chemistry12.js, physics.js and math10.js (format: course-format.js).
+ * Mind Map Study Tool: course selection, tabs, topics list, practice and progress.
+ * Courses live in courses/<id>/ and are listed in courses/index.js; this file
+ * reads only the course object, never a specific course.
  */
 
 // ========================================
@@ -10,29 +10,33 @@
 
 import { t, title, answer, score, setupLanguage } from './i18n.js';
 import { dayLabel, localDay, readReviews, record, reviewQueue } from './review.js';
-import { forceQuestions, startForceCheck } from './force-check.js';
+import { startCheckedPractice } from './checked-practice.js';
 import { formulaSheet, startExam } from './exam.js';
 import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
-import { chemistry } from './chemistry.js';
-import { physics } from './physics.js';
-import { chemistry12 } from './chemistry12.js';
-import { math10 } from './math10.js';
+import { courses, defaultCourse } from './courses/index.js';
 import { createMap } from './map.js';
-import { formulas, renderFormulaPage } from './formulas.js';
+import { renderFormulaPage } from './formulas.js';
 import { applyProgress, exportProgress, parseProgressFile, progressFileName, MAX_BYTES } from './progress-file.js';
 
 const byId = id => document.getElementById(id);
 // The URL identifies the course, so bookmarks and browser history work without storage.
 const courseSelect = byId('course');
 const courseId = new URL(location.href).searchParams.get('course');
-const courses = [chemistry, chemistry12, physics, math10];
-const COURSE_DATA = courses.find(course => course.id === courseId) ?? chemistry;
-courseSelect.value = COURSE_DATA.id;
+const COURSE_DATA = courses.find(course => course.id === courseId) ?? defaultCourse;
+// The menu lists every registered course, grouped by region once there is more than one.
+function renderCourseMenu() {
+  const option = course => `<option value="${course.id}">${t(course.course, course.zh)}</option>`;
+  const regions = [...new Set(courses.map(course => course.region))];
+  courseSelect.innerHTML = regions.length === 1 ? courses.map(option).join('') : regions.map(region =>
+    `<optgroup label="${t(...region.name)}">${courses.filter(course => course.region === region).map(option).join('')}</optgroup>`).join('');
+  courseSelect.value = COURSE_DATA.id;
+}
+renderCourseMenu();
 window.addEventListener('pageshow', () => { courseSelect.value = COURSE_DATA.id; });
 courseSelect.onchange = () => {
   const url = new URL(location.href);
-  if (courseSelect.value !== chemistry.id) url.searchParams.set('course', courseSelect.value);
+  if (courseSelect.value !== defaultCourse.id) url.searchParams.set('course', courseSelect.value);
   else url.searchParams.delete('course');
   location.assign(url);
 };
@@ -222,7 +226,7 @@ function showKeyPointDetail(kpId) {
 
   elements.detailContent.innerHTML = `
     <h3>${title(kp)}</h3>
-    ${termPair(COURSE_DATA.id, kp)}
+    ${termPair(COURSE_DATA, kp)}
     <div class="answer">${answer(kp)}</div>
   `;
 
@@ -273,7 +277,7 @@ function recordReview(mode, id, outcome) {
 }
 
 function checkedPractice(items) {
-  startForceCheck(dialog, card, items, (id, outcome) => {
+  startCheckedPractice(dialog, card, items, (id, outcome) => {
     recordReview('checked', id, outcome);
     renderReviews();
   });
@@ -325,7 +329,7 @@ function renderReviews() {
   }
   queues.replaceChildren();
   section('recall', points, state.progress, practice);
-  if (COURSE_DATA === physics) section('checked', forceQuestions(), {}, checkedPractice);
+  if (COURSE_DATA.checked) section('checked', COURSE_DATA.checked.questions(), {}, checkedPractice);
   byId('due-count').textContent = dueCount || '';
   byId('due-count').title = t('Reviews due', '到期复习');
   byId('review-warning').textContent = reviewWarning ? t('Review data may not be saved in this browser.', '此浏览器可能无法保存复习数据。') : '';
@@ -350,9 +354,19 @@ document.addEventListener('visibilitychange', () => {
 
 function renderCourse() {
   const name = t(COURSE_DATA.course, COURSE_DATA.zh);
-  byId('exam-reference').innerHTML = formulaSheet(COURSE_DATA.id);
-  document.title = t(`${name} Mind Map Study Tool (BC)`, `BC 省${name}思维导图`);
-  byId('course-heading').textContent = t(`${name} — BC Curriculum`, `BC 省${name}课程`);
+  byId('exam-reference').innerHTML = formulaSheet(COURSE_DATA);
+  const region = COURSE_DATA.region;
+  renderCourseMenu();
+  byId('region-badge').textContent = region.code;
+  byId('region-badge').title = t(...region.name);
+  document.title = t(`${name} Mind Map Study Tool (${region.code})`, `${region.name[1]}${name}思维导图`);
+  byId('course-heading').textContent = t(`${name} — ${region.code} Curriculum`, `${region.name[1]}${name}课程`);
+  byId('disclaimer').textContent = t(`⚠️ Prototype from public ${region.code} outlines. Content needs teacher review against official curriculum.`,
+    `⚠️ 本工具依据 ${region.name[1]}公开课程大纲编写，内容仍需教师对照正式课程标准审核。`);
+  if (COURSE_DATA.checked) {
+    byId('checked-title').textContent = t(...COURSE_DATA.checked.title);
+    byId('checked-intro').textContent = t(...COURSE_DATA.checked.intro);
+  }
   byId('graph-container').setAttribute('aria-label', t(`${name} concept map`, `${name}思维导图`));
 }
 
@@ -383,7 +397,7 @@ weakButton.onclick = () => {
   }, { once: true });
   practice(weakCards());
 };
-byId('start-exam').onclick = () => startExam(dialog, card, COURSE_DATA.id);
+byId('start-exam').onclick = () => startExam(dialog, card, COURSE_DATA);
 
 function updateProgress() {
   const weakCount = weakCards().length;
@@ -445,9 +459,9 @@ function practice(items) {
   next();
 }
 
-if (COURSE_DATA === physics) {
+if (COURSE_DATA.checked) {
   byId('force-check').hidden = false;
-  byId('start-force-check').onclick = () => checkedPractice(forceQuestions());
+  byId('start-force-check').onclick = () => checkedPractice(COURSE_DATA.checked.questions());
 }
 // The formula sheet links each formula to the card that teaches it.
 function openPoint(id) {
@@ -460,10 +474,10 @@ function openPoint(id) {
   elements.detailBackBtn.focus();
 }
 // The Formulas tab appears only for courses with a formula sheet.
-const hasFormulas = Boolean(formulas[COURSE_DATA.id]);
+const hasFormulas = Boolean(COURSE_DATA.formulas?.length);
 function renderFormulas() {
   if (!hasFormulas) return;
-  renderFormulaPage(byId('panel-formulas'), dialog, card, COURSE_DATA.id, {
+  renderFormulaPage(byId('panel-formulas'), dialog, card, COURSE_DATA, {
     pointTitle: id => title(findKeyPoint(id)),
     openPoint
   });
@@ -475,7 +489,7 @@ if (hasFormulas) {
   renderFormulas();
 }
 document.querySelectorAll('[data-rebuild]').forEach(button => {
-  button.onclick = () => startRebuild(dialog, card, COURSE_DATA.id);
+  button.onclick = () => startRebuild(dialog, card, COURSE_DATA);
 });
 byId('close-card').onclick = () => dialog.close();
 byId('reset-btn').onclick = () => {
@@ -494,7 +508,7 @@ const backupCourses = courses.map(course => ({
   progressKey: course.progressKey,
   label: [course.course, course.zh],
   recall: new Set(course.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))),
-  checked: new Set(course === physics ? forceQuestions().map(question => question.id) : [])
+  checked: new Set(course.checked ? course.checked.questions().map(question => question.id) : [])
 }));
 const backupStatus = byId('backup-status');
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
@@ -572,7 +586,7 @@ importFile.onchange = async () => {
 const englishTopic = byId('english-topic');
 byId('start-english').onclick = () => {
   const topic = topics.find(item => item.id === englishTopic.value);
-  startEnglish(dialog, card, COURSE_DATA.id, topic, byId('allow-hints').checked);
+  startEnglish(dialog, card, COURSE_DATA, topic, byId('allow-hints').checked);
 };
 function renderRecallTopics() {
   const selected = englishTopic.value;

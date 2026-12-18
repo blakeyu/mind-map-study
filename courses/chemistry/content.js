@@ -1,6 +1,6 @@
 // BC Chemistry 11: https://curriculum.gov.bc.ca/curriculum/science/11/chemistry
 // Keep IDs stable: progress is stored by point ID, not by position.
-import { unit, topic, point } from './course-format.js';
+import { unit, topic, point } from '../../course-format.js';
 
 export const chemistry = {
   id: 'chemistry', course: 'Chemistry 11', zh: '十一年级化学', progressKey: 'chem11-progress',

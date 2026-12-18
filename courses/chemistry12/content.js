@@ -2,7 +2,7 @@
 // Coverage: docs/chemistry12-curriculum-review.md. Keep IDs stable: progress is stored by point ID.
 // Constants follow common BC data tables at 25 °C: Kw = 1.00 × 10⁻¹⁴, Ka(CH₃COOH) = 1.8 × 10⁻⁵,
 // Ka(NH₄⁺) = 5.6 × 10⁻¹⁰, Ksp(AgCl) = 1.8 × 10⁻¹⁰. Teachers may use slightly different table values.
-import { unit, topic, point } from './course-format.js';
+import { unit, topic, point } from '../../course-format.js';
 
 export const chemistry12 = {
   id: 'chemistry12', course: 'Chemistry 12', zh: '十二年级化学', progressKey: 'chem12-progress',

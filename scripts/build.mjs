@@ -1,40 +1,37 @@
 // Copy only the files the app needs at runtime into dist/, the Netlify publish
-// directory. tests/build.test.mjs checks this list against index.html imports.
+// directory. The list is found by following index.html's stylesheet and script,
+// then every relative ES import, so a new course folder is published as soon as
+// courses/index.js imports it. tests/build.test.mjs checks the list and the stamps.
 // Every local stylesheet, script and import URL in dist/ gets ?v=<content hash>,
 // so browsers that cached an older file (including the year-long immutable
 // headers of the first deployment) fetch the new one after each release.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-export const runtimeFiles = [
-  'index.html',
-  'styles.css',
-  'app.js',
-  'map.js',
-  'i18n.js',
-  'course-format.js',
-  'chemistry.js',
-  'physics.js',
-  'chemistry12.js',
-  'math10.js',
-  'review.js',
-  'exam.js',
-  'english.js',
-  'rebuild.js',
-  'force-check.js',
-  'inline-links.js',
-  'chemistry-links.js',
-  'formulas.js',
-  'diagrams.js',
-  'progress-file.js'
-];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const htmlRef = /((?:href|src)=")(?!https?:|#)([^"?]+)(")/g;
-export const importRef = /(from\s+')(\.\/[^'?]+)(')/g;
+export const importRef = /(from\s+')(\.{1,2}\/[^'?]+)(')/g;
+
+// Every file index.html loads, directly or through imports, as paths from the root.
+export function findRuntimeFiles(entry = 'index.html') {
+  const found = new Set();
+  const queue = [entry];
+  while (queue.length) {
+    const file = queue.pop();
+    if (found.has(file)) continue;
+    found.add(file);
+    const text = readFileSync(join(root, file), 'utf8');
+    const pattern = file.endsWith('.html') ? htmlRef : file.endsWith('.js') ? importRef : null;
+    if (!pattern) continue;
+    for (const [, , ref] of text.matchAll(pattern)) queue.push(posix.normalize(posix.join(posix.dirname(file), ref)));
+  }
+  return [...found].sort();
+}
+
+export const runtimeFiles = findRuntimeFiles();
 
 export function version(files = runtimeFiles) {
   const hash = createHash('sha256');
@@ -53,7 +50,10 @@ export function build(out = join(root, 'dist')) {
   const v = version();
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out);
-  for (const file of runtimeFiles) writeFileSync(join(out, file), stamp(file, readFileSync(join(root, file), 'utf8'), v));
+  for (const file of runtimeFiles) {
+    mkdirSync(dirname(join(out, file)), { recursive: true });
+    writeFileSync(join(out, file), stamp(file, readFileSync(join(root, file), 'utf8'), v));
+  }
   return { out, v };
 }
 

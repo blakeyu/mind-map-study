@@ -1,15 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { chemistry } from '../chemistry.js';
-import { physics } from '../physics.js';
-import { chemistry12 } from '../chemistry12.js';
-import { math10 } from '../math10.js';
-import { concepts, links } from '../chemistry-links.js';
+import { courses, defaultCourse } from '../courses/index.js';
 
-// Content checks for every course file (format: course-format.js). They make
-// adding or editing cards a content task: run npm test after any change.
-const courses = [chemistry, chemistry12, physics, math10];
+// Content checks for every registered course (courses/<id>/content.js, format:
+// course-format.js). They make adding or editing cards a content task: run npm test.
 const han = /\p{Script=Han}/u;
 // Several renderers use innerHTML, so content must be plain text.
 const markup = /<[a-z/!]|&[#a-z0-9]+;/i;
@@ -20,7 +15,8 @@ const points = course => topics(course).flatMap(topic => topic.keyPoints);
 
 for (const course of courses) {
   test(`${course.id}: course fields and shared format`, () => {
-    assert.deepEqual(Object.keys(course), ['id', 'course', 'zh', 'progressKey', 'branches']);
+    assert.deepEqual(Object.keys(course).slice(0, 5), ['id', 'course', 'zh', 'progressKey', 'branches']);
+    assert.match(course.id, /^[a-z0-9]+$/, 'course id is used in URLs and storage');
     assert.match(course.zh, han);
     for (const unit of units(course)) assert.deepEqual(Object.keys(unit), ['id', 'icon', 'title', 'zh', 'topics'], unit.id);
     for (const topic of topics(course)) assert.deepEqual(Object.keys(topic), ['id', 'title', 'zh', 'keyPoints'], topic.id);
@@ -91,14 +87,20 @@ const savedIds = {
 
 test('saved card IDs are never removed or renamed', () => {
   for (const course of courses) {
+    assert.ok(savedIds[course.id], `${course.id}: add its shipped card IDs to savedIds`);
     const current = new Set(points(course).map(point => point.id));
     for (const id of savedIds[course.id]) assert.ok(current.has(id), `${course.id}: ${id} is missing`);
   }
 });
 
+// Shipped courses keep their URL id and storage key; a new course needs new, unique ones.
+const shippedKeys = { chemistry: 'chem11-progress', chemistry12: 'chem12-progress', physics: 'physics11-progress', math10: 'math10-progress' };
 test('courses keep their storage keys', () => {
-  assert.deepEqual(courses.map(course => [course.id, course.progressKey]),
-    [['chemistry', 'chem11-progress'], ['chemistry12', 'chem12-progress'], ['physics', 'physics11-progress'], ['math10', 'math10-progress']]);
+  for (const [id, key] of Object.entries(shippedKeys)) assert.equal(courses.find(course => course.id === id)?.progressKey, key, id);
+  assert.equal(new Set(courses.map(course => course.id)).size, courses.length, 'course ids are unique');
+  assert.equal(new Set(courses.map(course => course.progressKey)).size, courses.length, 'progress keys are unique');
+  for (const course of courses) assert.match(course.progressKey, /-progress$/, course.id);
+  assert.equal(defaultCourse.id, 'chemistry', 'the URL without ?course= keeps opening Chemistry 11');
 });
 
 // The count tables in README.md, README.zh-CN.md and AGENTS.md must match the data.
@@ -106,10 +108,11 @@ test('documented unit, topic and card counts match the course files', () => {
   const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
   const counts = course => [units(course).length, topics(course).length, points(course).length].join(' | ');
   const total = [0, 1, 2].map(i => courses.reduce((sum, course) => sum + Number(counts(course).split(' | ')[i]), 0));
+  const url = course => course === defaultCourse ? '/' : `/?course=${course.id}`;
   const docs = {
-    'README.md': [`| Chemistry 11 | ${counts(chemistry)} |`, `| Chemistry 12 | ${counts(chemistry12)} |`, `| Physics 11 | ${counts(physics)} |`, `| Math 10 | ${counts(math10)} |`, `| **Total** | **${total.join('** | **')}** |`],
-    'README.zh-CN.md': [`| 十一年级化学 | ${counts(chemistry)} |`, `| 十二年级化学 | ${counts(chemistry12)} |`, `| 十一年级物理 | ${counts(physics)} |`, `| 十年级数学 | ${counts(math10)} |`, `| **合计** | **${total.join('** | **')}** |`],
-    'AGENTS.md': [`| Chemistry 11 | \`/\` | ${counts(chemistry)} |`, `| Chemistry 12 | \`/?course=chemistry12\` | ${counts(chemistry12)} |`, `| Physics 11 | \`/?course=physics\` | ${counts(physics)} |`, `| Math 10 | \`/?course=math10\` | ${counts(math10)} |`, `| **Total** | | **${total.join('** | **')}** |`]
+    'README.md': [...courses.map(course => `| ${course.course} | ${counts(course)} |`), `| **Total** | **${total.join('** | **')}** |`],
+    'README.zh-CN.md': [...courses.map(course => `| ${course.zh} | ${counts(course)} |`), `| **合计** | **${total.join('** | **')}** |`],
+    'AGENTS.md': [...courses.map(course => `| ${course.course} | \`${url(course)}\` | ${counts(course)} |`), `| **Total** | | **${total.join('** | **')}** |`]
   };
   for (const [file, rows] of Object.entries(docs)) {
     const text = read(file);
@@ -117,12 +120,15 @@ test('documented unit, topic and card counts match the course files', () => {
   }
 });
 
-// Chemistry map links (chemistry-links.js) must point at real cards.
-test('chemistry concept links use existing card IDs', () => {
-  const ids = new Set(points(chemistry).map(point => point.id));
-  for (const id of Object.keys(concepts)) assert.ok(ids.has(id), `concept ${id}`);
-  for (const link of links) {
-    assert.ok(ids.has(link.a) && ids.has(link.b), `${link.a} → ${link.b}`);
-    assert.ok(link.a in concepts && link.b in concepts, `${link.a} → ${link.b} needs both concept labels`);
-  }
-});
+// Map connections (courses/<id>/links.js, Chemistry 11 today) must point at real cards.
+for (const course of courses.filter(course => course.links)) {
+  test(`${course.id}: concept links use existing card IDs`, () => {
+    const { concepts, links } = course.links;
+    const ids = new Set(points(course).map(point => point.id));
+    for (const id of Object.keys(concepts)) assert.ok(ids.has(id), `concept ${id}`);
+    for (const link of links) {
+      assert.ok(ids.has(link.a) && ids.has(link.b), `${link.a} → ${link.b}`);
+      assert.ok(link.a in concepts && link.b in concepts, `${link.a} → ${link.b} needs both concept labels`);
+    }
+  });
+}
