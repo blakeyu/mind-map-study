@@ -89,3 +89,30 @@ test('Chemistry 12 core section covers each quantitative relationship in the BC 
   for (const id of ['rate', 'pe-diagram', 'keq', 'ice', 'ksp', 'ksp-solubility', 'trial-ksp', 'max-ion', 'kw', 'ph',
     'h3o-from-ph', 'ka', 'kb', 'ka-kb', 'titration', 'indicator', 'redox-ratio', 'cell-voltage', 'min-voltage']) assert.ok(core.includes(id), id);
 });
+
+// Math 10: docs/math10-curriculum-review.md.
+import { math10 } from '../math10.js';
+const math10Items = formulas.math10;
+const math10Ids = new Set(math10.branches.flatMap(b => b.topics.flatMap(t => t.keyPoints.map(p => p.id))));
+
+test('every Math 10 formula links to a Math 10 card and has both languages', () => {
+  assert.equal(new Set(math10Items.map(item => item.id)).size, math10Items.length);
+  for (const item of math10Items) {
+    assert.ok(math10Ids.has(item.point), `${item.id} → ${item.point}`);
+    assert.ok(item.level in levels, item.id);
+    for (const key of pairs) {
+      const [en, zh] = item[key];
+      assert.match(en, /[a-z]/i, `${item.id}.${key} English`);
+      assert.match(zh, /\p{Script=Han}|[=×÷]/u, `${item.id}.${key} Chinese`);
+    }
+  }
+});
+
+test('Math 10 core section covers each content item in the BC curriculum', () => {
+  const core = math10Items.filter(item => item.level === 'core').map(item => item.id);
+  for (const id of ['exponent-laws', 'zero-negative', 'gcf-lcm', 'distributive', 'binomial', 'common-factor', 'trinomial',
+    'difference-squares', 'function-notation', 'slope', 'slope-intercept', 'point-slope', 'general-form',
+    'parallel-perpendicular', 'horizontal-vertical', 'general-term', 'pythagorean', 'trig-ratios', 'inverse-trig',
+    'gross-pay', 'net-pay']) assert.ok(core.includes(id), id);
+  assert.equal(math10Items.find(item => item.id === 'series').level, 'support', 'series is an extension in the curriculum');
+});

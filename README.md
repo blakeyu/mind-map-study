@@ -1,17 +1,18 @@
-# Chemistry 11, Chemistry 12 & Physics 11 Mind Maps (BC Curriculum)
+# BC Science and Math Mind Maps: Chemistry 11 & 12, Physics 11, Math 10
 
 [简体中文说明](README.zh-CN.md)
 
-Study BC Grade 11 and 12 science in English or Simplified Chinese. Explore the mind map, review vocabulary in both languages, practise due cards, use the formula sheets or take a short calculation exam.
+Study BC Grade 10–12 science and math in English or Simplified Chinese. Explore the mind map, review vocabulary in both languages, practise due cards, use the formula sheets or take a short calculation exam.
 
 | Course | Units | Topics | Key points |
 |---|---:|---:|---:|
 | Chemistry 11 | 8 | 15 | 52 |
 | Chemistry 12 | 6 | 16 | 62 |
 | Physics 11 | 8 | 16 | 55 |
-| **Total** | **22** | **47** | **169** |
+| Math 10 | 8 | 15 | 59 |
+| **Total** | **30** | **62** | **228** |
 
-Choose a course in the header. Chemistry 11 opens by default. To start with another course next time, bookmark the page with `?course=chemistry12` or `?course=physics` in the URL. Use the language button in the header to switch between English and Simplified Chinese. The browser remembers your choice, and both languages share the same progress. Resetting one course does not affect the others.
+Choose a course in the header. Chemistry 11 opens by default. To start with another course next time, bookmark the page with `?course=chemistry12`, `?course=physics` or `?course=math10` in the URL. Math 10 is BC Foundations of Mathematics and Pre-calculus 10. Use the language button in the header to switch between English and Simplified Chinese. The browser remembers your choice, and both languages share the same progress. Resetting one course does not affect the others.
 
 ## How to study
 
@@ -34,13 +35,13 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 
 ### Formulas tab
 
-Open the **Formulas** tab, or go straight to `/#formulas`, `/?course=chemistry12#formulas` or `/?course=physics#formulas`, to see every formula in the course. Recall Mode also links to it. Formulas are grouped by what the BC course requires:
+Open the **Formulas** tab, or go straight to `/#formulas`, `/?course=chemistry12#formulas`, `/?course=physics#formulas` or `/?course=math10#formulas`, to see every formula in the course. Recall Mode also links to it. Formulas are grouped by what the BC course requires:
 
-- **Core BC Chemistry 11**, **Core BC Chemistry 12** or **Core BC Physics 11:** named in the curriculum.
+- **Core BC Chemistry 11**, **Core BC Chemistry 12**, **Core BC Physics 11** or **Core BC Math 10:** named in the curriculum.
 - **Also useful:** commonly taught alongside the core formulas.
 - **Beyond Chemistry 11** (Chemistry 11 only): taught in this app but not on the course content list. Check with your teacher.
 
-Chemistry 11 has 30 formulas, Chemistry 12 has 24 (19 core and 5 supporting) and Physics 11 has 54 (49 core and 5 supporting). Each formula shows its symbols and units, when to use it, a common mistake and a **Study card** link to the card that teaches it. **Print** prints the whole page without the menu or buttons.
+Chemistry 11 has 30 formulas, Chemistry 12 has 24 (19 core and 5 supporting) Physics 11 has 54 (49 core and 5 supporting) and Math 10 has 28 (25 core and 3 supporting). Each formula shows its symbols and units, when to use it, a common mistake and a **Study card** link to the card that teaches it. **Print** prints the whole page without the menu or buttons.
 
 Each course has three diagrams:
 
@@ -55,12 +56,15 @@ Each course has three diagrams:
 | Chemistry 12 | **Potential energy diagram with a catalyst:** Ea, ΔH, reverse Ea and the catalysed path | After *Activation energy and ΔH* |
 | Chemistry 12 | **Titration curve:** weak acid with strong base, buffer region, half-equivalence and indicator range | After *Indicator transition point* |
 | Chemistry 12 | **Electrochemical cell:** Zn–Cu cell with half-reactions, electron flow and E°cell | After *Standard cell voltage* |
+| Math 10 | **Slope and the equation of a line:** rise, run, y-intercept, a parallel line and the perpendicular slope | After *Slope-intercept form* |
+| Math 10 | **Area model:** (x + 4)(x + 2) split into four parts | After *Product of two binomials* |
+| Math 10 | **Right triangle:** opposite, adjacent and hypotenuse with sin, cos, tan and the angle | After *Primary trigonometric ratios* |
 
 **Fill in this diagram** hides the diagram's labels behind numbered blanks. Choose each label, check, fix the marked ones or show the answers.
 
 **Test core formulas** or **Test all formulas** shows each formula's name and when to use it. Write the formula from memory (not graded), reveal it, then choose **Got it** or **Not yet**. You can retry the ones you missed.
 
-Formula self-tests and diagram fill-ins are session-only and never change ratings or reviews. The groups follow the [Chemistry 11](docs/chemistry-formulas-review.md), [Chemistry 12](docs/chemistry12-curriculum-review.md) and [Physics 11](docs/physics-formulas-review.md) reviews, which still need teacher sign-off.
+Formula self-tests and diagram fill-ins are session-only and never change ratings or reviews. The groups follow the [Chemistry 11](docs/chemistry-formulas-review.md), [Chemistry 12](docs/chemistry12-curriculum-review.md), [Physics 11](docs/physics-formulas-review.md) and [Math 10](docs/math10-curriculum-review.md) reviews, which still need teacher sign-off.
 
 ### Exam practice
 
@@ -72,7 +76,7 @@ Open **Recall Mode → Exam practice** for a six-question, untimed calculation q
 
 ### Science in English
 
-Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 169 cards has one vocabulary pair.
+Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 228 cards has one vocabulary pair. The activity works the same way for Math 10.
 
 In **Recall Mode → Science in English**, choose a topic and start practice. Prompts and explanations stay in English even when the controls are in Chinese. Try explaining the idea aloud before revealing the answer. **Chinese hint** shows a term pair, not the solution. Turn hints off before starting for English-only practice, or retry just the hinted cards without help at the end.
 
@@ -126,13 +130,13 @@ npm run build        # copy the runtime files into dist/ with version stamps
 npm run dev          # starts http://localhost:3000
 ```
 
-Open [Chemistry 11](http://localhost:3000/), [Chemistry 12](http://localhost:3000/?course=chemistry12) or [Physics 11](http://localhost:3000/?course=physics) on the local server. Serve the app over HTTP rather than opening `index.html` directly because it uses JavaScript modules.
+Open [Chemistry 11](http://localhost:3000/), [Chemistry 12](http://localhost:3000/?course=chemistry12), [Physics 11](http://localhost:3000/?course=physics) or [Math 10](http://localhost:3000/?course=math10) on the local server. Serve the app over HTTP rather than opening `index.html` directly because it uses JavaScript modules.
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-format.js`, `chemistry.js`, `physics.js`, `chemistry12.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-format.js`, `chemistry.js`, `physics.js`, `chemistry12.js`, `math10.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
-The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check `/`, `/?course=chemistry12` and `/?course=physics` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
+The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check `/`, `/?course=chemistry12`, `/?course=physics` and `/?course=math10` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
 ## 📁 Project Structure
 
@@ -146,6 +150,7 @@ mind-map-study/
 ├── chemistry.js    # Bilingual Chemistry 11 data
 ├── physics.js      # Bilingual Physics 11 data
 ├── chemistry12.js  # Bilingual Chemistry 12 data
+├── math10.js       # Bilingual Math 10 data
 ├── exam.js         # Mini mock exams, exam formula sheets and targeted retry
 ├── english.js      # Bilingual term pairs and spoken English practice
 ├── rebuild.js      # Bilingual concept path practice, session only
@@ -154,12 +159,12 @@ mind-map-study/
 ├── inline-links.js # Inline Chemistry relationship questions and navigation
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
-├── formulas.js     # Formula sheets for all three courses, print view and self-tests
-├── diagrams.js     # Formula sheet diagrams for all three courses and fill-in tasks
+├── formulas.js     # Formula sheets for every course, print view and self-tests
+├── diagrams.js     # Formula sheet diagrams for every course and fill-in tasks
 ├── progress-file.js # Save and load progress backup files, with validation
 ├── scripts/build.mjs # Runtime file list; copies it to dist/ with version stamps
 ├── tests/          # Node tests for scheduling, exams, vocabulary, formulas, diagrams, backups and the build
-├── docs/           # Curriculum audit, Chemistry 12 review, formula reviews, learning research and improvement backlog
+├── docs/           # Curriculum audit, Chemistry 12 and Math 10 reviews, formula reviews, learning research and improvement backlog
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
 ├── package.json    # Local server, test and build commands
 ├── netlify.toml    # Netlify build, publish folder, caching and security headers
@@ -209,11 +214,27 @@ Worked examples use common BC data-booklet values at 25 °C; see the [Chemistry 
 | Sound & Resonance | 2 | 6 |
 | **Total** | **16** | **55** |
 
+## Math 10 (59 Key Points)
+
+| Unit | Topics | Key Points |
+|------|-------:|-----------:|
+| Powers & Prime Factors | 2 | 8 |
+| Polynomials | 2 | 9 |
+| Relations & Functions | 2 | 6 |
+| Linear Functions | 2 | 10 |
+| Arithmetic Sequences | 1 | 5 |
+| Systems of Linear Equations | 2 | 7 |
+| Right-Triangle Trigonometry | 2 | 8 |
+| Financial Literacy | 2 | 6 |
+| **Total** | **15** | **59** |
+
+The finance cards use example payroll amounts and tax rates, because the real ones change every year. See the [Math 10 review](docs/math10-curriculum-review.md) for coverage and open questions.
+
 The unit order is a study aid, not an official teaching sequence.
 
-References: [BC Chemistry 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry), [BC Chemistry 12 curriculum](https://curriculum.gov.bc.ca/curriculum/science/12/chemistry), [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
+References: [BC Chemistry 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry), [BC Chemistry 12 curriculum](https://curriculum.gov.bc.ca/curriculum/science/12/chemistry), [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics), [BC Foundations of Mathematics and Pre-calculus 10 curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics/10/foundations-of-mathematics-and-pre-calculus) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
 
-> ⚠️ These are study aids, not complete courses. See the [bilingual curriculum audit](docs/curriculum-audit.md) for gaps and sample checks. All three courses still need human teacher sign-off before classroom use.
+> ⚠️ These are study aids, not complete courses. See the [bilingual curriculum audit](docs/curriculum-audit.md) for gaps and sample checks. All four courses still need human teacher sign-off before classroom use.
 
 ## Learning research
 

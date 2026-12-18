@@ -1,7 +1,7 @@
 /**
- * BC Science Mind Map Study Tool (Chemistry 11, Chemistry 12, Physics 11)
+ * BC Mind Map Study Tool (Chemistry 11, Chemistry 12, Physics 11, Math 10)
  * Course selection, tabs, topics list, practice and progress.
- * Course content lives in chemistry.js, chemistry12.js and physics.js (format: course-format.js).
+ * Course content lives in chemistry.js, chemistry12.js, physics.js and math10.js (format: course-format.js).
  */
 
 // ========================================
@@ -17,6 +17,7 @@ import { startRebuild } from './rebuild.js';
 import { chemistry } from './chemistry.js';
 import { physics } from './physics.js';
 import { chemistry12 } from './chemistry12.js';
+import { math10 } from './math10.js';
 import { createMap } from './map.js';
 import { formulas, renderFormulaPage } from './formulas.js';
 import { applyProgress, exportProgress, parseProgressFile, progressFileName, MAX_BYTES } from './progress-file.js';
@@ -25,7 +26,7 @@ const byId = id => document.getElementById(id);
 // The URL identifies the course, so bookmarks and browser history work without storage.
 const courseSelect = byId('course');
 const courseId = new URL(location.href).searchParams.get('course');
-const courses = [chemistry, chemistry12, physics];
+const courses = [chemistry, chemistry12, physics, math10];
 const COURSE_DATA = courses.find(course => course.id === courseId) ?? chemistry;
 courseSelect.value = COURSE_DATA.id;
 window.addEventListener('pageshow', () => { courseSelect.value = COURSE_DATA.id; });

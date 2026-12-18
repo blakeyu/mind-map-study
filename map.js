@@ -31,7 +31,18 @@ const chemistry12Icons = [
   '<path d="M-3-12h6v16l-3 4-3-4ZM-3-6h6M-3 0h6M0 8v4"/>',
   '<rect x="-11" y="-6" width="20" height="12" rx="2"/><path d="M9-2h2v4H9M-7 0h4M3 0h4M5-2v4"/>'
 ];
-const unitIcons = { physics: physicsIcons, chemistry12: chemistry12Icons };
+// Math 10: power, area model, function curve, line, sequence, crossing lines, right triangle, coin.
+const math10Icons = [
+  '<path d="M-10 8 2-8M-10-8 2 8M5-8q1-3 3.5-2.5t.5 3L5-2h5"/>',
+  '<path d="M-10-10H10V10H-10ZM-3-10V10M-10-3H10"/>',
+  '<path d="M-11 10V-11M-11 10H11M-9 6Q-2-14 9-6"/>',
+  '<path d="M-11 9 11-9M-11 9h22v-18"/>',
+  '<circle cx="-8" cy="6" r="2"/><circle cx="-3" cy="2" r="2"/><circle cx="2" cy="-2" r="2"/><circle cx="7" cy="-6" r="2"/>',
+  '<path d="M-11 7 11-7M-11-9 11 9"/><circle r="2.5"/>',
+  '<path d="M-10 9H10L-10-9ZM-10 4h5v5"/>',
+  '<circle r="10"/><path d="M3-5q-2-2-5-1-3 1-1 4l4 2q3 2 0 4-3 1-5-1M0-9v18"/>'
+];
+const unitIcons = { physics: physicsIcons, chemistry12: chemistry12Icons, math10: math10Icons };
 const icon = (i, courseId) => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${unitIcons[courseId]?.[i] ?? styles[i][1]}</svg>`;
 const el = id => document.getElementById(id);
 

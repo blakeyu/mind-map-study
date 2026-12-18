@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs';
 import { chemistry } from '../chemistry.js';
 import { physics } from '../physics.js';
 import { chemistry12 } from '../chemistry12.js';
+import { math10 } from '../math10.js';
 import { concepts, links } from '../chemistry-links.js';
 
 // Content checks for every course file (format: course-format.js). They make
 // adding or editing cards a content task: run npm test after any change.
-const courses = [chemistry, chemistry12, physics];
+const courses = [chemistry, chemistry12, physics, math10];
 const han = /\p{Script=Han}/u;
 // Several renderers use innerHTML, so content must be plain text.
 const markup = /<[a-z/!]|&[#a-z0-9]+;/i;
@@ -69,6 +70,17 @@ const savedIds = {
     'kb', 'equivalence', 'titration-calc', 'titration-curves', 'indicator', 'hydrolysis', 'salt-ph', 'buffer',
     'oxides', 'oxidation-number', 'agents', 'balancing-redox', 'spontaneous', 'redox-titration', 'cell-parts',
     'cell-voltage', 'batteries', 'corrosion', 'electrolysis', 'min-voltage', 'refining'],
+  math10: [
+    'exponent-laws', 'zero-negative', 'order-operations', 'variable-bases', 'prime-factorization', 'factor-pairs',
+    'gcf-lcm', 'roots-from-primes', 'distributive', 'binomial-product', 'area-model', 'trinomial-product',
+    'special-products', 'common-factor', 'trinomial', 'difference-squares', 'factor-strategy', 'relation-function',
+    'vertical-line', 'function-notation', 'domain-range', 'situational-domain', 'graph-story', 'slope', 'slope-types',
+    'rate-of-change', 'parallel-perpendicular', 'slope-intercept', 'point-slope', 'general-form',
+    'horizontal-vertical', 'line-two-points', 'representations', 'common-difference', 'general-term', 'term-number',
+    'sequence-linear', 'series', 'system-meaning', 'graphing', 'substitution', 'elimination', 'inspection', 'tickets',
+    'compare-plans', 'pythagorean', 'trig-ratios', 'similar-triangles', 'missing-side', 'missing-angle',
+    'elevation-depression', 'indirect-measurement', 'calculator-mode', 'income-types', 'gross-pay', 'commission',
+    'deductions', 'net-pay', 'tax-brackets'],
   physics: ['direction', 'components', 'resultant', 'slope', 'estimate', 'area', 'error', 'uniform', 'acceleration',
     'kinematics', 'vertical', 'horizontal', 'angled', 'inertia', 'net', 'pairs', 'normal', 'friction', 'spring', 'weight',
     'elevator', 'equilibrium-force', 'incline', 'angled-pull', 'machines', 'wedge', 'two-carts', 'work', 'kinetic',
@@ -86,7 +98,7 @@ test('saved card IDs are never removed or renamed', () => {
 
 test('courses keep their storage keys', () => {
   assert.deepEqual(courses.map(course => [course.id, course.progressKey]),
-    [['chemistry', 'chem11-progress'], ['chemistry12', 'chem12-progress'], ['physics', 'physics11-progress']]);
+    [['chemistry', 'chem11-progress'], ['chemistry12', 'chem12-progress'], ['physics', 'physics11-progress'], ['math10', 'math10-progress']]);
 });
 
 // The count tables in README.md, README.zh-CN.md and AGENTS.md must match the data.
@@ -95,9 +107,9 @@ test('documented unit, topic and card counts match the course files', () => {
   const counts = course => [units(course).length, topics(course).length, points(course).length].join(' | ');
   const total = [0, 1, 2].map(i => courses.reduce((sum, course) => sum + Number(counts(course).split(' | ')[i]), 0));
   const docs = {
-    'README.md': [`| Chemistry 11 | ${counts(chemistry)} |`, `| Chemistry 12 | ${counts(chemistry12)} |`, `| Physics 11 | ${counts(physics)} |`, `| **Total** | **${total.join('** | **')}** |`],
-    'README.zh-CN.md': [`| 十一年级化学 | ${counts(chemistry)} |`, `| 十二年级化学 | ${counts(chemistry12)} |`, `| 十一年级物理 | ${counts(physics)} |`, `| **合计** | **${total.join('** | **')}** |`],
-    'AGENTS.md': [`| Chemistry 11 | \`/\` | ${counts(chemistry)} |`, `| Chemistry 12 | \`/?course=chemistry12\` | ${counts(chemistry12)} |`, `| Physics 11 | \`/?course=physics\` | ${counts(physics)} |`, `| **Total** | | **${total.join('** | **')}** |`]
+    'README.md': [`| Chemistry 11 | ${counts(chemistry)} |`, `| Chemistry 12 | ${counts(chemistry12)} |`, `| Physics 11 | ${counts(physics)} |`, `| Math 10 | ${counts(math10)} |`, `| **Total** | **${total.join('** | **')}** |`],
+    'README.zh-CN.md': [`| 十一年级化学 | ${counts(chemistry)} |`, `| 十二年级化学 | ${counts(chemistry12)} |`, `| 十一年级物理 | ${counts(physics)} |`, `| 十年级数学 | ${counts(math10)} |`, `| **合计** | **${total.join('** | **')}** |`],
+    'AGENTS.md': [`| Chemistry 11 | \`/\` | ${counts(chemistry)} |`, `| Chemistry 12 | \`/?course=chemistry12\` | ${counts(chemistry12)} |`, `| Physics 11 | \`/?course=physics\` | ${counts(physics)} |`, `| Math 10 | \`/?course=math10\` | ${counts(math10)} |`, `| **Total** | | **${total.join('** | **')}** |`]
   };
   for (const [file, rows] of Object.entries(docs)) {
     const text = read(file);

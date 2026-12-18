@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { branches } from '../rebuild.js';
 
-for (const course of ['chemistry', 'chemistry12', 'physics']) {
+for (const course of ['chemistry', 'chemistry12', 'physics', 'math10']) {
   test(`${course} paths progress from a concept to a relationship to a full branch`, () => {
     const rounds = branches[course];
     assert.equal(rounds.length, 3);

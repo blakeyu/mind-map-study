@@ -126,3 +126,31 @@ test('galvanic cell voltage matches the reduction potentials on the card', () =>
   const answer = diagrams.galvanic.steps.find(step => step.id === 'voltage').answer;
   assert.equal(answer, `${(0.34 - -0.76).toFixed(2)} V`);
 });
+
+// Math 10: line y = 3x − 1 through (1, 2) and (4, 11); area model (x + 4)(x + 2); triangle 6-8-10.
+test('line diagram slope, intercept and parallel line agree with the points', () => {
+  const answer = id => diagrams.line.steps.find(step => step.id === id).answer;
+  const [run, rise] = [4 - 1, 11 - 2];
+  assert.equal(answer('run'), String(run));
+  assert.equal(answer('rise'), String(rise));
+  assert.equal(answer('slope'), `m = ${rise / run}`);
+  assert.equal(answer('intercept'), `b = −${rise / run * 1 - 2}`);
+  assert.equal(answer('equation'), `y = ${rise / run}x − ${rise / run * 1 - 2}`);
+  assert.equal(answer('perpendicular'), `−1/${rise / run}`);
+});
+
+test('area model parts add to the expanded product', () => {
+  const answer = id => diagrams.area.steps.find(step => step.id === id).answer;
+  assert.deepEqual(['xx', 'x4', 'x2', 'c'].map(answer), ['x²', `${4}x`, `${2}x`, String(4 * 2)]);
+  assert.equal(answer('middle'), `${4 + 2}x`);
+  assert.equal(answer('product'), `x² + ${4 + 2}x + ${4 * 2}`);
+});
+
+test('triangle ratios and angle match a 6-8-10 right triangle', () => {
+  const answer = id => diagrams.triangle.steps.find(step => step.id === id).answer;
+  assert.equal(Number(answer('c')), Math.hypot(6, 8));
+  assert.equal(Number(answer('sin')), 6 / 10);
+  assert.equal(Number(answer('cos')), 8 / 10);
+  assert.equal(Number(answer('tan')), 6 / 8);
+  assert.equal(answer('theta'), `${(Math.atan(6 / 8) * 180 / Math.PI).toFixed(1)}°`);
+});
