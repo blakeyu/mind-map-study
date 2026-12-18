@@ -17,6 +17,7 @@ import { startRebuild } from './rebuild.js';
 import { courses, defaultCourse } from './courses/index.js';
 import { createMap } from './map.js';
 import { renderFormulaPage } from './formulas.js';
+import { readRatings, saveRating, saveReview } from './progress-store.js';
 import { applyProgress, exportProgress, parseProgressFile, progressFileName, MAX_BYTES } from './progress-file.js';
 
 const byId = id => document.getElementById(id);
@@ -49,16 +50,23 @@ const state = { currentTopic: null, currentBranch: null, progress: {} };
 // Load progress from localStorage
 function loadProgress() {
   try {
-    const saved = localStorage.getItem(COURSE_DATA.progressKey);
-    if (saved) {
-      state.progress = JSON.parse(saved) || {};
-    }
+    state.progress = readRatings(localStorage, COURSE_DATA.progressKey);
   } catch (e) {
     console.warn('Could not load progress:', e);
   }
 }
 
-// Save progress to localStorage
+// Set one card's rating without overwriting cards another tab has rated since this one loaded.
+function saveCardRating(id, rating) {
+  try {
+    state.progress = saveRating(localStorage, COURSE_DATA.progressKey, id, rating, state.progress);
+  } catch (e) {
+    state.progress[id] = rating;
+    console.warn('Could not save progress:', e);
+  }
+}
+
+// Replace the whole course's ratings (reset only).
 function saveProgress() {
   try {
     localStorage.setItem(COURSE_DATA.progressKey, JSON.stringify(state.progress));
@@ -271,10 +279,15 @@ function saveReviews() {
   }
 }
 
+// Update one review record from the stored copy, so another tab's work is kept.
 function recordReview(mode, id, outcome) {
-  const records = reviews[mode];
-  records[id] = record(records[id], outcome);
-  saveReviews();
+  try {
+    reviews = saveReview(localStorage, reviewKey, mode, id, previous => record(previous, outcome), reviews);
+    reviewWarning = false;
+  } catch {
+    reviews[mode][id] = record(reviews[mode][id], outcome);
+    reviewWarning = true;
+  }
 }
 
 function checkedPractice(items) {
@@ -445,10 +458,9 @@ function practice(items) {
         card.querySelector('.card-actions').innerHTML = `<button class="btn btn-secondary" data-score="unknown">${t('Needs review')}</button>
           <button class="btn btn-primary" data-score="known">${t('Knew it')}</button>`;
         card.querySelectorAll('[data-score]').forEach(btn => btn.onclick = () => {
-          state.progress[point.id] = btn.dataset.score;
+          saveCardRating(point.id, btn.dataset.score);
           if (btn.dataset.score === 'unknown') missed.push(point);
           recordReview('recall', point.id, btn.dataset.score);
-          saveProgress();
           updateProgress();
           index++;
           next();
@@ -502,6 +514,15 @@ byId('reset-btn').onclick = () => {
   saveProgress();
   updateProgress();
 };
+
+// Another tab saved, reset or restored this course: show its work here too.
+// (A null key means the other tab cleared all site storage.)
+window.addEventListener('storage', event => {
+  if (event.key !== null && event.key !== COURSE_DATA.progressKey && event.key !== reviewKey) return;
+  loadProgress();
+  loadReviews();
+  updateProgress();
+});
 
 // Progress backup: one JSON file for every course. Loading validates every entry
 // (progress-file.js) and replaces only the courses in the file, after confirmation.

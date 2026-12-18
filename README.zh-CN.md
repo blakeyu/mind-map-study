@@ -163,6 +163,7 @@ mind-map-study/
 ├── inline-links.js # 导图中的概念联系（目前用于十一年级化学）
 ├── formulas.js     # 公式表页面、打印视图和自测
 ├── diagrams.js     # 公式示意图的共用 SVG 工具和填写练习
+├── progress-store.js # 逐张卡片保存，多个标签页同时打开也不会互相覆盖
 ├── progress-file.js # 保存和载入学习进度备份文件，并校验内容
 ├── scripts/build.mjs # 找出运行所需文件；复制到 dist/ 并加上版本号
 ├── tests/          # 各门课、复习安排、考试、公式、示意图、备份和构建的 Node 测试

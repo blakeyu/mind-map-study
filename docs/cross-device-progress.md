@@ -2,6 +2,8 @@
 
 **Design proposal · December 17, 2026 · Baseline `95843e4` · Open for review**
 
+**Review:** [Review of this proposal](cross-device-progress-review.md) (December 17, 2026) recommends adopting the direction with a revised first step: a two-tab data-loss fix, clock-free conflict rules and a no-account transfer-code alternative.
+
 **Decision requested:** Should we support students who regularly alternate between a school computer, phone and home computer with automatic sync? If so, what is the smallest safe design? No provider, schema, release date or change to student data collection has been approved.
 
 **Recommendation:** Keep studying free of registration. Improve local storage and backups first. Prototype a private **My Learning** dashboard without accounts. Only introduce optional sign-in if students need ongoing sync, and release it together with reliable sync. A login alone neither moves progress nor protects it from overwrites.

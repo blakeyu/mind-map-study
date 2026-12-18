@@ -163,6 +163,7 @@ mind-map-study/
 ├── inline-links.js # Concept connections on the map (Chemistry 11 today)
 ├── formulas.js     # Formula sheet page, print view and self-tests
 ├── diagrams.js     # Shared SVG kit for formula diagrams and fill-in tasks
+├── progress-store.js # Saves one card at a time so open tabs never overwrite each other
 ├── progress-file.js # Save and load progress backup files, with validation
 ├── scripts/build.mjs # Finds the runtime files; copies them to dist/ with version stamps
 ├── tests/          # Node tests for every course, scheduling, exams, formulas, diagrams, backups and the build
