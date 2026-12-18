@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { examQuestions, gradeExam, formulaSheet } from '../exam.js';
-import { explanations } from '../course-zh.js';
+import { chemistry } from '../chemistry.js';
 import { physics } from '../physics.js';
 
 const expected = {
@@ -9,7 +9,7 @@ const expected = {
   physics: [[3, 4, 24, 50, 1.5, 20], [5, 7, 40, 75, 2.5, 32]]
 };
 const ids = {
-  chemistry: Object.keys(explanations),
+  chemistry: chemistry.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id))),
   physics: physics.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))
 };
 // The mock exam tests core BC Chemistry 11 skills (docs/chemistry-formulas-review.md).

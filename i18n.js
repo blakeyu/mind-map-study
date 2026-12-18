@@ -1,4 +1,3 @@
-import { titles, explanations } from './course-zh.js';
 
 const key = 'chem11-language';
 let chinese = false;
@@ -7,8 +6,8 @@ try {
 } catch { /* Use English when storage is unavailable. */ }
 
 export const t = (en, zh) => chinese ? zh : en;
-export const title = item => t(item.title, item.zh ?? titles[item.id] ?? explanations[item.id]?.[0] ?? item.title);
-export const answer = point => t(point.answer, point.answerZh ?? explanations[point.id]?.[1] ?? point.answer);
+export const title = item => t(item.title, item.zh ?? item.title);
+export const answer = point => t(point.answer, point.answerZh ?? point.answer);
 export const score = (count, total) => t(`${count} / ${total} self-rated known`, `自评记得 ${count} / ${total}`);
 
 export function setupLanguage(onChange) {

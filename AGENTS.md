@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-Read `app.js` first. This is a static BC Grade 11 study app with English and Simplified Chinese versions of four tabs: Mind Map, Topics List, Recall Mode and Formulas. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or compilation step; `npm run build` copies runtime files into `dist/` and adds version stamps to their URLs.
+Read `app.js` first for behaviour; course content is in `chemistry.js` and `physics.js`. This is a static BC Grade 11 study app with English and Simplified Chinese versions of four tabs: Mind Map, Topics List, Recall Mode and Formulas. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or compilation step; `npm run build` copies runtime files into `dist/` and adds version stamps to their URLs.
 
 | Course | Entry URL | Units | Topics | Key points | Progress key |
 |---|---|---:|---:|---:|---|
@@ -28,7 +28,7 @@ npm run build     # copy runtime files into dist/ with ?v= stamps (Netlify publi
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, progress backup files, formula and diagram data for both courses (links, translations, curriculum coverage, diagram arithmetic and placement), the published file list and build version stamps, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover course content (`tests/content.test.mjs`: shared format, unique IDs, both languages, plain text, saved IDs never removed, Chemistry link endpoints and the documented counts), scheduling, exam answers, rebuild paths, vocabulary data, progress backup files, formula and diagram data for both courses (links, translations, curriculum coverage, diagram arithmetic and placement), the published file list and build version stamps, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -36,10 +36,11 @@ The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, p
 |------|---------|
 | `index.html` | Single-page app with 4 tab panels (graph/list/recall/formulas). The Formulas tab is hidden unless the course has a formula sheet. |
 | `styles.css` | Complete styling: CSS custom properties, light/dark, responsive, SVG graph styles |
-| `app.js` | English `chemistry` data, course selection, tabs, topics list, shared practice dialog, progress persistence |
-| `physics.js` | Bilingual Physics 11 data. `?course=physics` selects Physics; otherwise `app.js` defaults to Chemistry. |
+| `app.js` | Course selection, tabs, topics list, shared practice dialog, progress persistence and backups. `?course=physics` selects Physics; otherwise Chemistry. |
+| `course-format.js` | Shared `unit`, `topic` and `point` helpers: the one data format for every course. |
+| `chemistry.js` | Bilingual Chemistry 11 data (English and Simplified Chinese side by side). |
+| `physics.js` | Bilingual Physics 11 data in the same format. |
 | `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
-| `course-zh.js` | Simplified Chinese Chemistry titles and explanations keyed by ID |
 | `chemistry-links.js` | Bilingual concept labels for 16 Chemistry point IDs and 18 directed links. Keep both endpoints valid. |
 | `force-check.js` | Four bilingual Newton’s second law checks, feedback and outcome callbacks. Never changes self-ratings. |
 | `exam.js` | Six bilingual calculations per course, formula sheet and a second version for missed skills. Exam results are session-only. |
@@ -116,8 +117,8 @@ chem11-language     zh-Hans
 
 ## Editing content and UI
 
-- **Chemistry:** Edit `chemistry.branches` in `app.js`. Units have `id`, `title`, `icon` and `topics`; topics have `id`, `title` and `keyPoints`. Points have `id`, `title` and `answer`. Update `titles[id]` for units/topics and `explanations[id] = [titleZh, answerZh]` for points in `course-zh.js`.
-- **Physics:** Edit `physics.branches` in `physics.js` using `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`. Both languages live together. Missing translations fall back to English, so check Chinese content explicitly.
+- **Content:** Edit `chemistry.js` or `physics.js`. Both use the helpers in `course-format.js`: `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`, with English and Chinese side by side. `npm test` (`tests/content.test.mjs`) rejects missing Chinese, duplicate IDs, HTML-like text, removed saved IDs and out-of-date count tables.
+- New point IDs may be added freely; add them to `savedIds` in `tests/content.test.mjs` once they ship. A new course needs its own data file, an entry in the course list in `app.js` (`[chemistry, physics]`, `backupCourses`), `index.html`'s `#course` select, vocabulary, the build list and the count tables.
 - Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. Use a short vocabulary cue, not a worked answer.
 - If a point teaches a formula, add it to `formulas[courseId]` in `formulas.js` at the level the course's formula review assigns ([Chemistry](docs/chemistry-formulas-review.md), [Physics](docs/physics-formulas-review.md)), and update the review. Core formulas named by the curriculum are listed in `tests/formulas.test.mjs`.
 - New diagrams go in `diagrams.js` with at most 9 steps, bilingual prompts and numbers that match the card's worked example; place them with `diagramAfter` and add an arithmetic test.

@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { explanations } from '../course-zh.js';
+import { chemistry } from '../chemistry.js';
 import { formulas, levels } from '../formulas.js';
 
 const items = formulas.chemistry;
+const chemistryIds = new Set(chemistry.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id))));
 const pairs = ['name', 'symbols', 'use', 'mistake'];
 
 test('every Chemistry formula links to a card and has both languages', () => {
   assert.equal(new Set(items.map(item => item.id)).size, items.length);
   for (const item of items) {
-    assert.ok(item.point in explanations, `${item.id} → ${item.point}`);
+    assert.ok(chemistryIds.has(item.point), `${item.id} → ${item.point}`);
     assert.ok(item.level in levels, item.id);
     assert.match(item.formula, /\S/, item.id);
     for (const key of pairs) {

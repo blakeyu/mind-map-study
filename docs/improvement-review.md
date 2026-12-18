@@ -7,8 +7,8 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 ## Recommended order
 
 1. **Done:** engineering fixes 1–3 in section 4 (December 16, 2026).
-2. **Next:** course content in separate data files (section 3). Progress export/import was added December 17, 2026.
-3. **Then:** more checked questions and a "Build a branch" mode (section 1).
+2. **Next:** more checked questions and a "Build a branch" mode (section 1). Progress export/import and separate course data files were added December 17, 2026.
+3. **Then:** simplify Recall Mode with one **Today** session (section 2).
 4. **In parallel:** teacher content review, then a small student pilot.
 
 ## 1. Learning design (highest impact)
@@ -38,8 +38,8 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 ## 3. Content scaling
 
-- [ ] Move Chemistry content out of `app.js` (about 400 of 899 lines) so each course has its own data file in one shared format.
-- [ ] Add a content check (Node test) for unique IDs, a Chinese translation and a vocabulary entry for every point, and valid link endpoints. This makes adding Biology 11 or Math 11 a content task and lets a teacher edit safely.
+- [x] Move Chemistry content out of `app.js` (December 17, 2026): `chemistry.js` and `physics.js` share the format in `course-format.js`, with English and Chinese side by side. `course-zh.js` was merged into `chemistry.js` and removed. Rendered text is unchanged.
+- [x] Add a content check (December 17, 2026, `tests/content.test.mjs`): shared format, unique IDs, Chinese for every item, plain text, saved IDs never removed, Chemistry link endpoints and the README/AGENTS count tables. Vocabulary per point was already in `tests/english.test.mjs`. Original note: add a content check for unique IDs, a Chinese translation and a vocabulary entry for every point, and valid link endpoints. This makes adding Biology 11 or Math 11 a content task and lets a teacher edit safely.
 - [ ] **Teacher review is the gating item** before classroom use (see `curriculum-audit.md`).
 
 ## 4. Engineering fixes (small, do first)

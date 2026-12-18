@@ -126,7 +126,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-format.js`, `chemistry.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
 The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check both `/` and `/?course=physics` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
@@ -136,9 +136,10 @@ The build adds a content-hash version (`?v=…`) to every stylesheet, script and
 mind-map-study/
 ├── index.html      # Single-page app with 4 tab panels
 ├── styles.css      # Complete styling (CSS custom properties, light/dark)
-├── app.js          # Chemistry data, state, tabs and recall engine
+├── app.js          # Course selection, state, tabs, practice and backups
 ├── i18n.js         # Language selection and localized UI helpers
-├── course-zh.js    # Simplified Chinese Chemistry text keyed by ID
+├── course-format.js # Shared unit, topic and point format for course data
+├── chemistry.js    # Bilingual Chemistry 11 data
 ├── physics.js      # Bilingual Physics 11 data
 ├── exam.js         # Mini mock exams, exam formula sheets and targeted retry
 ├── english.js      # Bilingual term pairs and spoken English practice

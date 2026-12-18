@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { explanations } from '../course-zh.js';
+import { chemistry } from '../chemistry.js';
 import { physics } from '../physics.js';
 import { termPair, vocabulary } from '../english.js';
 
 const ids = {
-  chemistry: Object.keys(explanations),
+  chemistry: chemistry.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id))),
   physics: physics.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))
 };
 for (const [course, points] of Object.entries(ids)) {

@@ -1,0 +1,105 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chemistry } from '../chemistry.js';
+import { physics } from '../physics.js';
+import { concepts, links } from '../chemistry-links.js';
+
+// Content checks for both course files (format: course-format.js). They make
+// adding or editing cards a content task: run npm test after any change.
+const courses = [chemistry, physics];
+const han = /\p{Script=Han}/u;
+// Several renderers use innerHTML, so content must be plain text.
+const markup = /<[a-z/!]|&[#a-z0-9]+;/i;
+
+const units = course => course.branches;
+const topics = course => course.branches.flatMap(unit => unit.topics);
+const points = course => topics(course).flatMap(topic => topic.keyPoints);
+
+for (const course of courses) {
+  test(`${course.id}: course fields and shared format`, () => {
+    assert.deepEqual(Object.keys(course), ['id', 'course', 'zh', 'progressKey', 'branches']);
+    assert.match(course.zh, han);
+    for (const unit of units(course)) assert.deepEqual(Object.keys(unit), ['id', 'icon', 'title', 'zh', 'topics'], unit.id);
+    for (const topic of topics(course)) assert.deepEqual(Object.keys(topic), ['id', 'title', 'zh', 'keyPoints'], topic.id);
+    for (const point of points(course)) assert.deepEqual(Object.keys(point), ['id', 'title', 'zh', 'answer', 'answerZh'], point.id);
+  });
+
+  test(`${course.id}: IDs are unique and every unit, topic and card has both languages`, () => {
+    const items = [...units(course), ...topics(course), ...points(course)];
+    const ids = items.map(item => item.id);
+    assert.equal(new Set(ids).size, ids.length, 'duplicate ID');
+    for (const item of items) {
+      assert.match(item.id, /^[a-z0-9-]+$/, item.id);
+      assert.ok(item.title.trim() && item.title === item.title.trim(), `${item.id} title`);
+      assert.match(item.zh, han, `${item.id} Chinese title`);
+    }
+    for (const unit of units(course)) assert.ok(unit.icon && unit.topics.length, unit.id);
+    for (const topic of topics(course)) assert.ok(topic.keyPoints.length, topic.id);
+    for (const point of points(course)) {
+      assert.ok(point.answer.trim().length > 40, `${point.id} answer`);
+      assert.match(point.answerZh, han, `${point.id} Chinese answer`);
+    }
+  });
+
+  test(`${course.id}: content is plain text`, () => {
+    for (const item of [...units(course), ...topics(course), ...points(course)]) {
+      for (const text of [item.title, item.zh, item.answer, item.answerZh].filter(Boolean)) {
+        assert.doesNotMatch(text, markup, item.id);
+      }
+    }
+  });
+}
+
+// Saved progress is keyed by point ID. Adding cards is fine; removing or renaming
+// one of these would orphan students' saved ratings. Never reuse an ID for a new concept.
+const savedIds = {
+  chemistry: ['kp1', 'kp2', 'kp3', 'kp4', 'kp5', 'kp6', 'kp7', 'kp8', 'kp9', 'kp10', 'kp11', 'kp12', 'kp13', 'kp14',
+    'kp15', 'kp16', 'kp17', 'kp18', 'kp19', 'kp20', 'kp21', 'kp22', 'kp23', 'kp24', 'kp25', 'kp26', 'kp27', 'kp28',
+    'kp29', 'kp30', 'kp31', 'kp32', 'kp33', 'kp34', 'kp35', 'kp36', 'kp37', 'kp38', 'kp39', 'kp40', 'kp41', 'kp42',
+    'kp43', 'kp44', 'kp45', 'kp46', 'kp47', 'kp48', 'kp49', 'kp50', 'kp51', 'kp52'],
+  physics: ['direction', 'components', 'resultant', 'slope', 'estimate', 'area', 'error', 'uniform', 'acceleration',
+    'kinematics', 'vertical', 'horizontal', 'angled', 'inertia', 'net', 'pairs', 'normal', 'friction', 'spring', 'weight',
+    'elevator', 'equilibrium-force', 'incline', 'angled-pull', 'machines', 'wedge', 'two-carts', 'work', 'kinetic',
+    'potential', 'conservation', 'power', 'heat', 'thermal', 'efficiency', 'current', 'voltage', 'emf', 'ohm', 'series',
+    'parallel', 'electric-power', 'wave-types', 'period', 'wavefront', 'wave-speed', 'reflection', 'refraction',
+    'superposition', 'medium', 'pitch', 'doppler', 'nodes', 'harmonics', 'driving']
+};
+
+test('saved card IDs are never removed or renamed', () => {
+  for (const course of courses) {
+    const current = new Set(points(course).map(point => point.id));
+    for (const id of savedIds[course.id]) assert.ok(current.has(id), `${course.id}: ${id} is missing`);
+  }
+});
+
+test('courses keep their storage keys', () => {
+  assert.deepEqual(courses.map(course => [course.id, course.progressKey]),
+    [['chemistry', 'chem11-progress'], ['physics', 'physics11-progress']]);
+});
+
+// The count tables in README.md, README.zh-CN.md and AGENTS.md must match the data.
+test('documented unit, topic and card counts match the course files', () => {
+  const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const counts = course => [units(course).length, topics(course).length, points(course).length].join(' | ');
+  const total = [0, 1, 2].map(i => courses.reduce((sum, course) => sum + Number(counts(course).split(' | ')[i]), 0));
+  const docs = {
+    'README.md': [`| Chemistry 11 | ${counts(chemistry)} |`, `| Physics 11 | ${counts(physics)} |`, `| **Total** | **${total.join('** | **')}** |`],
+    'README.zh-CN.md': [`| 十一年级化学 | ${counts(chemistry)} |`, `| 十一年级物理 | ${counts(physics)} |`, `| **合计** | **${total.join('** | **')}** |`],
+    'AGENTS.md': [`| Chemistry 11 | \`/\` | ${counts(chemistry)} |`, `| Physics 11 | \`/?course=physics\` | ${counts(physics)} |`, `| **Total** | | **${total.join('** | **')}** |`]
+  };
+  for (const [file, rows] of Object.entries(docs)) {
+    const text = read(file);
+    for (const row of rows) assert.ok(text.includes(row), `${file} should contain ${row}`);
+  }
+});
+
+// Chemistry map links (chemistry-links.js) must point at real cards.
+test('chemistry concept links use existing card IDs', () => {
+  const ids = new Set(points(chemistry).map(point => point.id));
+  for (const id of Object.keys(concepts)) assert.ok(ids.has(id), `concept ${id}`);
+  for (const link of links) {
+    assert.ok(ids.has(link.a) && ids.has(link.b), `${link.a} → ${link.b}`);
+    assert.ok(link.a in concepts && link.b in concepts, `${link.a} → ${link.b} needs both concept labels`);
+  }
+});

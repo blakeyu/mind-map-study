@@ -136,9 +136,10 @@ npm run dev          # 启动 http://localhost:3000
 mind-map-study/
 ├── index.html      # 单页应用，含 4 个标签页面板
 ├── styles.css      # 全部样式（CSS 自定义属性、浅色/深色主题）
-├── app.js          # 化学数据、状态、标签页和回忆练习逻辑
+├── app.js          # 课程选择、状态、标签页、练习和备份
 ├── i18n.js         # 语言选择和界面本地化工具
-├── course-zh.js    # 按 ID 存放的化学简体中文内容
+├── course-format.js # 课程数据的统一格式（单元、主题、知识点）
+├── chemistry.js    # 中英双语化学数据
 ├── physics.js      # 中英双语物理数据
 ├── exam.js         # 模拟考试、考试公式表和错题重练
 ├── english.js      # 中英文术语对照和英语口语练习

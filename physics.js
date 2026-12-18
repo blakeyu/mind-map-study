@@ -1,8 +1,6 @@
 // BC Physics 11: https://curriculum.gov.bc.ca/curriculum/science/11/physics
 // Keep IDs stable: progress is stored by point ID, not by position.
-const unit = (id, icon, title, zh, topics) => ({ id, icon, title, zh, topics });
-const topic = (id, title, zh, keyPoints) => ({ id, title, zh, keyPoints });
-const point = (id, title, zh, answer, answerZh) => ({ id, title, zh, answer, answerZh });
+import { unit, topic, point } from './course-format.js';
 
 export const physics = {
   id: 'physics', course: 'Physics 11', zh: '十一年级物理', progressKey: 'physics11-progress',
