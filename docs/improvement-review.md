@@ -26,6 +26,8 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 **Checked practice covers very little.** Only the Physics `net` point has answer-checked questions, and the exams have six questions per course.
 
 - [x] Chemistry formula sheet with a self-test, scoped by [the formula coverage review](chemistry-formulas-review.md) (V1.7). Diagrams (mole roadmap, ΔH energy, dilution and mixing) and the core-skill exam rebalance followed the same day.
+- [x] Physics formula sheet ([Physics formula review](physics-formulas-review.md)) with a v–t graph, forces on a ramp and series/parallel circuits (December 17, 2026). Both courses now have a Formulas tab.
+- [ ] Formula self-tests by unit: the Physics core test has 49 cards, too many for one sitting.
 - [ ] Grow the checked question banks (target 2–3 per key point) before adding more modes. Keep stable question IDs.
 
 ## 2. Product and user experience
@@ -42,12 +44,12 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 ## 4. Engineering fixes (small, do first)
 
-1. [x] **Stale code after deploys.** `netlify.toml` sent `max-age=31536000, immutable` for every path. The HTML exception (`for = "*.html"`) never matched `/` or `/?course=physics`, so even the entry page could be cached for a year. **Fixed:** every response now uses `max-age=0, must-revalidate`. Browsers that already cached the old immutable files may keep them until their cache expires or is cleared; check a returning browser after the next deploy.
+1. [x] **Stale code after deploys.** `netlify.toml` sent `max-age=31536000, immutable` for every path. The HTML exception (`for = "*.html"`) never matched `/` or `/?course=physics`, so even the entry page could be cached for a year. **Fixed:** every response now uses `max-age=0, must-revalidate`. Browsers that had cached the old immutable files kept showing the old app (reported December 17, 2026: no Formulas tab). **Follow-up fix:** the build stamps every stylesheet, script and import URL with `?v=<content hash>`, so one reload fetches a complete release. A cached `index.html` from the first deployment still needs that one reload.
 2. [x] **Private files are published.** `publish = "."` served `docs/`, `tests/`, `AGENTS.md` and `package.json`. **Fixed:** `npm run build` (`scripts/build.mjs`) copies the runtime files into `dist/`, which Netlify publishes. `tests/build.test.mjs` checks the list against the files `index.html` loads.
 3. [x] **Outdated files.** Removed `Chemistry 11 mind map (BC).md` (an early prototype description with 46 points; still in Git history). `package.json` is now `grade11-science-mind-map-study` 1.7.0 with a two-course description.
 4. [ ] **No browser tests.** Add a few Playwright tests based on the manual checklist in `AGENTS.md`: practice dialog, map, saving and reset, keyboard.
 5. [ ] **Tab keyboard support.** Add arrow-key navigation to the tab list (ARIA tabs pattern). There are now four tabs (Formulas added December 16, 2026).
 6. [x] **Fallback redirect hid missing files.** A `/* → /index.html 200` rewrite returned the page as the body of any missing JS file. **Fixed:** removed; missing files return 404.
 7. [ ] **Exam grading requires exact equality.** `gradeExam` compares with `===`. Correct for today's whole and short decimal answers, but any future answer that needs rounding (for example 1/3) would mark reasonable answers wrong. Add a tolerance or significant-figures rule before adding such questions.
-8. [ ] **Small items.** The Physics checked review schedule lists `item.level` in English only. A corrupt `-review-v1` record is silently replaced on the next save (the warning shows until then).
+8. [ ] **Small items.** ~~The Physics checked review schedule lists `item.level` in English only.~~ Not an issue (checked December 17, 2026): `forceQuestions()` builds the level with `t()` on every render, and a language switch rerenders the schedule. A corrupt `-review-v1` record is silently replaced on the next save (the warning shows until then).
 9. [x] **Printing blank pages.** The print stylesheet hid everything except the practice dialog even when it was closed, so printing the map or lists gave a blank page. Fixed with `:has()` rules when the Formulas tab moved out of the dialog.

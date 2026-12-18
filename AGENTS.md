@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-Read `app.js` first. This is a static BC Grade 11 study app with English and Simplified Chinese versions of the Mind Map, Topics List and Recall Mode. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or compilation step; `npm run build` only copies runtime files.
+Read `app.js` first. This is a static BC Grade 11 study app with English and Simplified Chinese versions of four tabs: Mind Map, Topics List, Recall Mode and Formulas. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or compilation step; `npm run build` copies runtime files into `dist/` and adds version stamps to their URLs.
 
 | Course | Entry URL | Units | Topics | Key points | Progress key |
 |---|---|---:|---:|---:|---|
@@ -14,7 +14,7 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Physics 11 | `/?course=physics` | 8 | 16 | 55 | `physics11-progress` |
 | **Total** | | **16** | **31** | **107** | |
 
-**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and formula sheets with fill-in diagrams for both courses. V1.7 added cards kp49–kp52 and Physics `error` for gaps found in the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, and a Formulas tab for both courses. The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md).
+**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and formula sheets with fill-in diagrams for both courses. V1.7 added cards kp49–kp52 and Physics `error` for gaps found in the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, and a Formulas tab for both courses. The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md). User docs are `README.md` (English) and `README.zh-CN.md` (Simplified Chinese); keep them in step.
 
 ## Quick commands
 
@@ -24,11 +24,11 @@ Run from the repository root with Node.js and npm installed:
 npm ci            # install locked development dependencies
 npm test          # Node tests in tests/*.test.mjs
 npm run dev       # http://localhost:3000/
-npm run build     # copy runtime files into dist/ (Netlify publish folder)
+npm run build     # copy runtime files into dist/ with ?v= stamps (Netlify publish folder)
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, Chemistry formula and diagram data and the published file list, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, formula and diagram data for both courses (links, translations, curriculum coverage, diagram arithmetic and placement), the published file list and build version stamps, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -46,14 +46,15 @@ The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, C
 | `english.js` | One English/Chinese term pair per point, shared by Topics List details and optional vocabulary hints in English practice. |
 | `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry reuses directed links. Session only. |
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
-| `formulas.js` | Chemistry formulas grouped as core, support and extension, each linked to a point ID. Reference sheet, print view and session-only self-test. Add a course key to enable it for Physics. |
+| `formulas.js` | `formulas[courseId]`: Chemistry 30 (16 core, 7 support, 7 extension) and Physics 54 (49 core, 5 support), each linked to a point ID. Group headings name the course; empty groups are skipped. Reference sheet, print view, session-only self-tests and `diagramAfter` placement. |
 | `diagrams.js` | Original inline SVG diagrams for the formula sheet. Chemistry: mole roadmap (top), ΔH energy diagrams (after `enthalpy`), dilution/mixing beakers (after `mixing`). Physics: v–t graph (after `graph-area`), forces on a ramp (after `incline`), series/parallel circuits (after `parallel`). `diagramAfter` in `formulas.js` places them per course. Each has numbered steps (max 9) and a session-only fill-in task. Uses theme variables; text is escaped; SVG ids are prefixed by diagram id. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server; `build` runs `scripts/build.mjs` |
-| `scripts/build.mjs` | Runtime file list. Copies it into `dist/`. Add every new runtime module here; `tests/build.test.mjs` enforces it. |
+| `scripts/build.mjs` | Runtime file list. Copies it into `dist/` and stamps local URLs with `?v=<content hash>`. Add every new runtime module here; `tests/build.test.mjs` enforces the list and the stamps. |
 | `netlify.toml` | Netlify build, `dist/` publish folder, revalidation caching and security headers |
-| `README.md` | User-facing docs |
+| `README.md` | User-facing docs in English only |
+| `README.zh-CN.md` | The same docs in Simplified Chinese. Keep both READMEs in step. |
 
 ---
 
@@ -114,9 +115,11 @@ chem11-language     zh-Hans
 
 - **Chemistry:** Edit `chemistry.branches` in `app.js`. Units have `id`, `title`, `icon` and `topics`; topics have `id`, `title` and `keyPoints`. Points have `id`, `title` and `answer`. Update `titles[id]` for units/topics and `explanations[id] = [titleZh, answerZh]` for points in `course-zh.js`.
 - **Physics:** Edit `physics.branches` in `physics.js` using `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`. Both languages live together. Missing translations fall back to English, so check Chinese content explicitly.
-- Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. If a Chemistry point teaches a formula, add it to `formulas.js` at the level the formula review assigns. Use a short vocabulary cue, not a worked answer.
+- Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. Use a short vocabulary cue, not a worked answer.
+- If a point teaches a formula, add it to `formulas[courseId]` in `formulas.js` at the level the course's formula review assigns ([Chemistry](docs/chemistry-formulas-review.md), [Physics](docs/physics-formulas-review.md)), and update the review. Core formulas named by the curriculum are listed in `tests/formulas.test.mjs`.
+- New diagrams go in `diagrams.js` with at most 9 steps, bilingual prompts and numbers that match the card's worked example; place them with `diagramAfter` and add an arithmetic test.
 - Keep IDs unique and stable. Never reuse a saved point ID for a different concept. Use trusted plain text, not external HTML; several renderers use `innerHTML`.
-- When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update counts in `README.md` and `AGENTS.md` after content changes. When adding a runtime module, add it to `scripts/build.mjs` and update the README deployment list and project tree.
+- When adding units, check map icon and colour assignments in `map.js`, plus node spacing at desktop and compact widths. Update counts in `README.md`, `README.zh-CN.md` and `AGENTS.md` after content changes. When adding a runtime module, add it to `scripts/build.mjs` and update the deployment file list in `README.md` and the project tree in both READMEs.
 - Style with CSS custom properties in `styles.css`. Preserve dark mode, reduced motion, keyboard focus and accessible names. Keep CSS self-contained.
 
 ## Testing Checklist
@@ -150,11 +153,18 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 
 ## Known Issues / TODOs
 
+Details and status live in [Improvement review](docs/improvement-review.md); keep this table in step with it.
+
 | Issue | Priority |
 |-------|----------|
-| Validate review intervals with students | High (v2) |
-| No export/import progress UI | Medium |
-| Teacher review flags on content | Low |
+| Teacher sign-off on content, formula reviews, diagrams and exams (gates classroom use) | High |
+| Validate review intervals with students (pilot) | High (v2) |
+| No export/import progress UI; progress is lost when browser data is cleared | Medium |
+| No automated browser tests; use the checklist below (backlog item 4) | Medium |
+| Exam grading uses strict equality; add a tolerance before answers that need rounding (item 7) | Medium |
+| Physics core formula self-test is 49 cards; test by unit | Low |
+| Tab list has no arrow-key navigation (item 5) | Low |
+| A corrupt `-review-v1` record is replaced on the next save; only a warning shows until then (item 8) | Low |
 
 ---
 
