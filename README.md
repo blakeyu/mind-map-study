@@ -1,20 +1,21 @@
-# Chemistry 11 & Physics 11 Mind Maps (BC Curriculum)
+# Chemistry 11, Chemistry 12 & Physics 11 Mind Maps (BC Curriculum)
 
 [简体中文说明](README.zh-CN.md)
 
-Study BC Grade 11 science in English or Simplified Chinese. Explore the mind map, review vocabulary in both languages, practise due cards, use the formula sheets or take a short calculation exam.
+Study BC Grade 11 and 12 science in English or Simplified Chinese. Explore the mind map, review vocabulary in both languages, practise due cards, use the formula sheets or take a short calculation exam.
 
 | Course | Units | Topics | Key points |
 |---|---:|---:|---:|
 | Chemistry 11 | 8 | 15 | 52 |
+| Chemistry 12 | 6 | 16 | 62 |
 | Physics 11 | 8 | 16 | 55 |
-| **Total** | **16** | **31** | **107** |
+| **Total** | **22** | **47** | **169** |
 
-Choose a course in the header. Chemistry opens by default. To start with Physics next time, bookmark the page with `?course=physics` in the URL. Use the language button in the header to switch between English and Simplified Chinese. The browser remembers your choice, and both languages share the same progress. Resetting one course does not affect the other.
+Choose a course in the header. Chemistry 11 opens by default. To start with another course next time, bookmark the page with `?course=chemistry12` or `?course=physics` in the URL. Use the language button in the header to switch between English and Simplified Chinese. The browser remembers your choice, and both languages share the same progress. Resetting one course does not affect the others.
 
 ## How to study
 
-1. **Mind Map:** Select a unit to explore its topics. Hide labels, try to name each item, then select it to check. Select an unmarked topic or key point to practise, or the centre node to practise the whole unit or course. Chemistry nodes marked ↗ open connections first.
+1. **Mind Map:** Select a unit to explore its topics. Hide labels, try to name each item, then select it to check. Select an unmarked topic or key point to practise, or the centre node to practise the whole unit or course. Chemistry 11 nodes marked ↗ open connections first.
 2. **Topics List:** Expand a unit, select a topic and choose **View Details** to read a full explanation.
 3. **Recall Mode:** Pick a topic or **Shuffle** the current course. Answer from memory, reveal the explanation and choose **Knew it** or **Needs review**. At the end, retry points you missed in that session.
 4. **Formulas:** Read the course formula sheet, fill in its diagrams and test yourself on the formulas.
@@ -33,15 +34,15 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 
 ### Formulas tab
 
-Open the **Formulas** tab, or go straight to `/#formulas` or `/?course=physics#formulas`, to see every formula in the course. Recall Mode also links to it. Formulas are grouped by what the BC course requires:
+Open the **Formulas** tab, or go straight to `/#formulas`, `/?course=chemistry12#formulas` or `/?course=physics#formulas`, to see every formula in the course. Recall Mode also links to it. Formulas are grouped by what the BC course requires:
 
-- **Core BC Chemistry 11** or **Core BC Physics 11:** named in the curriculum.
+- **Core BC Chemistry 11**, **Core BC Chemistry 12** or **Core BC Physics 11:** named in the curriculum.
 - **Also useful:** commonly taught alongside the core formulas.
-- **Beyond Chemistry 11** (Chemistry only): taught in this app but not on the course content list. Check with your teacher.
+- **Beyond Chemistry 11** (Chemistry 11 only): taught in this app but not on the course content list. Check with your teacher.
 
-Chemistry has 30 formulas and Physics has 54 (49 core and 5 supporting). Each formula shows its symbols and units, when to use it, a common mistake and a **Study card** link to the card that teaches it. **Print** prints the whole page without the menu or buttons.
+Chemistry 11 has 30 formulas, Chemistry 12 has 24 (19 core and 5 supporting) and Physics 11 has 54 (49 core and 5 supporting). Each formula shows its symbols and units, when to use it, a common mistake and a **Study card** link to the card that teaches it. **Print** prints the whole page without the menu or buttons.
 
-Each course has three diagrams:
+Chemistry 11 and Physics 11 each have three diagrams. Chemistry 12 has no diagrams yet.
 
 | Course | Diagram | Where it appears |
 |---|---|---|
@@ -56,11 +57,11 @@ Each course has three diagrams:
 
 **Test core formulas** or **Test all formulas** shows each formula's name and when to use it. Write the formula from memory (not graded), reveal it, then choose **Got it** or **Not yet**. You can retry the ones you missed.
 
-Formula self-tests and diagram fill-ins are session-only and never change ratings or reviews. The groups follow the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, which still need teacher sign-off.
+Formula self-tests and diagram fill-ins are session-only and never change ratings or reviews. The groups follow the [Chemistry 11](docs/chemistry-formulas-review.md), [Chemistry 12](docs/chemistry12-curriculum-review.md) and [Physics 11](docs/physics-formulas-review.md) reviews, which still need teacher sign-off.
 
 ### Exam practice
 
-Open **Recall Mode → Exam practice** for a six-question, untimed calculation quiz. Enter numbers in the units shown. You can change answers until you submit. The course formula sheet is available before and during the exam. Results show your answers, worked calculations and whether you opened the sheet during that attempt.
+Open **Recall Mode → Exam practice** for a six-question, untimed calculation quiz. Enter numbers in the units shown. Chemistry 12 asks for some answers as the number in front of a power of ten, so you never type scientific notation. You can change answers until you submit. The course formula sheet is available before and during the exam. Results show your answers, worked calculations and whether you opened the sheet during that attempt.
 
 **Retry missed skills with new numbers** gives you one more attempt with different numbers for just the questions you missed. Exam results disappear when you close the dialog and never change your ratings or schedule. This short practice set is not a full curriculum exam.
 
@@ -68,7 +69,7 @@ Open **Recall Mode → Exam practice** for a six-question, untimed calculation q
 
 ### Science in English
 
-Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 107 cards has one vocabulary pair.
+Open **Topics List → View Details** to see an English term beside its Chinese equivalent. Each of the 169 cards has one vocabulary pair.
 
 In **Recall Mode → Science in English**, choose a topic and start practice. Prompts and explanations stay in English even when the controls are in Chinese. Try explaining the idea aloud before revealing the answer. **Chinese hint** shows a term pair, not the solution. Turn hints off before starting for English-only practice, or retry just the hinted cards without help at the end.
 
@@ -103,7 +104,7 @@ The ↗ marker appears on linked topics and key points. Use **Practice topic** o
 
 Your progress is saved only in this browser, so clearing browser data or switching devices loses it. In **Recall Mode → Back up your progress**:
 
-- **Save to file** downloads one file, such as `grade11-science-progress-2026-12-17.json`, with the ratings and review schedules for both courses. Keep it somewhere safe, such as a school drive.
+- **Save to file** downloads one file, such as `grade11-science-progress-2026-12-17.json`, with the ratings and review schedules for every course. Keep it somewhere safe, such as a school drive.
 - **Load from file** checks the file, shows its date and how many cards each course has rated, and asks before replacing anything. Loading replaces the saved progress for the courses in the file; other courses are unchanged.
 
 The file holds no answers you typed and no language setting. Entries for cards that no longer exist, or that are invalid, are skipped and counted. Loading cannot be undone, so save a new file first if you might want your current progress back.
@@ -122,13 +123,13 @@ npm run build        # copy the runtime files into dist/ with version stamps
 npm run dev          # starts http://localhost:3000
 ```
 
-Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:3000/?course=physics) on the local server. Serve the app over HTTP rather than opening `index.html` directly because it uses JavaScript modules.
+Open [Chemistry 11](http://localhost:3000/), [Chemistry 12](http://localhost:3000/?course=chemistry12) or [Physics 11](http://localhost:3000/?course=physics) on the local server. Serve the app over HTTP rather than opening `index.html` directly because it uses JavaScript modules.
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-format.js`, `chemistry.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-format.js`, `chemistry.js`, `physics.js`, `chemistry12.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
-The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check both `/` and `/?course=physics` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
+The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check `/`, `/?course=chemistry12` and `/?course=physics` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
 ## 📁 Project Structure
 
@@ -141,6 +142,7 @@ mind-map-study/
 ├── course-format.js # Shared unit, topic and point format for course data
 ├── chemistry.js    # Bilingual Chemistry 11 data
 ├── physics.js      # Bilingual Physics 11 data
+├── chemistry12.js  # Bilingual Chemistry 12 data
 ├── exam.js         # Mini mock exams, exam formula sheets and targeted retry
 ├── english.js      # Bilingual term pairs and spoken English practice
 ├── rebuild.js      # Bilingual concept path practice, session only
@@ -149,12 +151,12 @@ mind-map-study/
 ├── inline-links.js # Inline Chemistry relationship questions and navigation
 ├── chemistry-links.js # Bilingual concepts and links keyed by Chemistry IDs
 ├── map.js          # Interactive map and diagram layout
-├── formulas.js     # Chemistry and Physics formula sheets, print view and self-tests
-├── diagrams.js     # Formula sheet diagrams (Chemistry and Physics) and fill-in tasks
+├── formulas.js     # Formula sheets for all three courses, print view and self-tests
+├── diagrams.js     # Formula sheet diagrams (Chemistry 11 and Physics 11) and fill-in tasks
 ├── progress-file.js # Save and load progress backup files, with validation
 ├── scripts/build.mjs # Runtime file list; copies it to dist/ with version stamps
 ├── tests/          # Node tests for scheduling, exams, vocabulary, formulas, diagrams, backups and the build
-├── docs/           # Curriculum audit, formula reviews, learning research and improvement backlog
+├── docs/           # Curriculum audit, Chemistry 12 review, formula reviews, learning research and improvement backlog
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
 ├── package.json    # Local server, test and build commands
 ├── netlify.toml    # Netlify build, publish folder, caching and security headers
@@ -176,6 +178,20 @@ mind-map-study/
 | Acids, Bases & Equilibrium | 2 | 3 |
 | **Total** | **15** | **52** |
 
+## Chemistry 12 (62 Key Points)
+
+| Unit | Topics | Key Points |
+|------|-------:|-----------:|
+| Reaction Kinetics | 3 | 12 |
+| Chemical Equilibrium | 3 | 12 |
+| Solubility Equilibrium | 2 | 8 |
+| Acids & Bases | 3 | 10 |
+| Titration & Salts | 2 | 8 |
+| Electrochemistry | 3 | 12 |
+| **Total** | **16** | **62** |
+
+Worked examples use common BC data-booklet values at 25 °C; see the [Chemistry 12 review](docs/chemistry12-curriculum-review.md) for the values, coverage and open questions.
+
 ## Physics 11 (55 Key Points)
 
 | Unit | Topics | Key Points |
@@ -192,9 +208,9 @@ mind-map-study/
 
 The unit order is a study aid, not an official teaching sequence.
 
-References: [BC Chemistry 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry), [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
+References: [BC Chemistry 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry), [BC Chemistry 12 curriculum](https://curriculum.gov.bc.ca/curriculum/science/12/chemistry), [BC Physics 11 curriculum](https://curriculum.gov.bc.ca/curriculum/science/11/physics) and [Royal BC Museum: Indigenous Simple Machines](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/).
 
-> ⚠️ These are study aids, not complete courses. See the [bilingual curriculum audit](docs/curriculum-audit.md) for gaps and sample checks. Both courses still need human teacher sign-off before classroom use.
+> ⚠️ These are study aids, not complete courses. See the [bilingual curriculum audit](docs/curriculum-audit.md) for gaps and sample checks. All three courses still need human teacher sign-off before classroom use.
 
 ## Learning research
 

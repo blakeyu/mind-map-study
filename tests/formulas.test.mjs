@@ -65,3 +65,27 @@ test('group headings name the course', () => {
   assert.deepEqual(levels.core(['Physics 11', '物理 11'])[0], ['Core BC Physics 11', 'BC 物理 11 核心公式']);
   assert.ok(!physicsItems.some(item => item.level === 'extension'), 'no Physics formulas beyond the course yet');
 });
+
+// Chemistry 12: docs/chemistry12-curriculum-review.md.
+import { chemistry12 } from '../chemistry12.js';
+const chem12Items = formulas.chemistry12;
+const chem12Ids = new Set(chemistry12.branches.flatMap(b => b.topics.flatMap(t => t.keyPoints.map(p => p.id))));
+
+test('every Chemistry 12 formula links to a Chemistry 12 card and has both languages', () => {
+  assert.equal(new Set(chem12Items.map(item => item.id)).size, chem12Items.length);
+  for (const item of chem12Items) {
+    assert.ok(chem12Ids.has(item.point), `${item.id} → ${item.point}`);
+    assert.ok(item.level in levels, item.id);
+    for (const key of pairs) {
+      const [en, zh] = item[key];
+      assert.match(en, /[a-z]/i, `${item.id}.${key} English`);
+      assert.match(zh, /\p{Script=Han}|[=×÷]/u, `${item.id}.${key} Chinese`);
+    }
+  }
+});
+
+test('Chemistry 12 core section covers each quantitative relationship in the BC curriculum', () => {
+  const core = chem12Items.filter(item => item.level === 'core').map(item => item.id);
+  for (const id of ['rate', 'pe-diagram', 'keq', 'ice', 'ksp', 'ksp-solubility', 'trial-ksp', 'max-ion', 'kw', 'ph',
+    'h3o-from-ph', 'ka', 'kb', 'ka-kb', 'titration', 'indicator', 'redox-ratio', 'cell-voltage', 'min-voltage']) assert.ok(core.includes(id), id);
+});

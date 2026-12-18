@@ -3,13 +3,16 @@ import assert from 'node:assert/strict';
 import { examQuestions, gradeExam, formulaSheet } from '../exam.js';
 import { chemistry } from '../chemistry.js';
 import { physics } from '../physics.js';
+import { chemistry12 } from '../chemistry12.js';
 
 const expected = {
   chemistry: [[0.5, 3, 0.4, 4, 0.6, 858], [0.75, 4, 0.8, 6, 0.35, 1430]],
+  chemistry12: [[24, 64, 2, 3, 0.072, 1.1], [15, 100, 3, 4, 0.15, 1.56]],
   physics: [[3, 4, 24, 50, 1.5, 20], [5, 7, 40, 75, 2.5, 32]]
 };
 const ids = {
   chemistry: chemistry.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id))),
+  chemistry12: chemistry12.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id))),
   physics: physics.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))
 };
 // The mock exam tests core BC Chemistry 11 skills (docs/chemistry-formulas-review.md).

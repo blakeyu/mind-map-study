@@ -22,12 +22,22 @@ const physicsIcons = [
   '<path d="M-12 0Q-6-18 0 0T12 0M-12 0h24"/>',
   '<path d="M-11-4h4l6-5V9l-6-5h-4zM3-5q5 5 0 10M7-9q9 9 0 18"/>'
 ];
-const icon = (i, physics) => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${physics ? physicsIcons[i] : styles[i][1]}</svg>`;
+// Chemistry 12: stopwatch, balance, salt crystal, flask, burette, battery.
+const chemistry12Icons = [
+  '<circle cy="2" r="8"/><path d="M0 2V-3M-3-10h6M0-10v4M6-5l2-2"/>',
+  '<path d="M0-10V9M-6 9H6M-10-6H10M-10-6l-3 7h6zM10-6l-3 7h6z"/>',
+  '<path d="M-8-8H8V8H-8ZM-8 0H8M0-8V8"/>',
+  styles[7][1],
+  '<path d="M-3-12h6v16l-3 4-3-4ZM-3-6h6M-3 0h6M0 8v4"/>',
+  '<rect x="-11" y="-6" width="20" height="12" rx="2"/><path d="M9-2h2v4H9M-7 0h4M3 0h4M5-2v4"/>'
+];
+const unitIcons = { physics: physicsIcons, chemistry12: chemistry12Icons };
+const icon = (i, courseId) => `<svg viewBox="-14 -14 28 28" aria-hidden="true">${unitIcons[courseId]?.[i] ?? styles[i][1]}</svg>`;
 const el = id => document.getElementById(id);
 
 export function createMap(course, state, practice) {
   const { branches } = course;
-  const unitIcon = index => icon(index, course.id === 'physics');
+  const unitIcon = index => icon(index, course.id);
   const viewport = el('graph-container');
   const plane = el('map-plane');
   const mask = el('mask');
@@ -98,7 +108,9 @@ export function createMap(course, state, practice) {
     const groups = unit ? unit.topics : branches;
     const total = groups.flatMap(group => group.keyPoints || group.topics).length;
     width = compact ? 380 : unit ? 1150 : 1480;
-    height = compact ? 110 + groups.length * 105 + total * 66 : unit ? Math.max(400, total * 76) : Math.ceil(groups.length / 2) * 158;
+    // Overview rows fit the unit with the most topics (65px apart); two topics keep the original 158px.
+    const rowStep = Math.max(158, 28 + 65 * Math.max(...branches.map(branch => branch.topics.length)));
+    height = compact ? 110 + groups.length * 105 + total * 66 : unit ? Math.max(400, total * 76) : Math.ceil(groups.length / 2) * rowStep;
     plane.style.width = `${width}px`;
     plane.style.height = `${height}px`;
     cut = Infinity;
@@ -113,7 +125,7 @@ export function createMap(course, state, practice) {
       const row = index % Math.ceil(groups.length / 2);
       // Compact leaves begin 132px into each group and their centres are 66px apart.
       cut = compact ? 110 + 105 * index + 132 + (n - 1) * 66 + 33
-        : unit ? height * n / total : (row + 1) * 158;
+        : unit ? height * n / total : (row + 1) * rowStep;
       expansion = network.build(selected, active, styles.map(style => style[0]),
         explore, collapse, selectedEdge, edge => { selectedEdge = edge; });
       expansion.style.width = `${width - 28}px`;
@@ -141,7 +153,7 @@ export function createMap(course, state, practice) {
       const step = height / total;
       const parent = compact ? { x: 164, y: cursor + 49 } : unit ?
         { x: 547, y: cursor + step * children.length / 2 } :
-        { x: left ? 414 : width - 414, y: 79 + row * 158 };
+        { x: left ? 414 : width - 414, y: rowStep / 2 + row * rowStep };
       if (active && unit && !compact && Math.abs(parent.y - cut) < 56) parent.y = cut + (parent.y < cut ? -56 : 56);
       if (compact) {
         connect({x:18,y:root.y}, {x:18,y:parent.y}, 'var(--border-strong)');

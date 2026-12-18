@@ -1,4 +1,4 @@
-# AGENTS.md — Grade 11 Science Mind Map Study Tool
+# AGENTS.md — BC Science Mind Map Study Tool
 
 > **Purpose**: Context for AI agents working on this project. Read this first.
 
@@ -6,15 +6,16 @@
 
 ## Project Overview
 
-Read `app.js` first for behaviour; course content is in `chemistry.js` and `physics.js`. This is a static BC Grade 11 study app with English and Simplified Chinese versions of four tabs: Mind Map, Topics List, Recall Mode and Formulas. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or compilation step; `npm run build` copies runtime files into `dist/` and adds version stamps to their URLs.
+Read `app.js` first for behaviour; course content is in `chemistry.js`, `chemistry12.js` and `physics.js`. This is a static BC Grade 11 and 12 study app with English and Simplified Chinese versions of four tabs: Mind Map, Topics List, Recall Mode and Formulas. Use vanilla HTML, CSS and JavaScript ES modules. No framework, TypeScript, backend or compilation step; `npm run build` copies runtime files into `dist/` and adds version stamps to their URLs.
 
 | Course | Entry URL | Units | Topics | Key points | Progress key |
 |---|---|---:|---:|---:|---|
 | Chemistry 11 | `/` | 8 | 15 | 52 | `chem11-progress` |
+| Chemistry 12 | `/?course=chemistry12` | 6 | 16 | 62 | `chem12-progress` |
 | Physics 11 | `/?course=physics` | 8 | 16 | 55 | `physics11-progress` |
-| **Total** | | **16** | **31** | **107** | |
+| **Total** | | **22** | **47** | **169** | |
 
-**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams, formula sheets with fill-in diagrams for both courses and progress backup files. V1.7 added cards kp49–kp52 and Physics `error` for gaps found in the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, and a Formulas tab for both courses. The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md). User docs are `README.md` (English) and `README.zh-CN.md` (Simplified Chinese); keep them in step.
+**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams, formula sheets with fill-in diagrams for both Grade 11 courses and progress backup files. V1.7 added cards kp49–kp52 and Physics `error` for gaps found in the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, and a Formulas tab for both courses. The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. **Chemistry 12 (V1.8):** added from the [Chemistry 12 review](docs/chemistry12-curriculum-review.md) with cards, vocabulary, a formula sheet (no diagrams yet), a six-skill exam and three Rebuild paths. It has no checked practice or inline links. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md). User docs are `README.md` (English) and `README.zh-CN.md` (Simplified Chinese); keep them in step.
 
 ## Quick commands
 
@@ -28,7 +29,7 @@ npm run build     # copy runtime files into dist/ with ?v= stamps (Netlify publi
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-The Node tests cover course content (`tests/content.test.mjs`: shared format, unique IDs, both languages, plain text, saved IDs never removed, Chemistry link endpoints and the documented counts), scheduling, exam answers, rebuild paths, vocabulary data, progress backup files, formula and diagram data for both courses (links, translations, curriculum coverage, diagram arithmetic and placement), the published file list and build version stamps, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover course content (`tests/content.test.mjs`: shared format, unique IDs, both languages, plain text, saved IDs never removed, Chemistry link endpoints and the documented counts), scheduling, exam answers, rebuild paths, vocabulary data, progress backup files, formula data for every course and diagram data (links, translations, curriculum coverage, diagram arithmetic and placement), the published file list and build version stamps, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -40,18 +41,19 @@ The Node tests cover course content (`tests/content.test.mjs`: shared format, un
 | `course-format.js` | Shared `unit`, `topic` and `point` helpers: the one data format for every course. |
 | `chemistry.js` | Bilingual Chemistry 11 data (English and Simplified Chinese side by side). |
 | `physics.js` | Bilingual Physics 11 data in the same format. |
+| `chemistry12.js` | Bilingual Chemistry 12 data in the same format. Worked examples use the data-booklet values in its header and the Chemistry 12 review. |
 | `i18n.js` | English / Simplified Chinese switch, `chem11-language` preference, `data-zh` text, `data-zh-label` and `data-zh-title` attributes |
 | `chemistry-links.js` | Bilingual concept labels for 16 Chemistry point IDs and 18 directed links. Keep both endpoints valid. |
 | `force-check.js` | Four bilingual Newton’s second law checks, feedback and outcome callbacks. Never changes self-ratings. |
 | `exam.js` | Six bilingual calculations per course, formula sheet and a second version for missed skills. Exam results are session-only. |
 | `english.js` | One English/Chinese term pair per point, shared by Topics List details and optional vocabulary hints in English practice. |
-| `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry reuses directed links. Session only. |
+| `rebuild.js` | Three bilingual paths per course, launched from the map or recall. Chemistry 11 reuses directed links. Session only. |
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
-| `formulas.js` | `formulas[courseId]`: Chemistry 30 (16 core, 7 support, 7 extension) and Physics 54 (49 core, 5 support), each linked to a point ID. Group headings name the course; empty groups are skipped. Reference sheet, print view, session-only self-tests and `diagramAfter` placement. |
+| `formulas.js` | `formulas[courseId]`: Chemistry 30 (16 core, 7 support, 7 extension), Chemistry 12 24 (19 core, 5 support) and Physics 54 (49 core, 5 support), each linked to a point ID. Group headings name the course; empty groups are skipped. Reference sheet, print view, session-only self-tests and `diagramAfter` placement. |
 | `diagrams.js` | Original inline SVG diagrams for the formula sheet. Chemistry: mole roadmap (top), ΔH energy diagrams (after `enthalpy`), dilution/mixing beakers (after `mixing`). Physics: v–t graph (after `graph-area`), forces on a ramp (after `incline`), series/parallel circuits (after `parallel`). `diagramAfter` in `formulas.js` places them per course. Each has numbered steps (max 9) and a session-only fill-in task. Uses theme variables; text is escaped; SVG ids are prefixed by diagram id. |
-| `progress-file.js` | Progress backup files: `exportProgress`, `parseProgressFile` (validates against current course IDs and reuses `readReviews`), `applyProgress` and `progressFileName`. One JSON file `{app, format, saved, courses}` for both courses. Pure functions; `app.js` owns the UI. |
+| `progress-file.js` | Progress backup files: `exportProgress`, `parseProgressFile` (validates against current course IDs and reuses `readReviews`), `applyProgress` and `progressFileName`. One JSON file `{app, format, saved, courses}` for every course. Pure functions; `app.js` owns the UI. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
-| `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
+| `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers. Unit icons by course (`unitIcons`; Chemistry 11 uses `styles`). |
 | `package.json` | Dev dependency only: `serve` for local server; `build` runs `scripts/build.mjs` |
 | `scripts/build.mjs` | Runtime file list. Copies it into `dist/` and stamps local URLs with `?v=<content hash>`. Add every new runtime module here; `tests/build.test.mjs` enforces the list and the stamps. |
 | `netlify.toml` | Netlify build, `dist/` publish folder, revalidation caching and security headers |
@@ -64,7 +66,7 @@ The Node tests cover course content (`tests/content.test.mjs`: shared format, un
 
 ### Course selection and state
 
-- `app.js` selects `COURSE_DATA` from `[chemistry, physics]` using the `course` query parameter. Missing or unrecognized IDs fall back to Chemistry. The `#course` change handler navigates to a new URL, removing `course` for Chemistry. `pageshow` restores the selector on history navigation.
+- `app.js` selects `COURSE_DATA` from `courses = [chemistry, chemistry12, physics]` using the `course` query parameter. Missing or unrecognized IDs fall back to Chemistry. The `#course` change handler navigates to a new URL, removing `course` for Chemistry. `pageshow` restores the selector on history navigation.
 - `topics` and `points` are flattened from the selected course. Counts, headings, map nodes, recall queues and reset prompts must use that course, not fixed totals. `createMap(COURSE_DATA, state, practice)` receives the full course object.
 - `state.currentBranch`, `currentTopic` and `currentKeyPoint` track list navigation. Ratings, language and review records are persisted in localStorage. Do not rename the keys in the table above or the shared language key.
 
@@ -82,9 +84,9 @@ chem11-language     zh-Hans
 
 `app.js` stores schedules and counters under `${COURSE_DATA.progressKey}-review-v1`, split into `recall` by point ID and `checked` by stable question ID. Keep these IDs stable across languages. Undated ratings are due without history. Only the first attempt per local day contributes to scores; later misses can shorten the interval. Reset clears both records for the active course.
 
-**Backups:** Recall Mode → **Back up your progress** (`#progress-backup`). **Save to file** writes both courses' ratings and review records (not the language) via `exportProgress()`. **Load from file** runs `parseProgressFile()`, shows a `confirm()` summary, then `applyProgress()` replaces the keys of each course in the file and `app.js` reloads state with `loadProgress()`, `loadReviews()` and `updateProgress()`. Unknown IDs and invalid records are skipped and counted. If you add a course, a storage key or a field to the review record, extend `backupCourses` in `app.js` and bump `FORMAT` only for incompatible changes (older files must still load). Status messages are stored as [English, Chinese] pairs and redrawn on language change.
+**Backups:** Recall Mode → **Back up your progress** (`#progress-backup`). **Save to file** writes every course's ratings and review records (not the language) via `exportProgress()`. **Load from file** runs `parseProgressFile()`, shows a `confirm()` summary, then `applyProgress()` replaces the keys of each course in the file and `app.js` reloads state with `loadProgress()`, `loadReviews()` and `updateProgress()`. Unknown IDs and invalid records are skipped and counted. If you add a course, a storage key or a field to the review record, extend `backupCourses` in `app.js` and bump `FORMAT` only for incompatible changes (older files must still load). Status messages are stored as [English, Chinese] pairs and redrawn on language change.
 
-`i18n.js` shares `chem11-language` (`en` or `zh-Hans`, default English) across both courses. Use `t(en, zh)` for dynamic UI strings and `title(item)` / `answer(point)` for content. Static text uses `data-zh` on text-only elements; use `data-zh-label` and `data-zh-title` for accessible names and tooltips. The language callback rerenders course headings, open details, recall topics and map labels.
+`i18n.js` shares `chem11-language` (`en` or `zh-Hans`, default English) across all courses. Use `t(en, zh)` for dynamic UI strings and `title(item)` / `answer(point)` for content. Static text uses `data-zh` on text-only elements; use `data-zh-label` and `data-zh-title` for accessible names and tooltips. The language callback rerenders course headings, open details, recall topics and map labels.
 
 ## Views & Components
 
@@ -108,7 +110,7 @@ chem11-language     zh-Hans
 - Reveal, rate, and retry missed points. `updateProgress()` refreshes all three views.
 
 ### 4. Formulas (`#panel-formulas`)
-- Shown when `formulas[COURSE_DATA.id]` exists (both courses). Group headings name the course; empty groups are skipped (Physics has no extension group). Each course has three diagrams with fill-in tasks; answers can be plain text or [English, Chinese] pairs, distractors too. Keep diagram numbers equal to the worked examples on the cards (`tests/diagrams.test.mjs` checks the arithmetic). `renderFormulaPage()` fills the panel and reruns on language change. `/#formulas` opens it on load; switching tabs updates the hash with `history.replaceState`.
+- Shown when `formulas[COURSE_DATA.id]` exists (all three courses). Group headings name the course; empty groups are skipped (Chemistry 12 and Physics have no extension group). Chemistry 11 and Physics each have three diagrams; Chemistry 12 has none yet. Diagrams have fill-in tasks; answers can be plain text or [English, Chinese] pairs, distractors too. Keep diagram numbers equal to the worked examples on the cards (`tests/diagrams.test.mjs` checks the arithmetic). `renderFormulaPage()` fills the panel and reruns on language change. `/#formulas` opens it on load; switching tabs updates the hash with `history.replaceState`.
 - Self-tests and diagram fill-in tasks open in the shared `#practice` dialog; their **Back** buttons close it. **Study card** calls `openPoint(id)` to show the card in Topics List. Formula text is escaped, typed answers use `textContent`, and nothing writes storage.
 - Diagram SVGs use `-blank` ids in fill-in tasks so the page and dialog never share ids.
 - Print CSS uses `:has()`: an open dialog prints alone; with the Formulas tab selected, the whole page prints without the header or buttons; other views print normally.
@@ -118,7 +120,7 @@ chem11-language     zh-Hans
 ## Editing content and UI
 
 - **Content:** Edit `chemistry.js` or `physics.js`. Both use the helpers in `course-format.js`: `unit(id, icon, title, zh, topics)`, `topic(id, title, zh, keyPoints)` and `point(id, title, zh, answer, answerZh)`, with English and Chinese side by side. `npm test` (`tests/content.test.mjs`) rejects missing Chinese, duplicate IDs, HTML-like text, removed saved IDs and out-of-date count tables.
-- New point IDs may be added freely; add them to `savedIds` in `tests/content.test.mjs` once they ship. A new course needs its own data file, an entry in the course list in `app.js` (`[chemistry, physics]`, `backupCourses`), `index.html`'s `#course` select, vocabulary, the build list and the count tables.
+- New point IDs may be added freely; add them to `savedIds` in `tests/content.test.mjs` once they ship. A new course needs its own data file, an entry in `courses` in `app.js` (which also feeds `backupCourses`), `index.html`'s `#course` select, vocabulary, map icons, an exam (`exam.js`), Rebuild paths, `courseNames` and a formula sheet in `formulas.js`, the build list, the per-course test lists and the count tables.
 - Add `vocabulary[courseId][pointId] = [termEn, termZh]` in `english.js` for each new point. Use a short vocabulary cue, not a worked answer.
 - If a point teaches a formula, add it to `formulas[courseId]` in `formulas.js` at the level the course's formula review assigns ([Chemistry](docs/chemistry-formulas-review.md), [Physics](docs/physics-formulas-review.md)), and update the review. Core formulas named by the curriculum are listed in `tests/formulas.test.mjs`.
 - New diagrams go in `diagrams.js` with at most 9 steps, bilingual prompts and numbers that match the card's worked example; place them with `diagramAfter` and add an arithmetic test.
@@ -130,19 +132,19 @@ chem11-language     zh-Hans
 
 Use a fresh browser profile for reset tests. Verify both languages and courses:
 
-- [ ] Load `/`, `/?course=physics` and an unknown course. Verify titles, counts, selector and browser Back/Forward.
+- [ ] Load `/`, `/?course=chemistry12`, `/?course=physics` and an unknown course. Verify titles, counts, selector and browser Back/Forward.
 - [ ] Switch languages with a detail open. Check explanations, labels, tooltips and language persistence after reload.
-- [ ] Rate points in both courses, reset one and verify the other course’s ratings survive.
-- [ ] Chemistry: select Chemical Bonding ↗, change the active phrase, switch languages, follow a concept across units, reveal an explanation, practise and collapse. Confirm masking hides connections and Physics has no ↗ markers.
+- [ ] Rate points in all courses, reset one and verify the other courses’ ratings survive.
+- [ ] Chemistry: select Chemical Bonding ↗, change the active phrase, switch languages, follow a concept across units, reveal an explanation, practise and collapse. Confirm masking hides connections and Chemistry 12 and Physics have no ↗ markers.
 - [ ] Graph loads, nodes clickable, zoom/pan works
 - [ ] Sidebar expands/collapses, topics navigate to content
 - [ ] Recall: topic and shuffle → reveal → rate → retry missed points → verify counts in all views
 - [ ] Physics checked practice: test invalid input, `100`, wrong direction, `4.0` right and transfer `3` right. Check first/hinted/retry/reveal summary, keyboard focus, Escape and unchanged self-ratings.
 - [ ] Exam practice: check required inputs, formula sheet, delayed scoring, changed numbers for misses only, no exam writes, and weak-card rating updates.
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
-- [ ] Formulas tab: both courses (Physics 49/5 with no extension group), Recall link and `/#formulas` open it, three diagrams per course in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview from the tab and from another view, Escape, four tabs fit at 360 px in both languages, no storage changes.
+- [ ] Formulas tab: all courses (Chemistry 12 19/5 and Physics 49/5 with no extension group), Recall link and `/#formulas` open it, three diagrams for Chemistry 11 and Physics in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview from the tab and from another view, Escape, four tabs fit at 360 px in both languages, no storage changes.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
-- [ ] Progress backup: rate cards in both courses, **Save to file**, clear site data, **Load from file** (cancel, then accept), confirm both courses, the ring and Daily review are restored; reject a non-backup file and a newer-format file without storage changes; Chinese status after a language switch.
+- [ ] Progress backup: rate cards in every course, **Save to file**, clear site data, **Load from file** (cancel, then accept), confirm every course, the ring and Daily review are restored; reject a non-backup file and a newer-format file without storage changes; Chinese status after a language switch.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)
 - [ ] Dark mode works (toggle OS theme)

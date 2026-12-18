@@ -17,6 +17,7 @@ export const runtimeFiles = [
   'course-format.js',
   'chemistry.js',
   'physics.js',
+  'chemistry12.js',
   'review.js',
   'exam.js',
   'english.js',

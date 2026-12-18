@@ -1,7 +1,7 @@
 /**
- * Grade 11 Science Mind Map Study Tool
+ * BC Science Mind Map Study Tool (Chemistry 11, Chemistry 12, Physics 11)
  * Course selection, tabs, topics list, practice and progress.
- * Course content lives in chemistry.js and physics.js (format: course-format.js).
+ * Course content lives in chemistry.js, chemistry12.js and physics.js (format: course-format.js).
  */
 
 // ========================================
@@ -16,6 +16,7 @@ import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
 import { chemistry } from './chemistry.js';
 import { physics } from './physics.js';
+import { chemistry12 } from './chemistry12.js';
 import { createMap } from './map.js';
 import { formulas, renderFormulaPage } from './formulas.js';
 import { applyProgress, exportProgress, parseProgressFile, progressFileName, MAX_BYTES } from './progress-file.js';
@@ -24,7 +25,8 @@ const byId = id => document.getElementById(id);
 // The URL identifies the course, so bookmarks and browser history work without storage.
 const courseSelect = byId('course');
 const courseId = new URL(location.href).searchParams.get('course');
-const COURSE_DATA = [chemistry, physics].find(course => course.id === courseId) ?? chemistry;
+const courses = [chemistry, chemistry12, physics];
+const COURSE_DATA = courses.find(course => course.id === courseId) ?? chemistry;
 courseSelect.value = COURSE_DATA.id;
 window.addEventListener('pageshow', () => { courseSelect.value = COURSE_DATA.id; });
 courseSelect.onchange = () => {
@@ -484,9 +486,9 @@ byId('reset-btn').onclick = () => {
   updateProgress();
 };
 
-// Progress backup: one JSON file for both courses. Loading validates every entry
+// Progress backup: one JSON file for every course. Loading validates every entry
 // (progress-file.js) and replaces only the courses in the file, after confirmation.
-const backupCourses = [chemistry, physics].map(course => ({
+const backupCourses = courses.map(course => ({
   id: course.id,
   progressKey: course.progressKey,
   label: [course.course, course.zh],
@@ -528,7 +530,7 @@ importFile.onchange = async () => {
     'not-json': notBackup,
     'not-progress': notBackup,
     'newer-format': ['This file was saved by a newer version of the app. Reload the page and try again.', '此文件由较新版本的应用保存。请刷新页面后再试。'],
-    'no-courses': ['This file has no progress for Chemistry 11 or Physics 11.', '此文件中没有十一年级化学或物理的学习进度。']
+    'no-courses': ['This file has no progress for any course in this app.', '此文件中没有本应用任何课程的学习进度。']
   };
   let parsed;
   try {

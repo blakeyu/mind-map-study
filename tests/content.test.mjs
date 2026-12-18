@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chemistry } from '../chemistry.js';
 import { physics } from '../physics.js';
+import { chemistry12 } from '../chemistry12.js';
 import { concepts, links } from '../chemistry-links.js';
 
-// Content checks for both course files (format: course-format.js). They make
+// Content checks for every course file (format: course-format.js). They make
 // adding or editing cards a content task: run npm test after any change.
-const courses = [chemistry, physics];
+const courses = [chemistry, chemistry12, physics];
 const han = /\p{Script=Han}/u;
 // Several renderers use innerHTML, so content must be plain text.
 const markup = /<[a-z/!]|&[#a-z0-9]+;/i;
@@ -58,6 +59,16 @@ const savedIds = {
     'kp15', 'kp16', 'kp17', 'kp18', 'kp19', 'kp20', 'kp21', 'kp22', 'kp23', 'kp24', 'kp25', 'kp26', 'kp27', 'kp28',
     'kp29', 'kp30', 'kp31', 'kp32', 'kp33', 'kp34', 'kp35', 'kp36', 'kp37', 'kp38', 'kp39', 'kp40', 'kp41', 'kp42',
     'kp43', 'kp44', 'kp45', 'kp46', 'kp47', 'kp48', 'kp49', 'kp50', 'kp51', 'kp52'],
+  chemistry12: [
+    'rate-measure', 'rate-factors', 'heterogeneous', 'rate-control', 'collision-theory', 'ke-distribution',
+    'pe-diagram', 'energy-change', 'mechanism', 'rate-step', 'catalyst', 'catalyst-uses', 'reversible',
+    'equilibrium-conditions', 'enthalpy-entropy', 'shift-concentration', 'shift-temperature', 'shift-pressure',
+    'shift-catalyst', 'haber', 'keq-expression', 'keq-meaning', 'ice', 'keq-temperature', 'saturated',
+    'ksp-expression', 'ksp-from-solubility', 'solubility-from-ksp', 'trial-ksp', 'max-concentration', 'common-ion',
+    'remove-ions', 'bronsted', 'amphiprotic', 'strength', 'acid-table', 'kw', 'ph', 'strong-ph', 'ka', 'ka-from-ph',
+    'kb', 'equivalence', 'titration-calc', 'titration-curves', 'indicator', 'hydrolysis', 'salt-ph', 'buffer',
+    'oxides', 'oxidation-number', 'agents', 'balancing-redox', 'spontaneous', 'redox-titration', 'cell-parts',
+    'cell-voltage', 'batteries', 'corrosion', 'electrolysis', 'min-voltage', 'refining'],
   physics: ['direction', 'components', 'resultant', 'slope', 'estimate', 'area', 'error', 'uniform', 'acceleration',
     'kinematics', 'vertical', 'horizontal', 'angled', 'inertia', 'net', 'pairs', 'normal', 'friction', 'spring', 'weight',
     'elevator', 'equilibrium-force', 'incline', 'angled-pull', 'machines', 'wedge', 'two-carts', 'work', 'kinetic',
@@ -75,7 +86,7 @@ test('saved card IDs are never removed or renamed', () => {
 
 test('courses keep their storage keys', () => {
   assert.deepEqual(courses.map(course => [course.id, course.progressKey]),
-    [['chemistry', 'chem11-progress'], ['physics', 'physics11-progress']]);
+    [['chemistry', 'chem11-progress'], ['chemistry12', 'chem12-progress'], ['physics', 'physics11-progress']]);
 });
 
 // The count tables in README.md, README.zh-CN.md and AGENTS.md must match the data.
@@ -84,9 +95,9 @@ test('documented unit, topic and card counts match the course files', () => {
   const counts = course => [units(course).length, topics(course).length, points(course).length].join(' | ');
   const total = [0, 1, 2].map(i => courses.reduce((sum, course) => sum + Number(counts(course).split(' | ')[i]), 0));
   const docs = {
-    'README.md': [`| Chemistry 11 | ${counts(chemistry)} |`, `| Physics 11 | ${counts(physics)} |`, `| **Total** | **${total.join('** | **')}** |`],
-    'README.zh-CN.md': [`| 十一年级化学 | ${counts(chemistry)} |`, `| 十一年级物理 | ${counts(physics)} |`, `| **合计** | **${total.join('** | **')}** |`],
-    'AGENTS.md': [`| Chemistry 11 | \`/\` | ${counts(chemistry)} |`, `| Physics 11 | \`/?course=physics\` | ${counts(physics)} |`, `| **Total** | | **${total.join('** | **')}** |`]
+    'README.md': [`| Chemistry 11 | ${counts(chemistry)} |`, `| Chemistry 12 | ${counts(chemistry12)} |`, `| Physics 11 | ${counts(physics)} |`, `| **Total** | **${total.join('** | **')}** |`],
+    'README.zh-CN.md': [`| 十一年级化学 | ${counts(chemistry)} |`, `| 十二年级化学 | ${counts(chemistry12)} |`, `| 十一年级物理 | ${counts(physics)} |`, `| **合计** | **${total.join('** | **')}** |`],
+    'AGENTS.md': [`| Chemistry 11 | \`/\` | ${counts(chemistry)} |`, `| Chemistry 12 | \`/?course=chemistry12\` | ${counts(chemistry12)} |`, `| Physics 11 | \`/?course=physics\` | ${counts(physics)} |`, `| **Total** | | **${total.join('** | **')}** |`]
   };
   for (const [file, rows] of Object.entries(docs)) {
     const text = read(file);
