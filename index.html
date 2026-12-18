@@ -161,6 +161,16 @@
                 </details>
                 <p id="review-warning" role="status"></p>
               </section>
+              <section class="backup-intro" id="progress-backup" aria-labelledby="backup-heading">
+                <h2 id="backup-heading" data-zh="备份学习进度">Back up your progress</h2>
+                <p data-zh="学习进度只保存在这个浏览器中，清除浏览器数据就会丢失。请不时保存到文件；换设备或清除数据后，可在这里载入。文件包含两门课的自评和复习安排。">Progress is saved only in this browser and is lost if browser data is cleared. Save it to a file now and then, and load the file here after clearing data or on another device. The file holds ratings and review schedules for both courses.</p>
+                <div class="backup-actions">
+                  <button type="button" class="btn btn-secondary" id="export-progress" data-zh="保存到文件">Save to file</button>
+                  <button type="button" class="btn btn-secondary" id="import-progress" data-zh="从文件载入">Load from file</button>
+                  <input type="file" id="import-file" accept=".json,application/json" hidden>
+                </div>
+                <p id="backup-status" role="status"></p>
+              </section>
               <p class="formula-link" id="formula-link" hidden><span data-zh="公式表、换算图和公式自测在">Formula sheet, diagrams and formula self-tests are in the</span> <button type="button" class="btn-link" id="open-formulas" data-zh="公式标签页">Formulas tab</button></p>
               <section class="exam-intro" aria-labelledby="exam-heading">
                 <h2 id="exam-heading" data-zh="考前练习">Exam practice</h2>

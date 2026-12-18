@@ -437,6 +437,7 @@ import { startRebuild } from './rebuild.js';
 import { physics } from './physics.js';
 import { createMap } from './map.js';
 import { formulas, renderFormulaPage } from './formulas.js';
+import { applyProgress, exportProgress, parseProgressFile, progressFileName, MAX_BYTES } from './progress-file.js';
 
 const byId = id => document.getElementById(id);
 // The URL identifies the course, so bookmarks and browser history work without storage.
@@ -666,6 +667,7 @@ let reviews = readReviews(null);
 function loadReviews() {
   try {
     reviews = readReviews(localStorage.getItem(reviewKey));
+    reviewWarning = false;
   } catch {
     reviewWarning = true;
   }
@@ -783,6 +785,7 @@ setupLanguage(() => {
   if (currentKeyPoint) showKeyPointDetail(currentKeyPoint);
   renderRecallTopics();
   renderFormulas();
+  renderBackupStatus();
   map.translate();
   updateProgress();
 });
@@ -898,6 +901,82 @@ byId('reset-btn').onclick = () => {
   saveReviews();
   saveProgress();
   updateProgress();
+};
+
+// Progress backup: one JSON file for both courses. Loading validates every entry
+// (progress-file.js) and replaces only the courses in the file, after confirmation.
+const backupCourses = [chemistry, physics].map(course => ({
+  id: course.id,
+  progressKey: course.progressKey,
+  label: [course.course, course.zh],
+  recall: new Set(course.branches.flatMap(branch => branch.topics.flatMap(topic => topic.keyPoints.map(point => point.id)))),
+  checked: new Set(course === physics ? forceQuestions().map(question => question.id) : [])
+}));
+const backupStatus = byId('backup-status');
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+// Messages are [English, Chinese] pairs so a language switch can redraw them.
+let backupMessage = null;
+function showBackupStatus(message, error = false) {
+  backupMessage = message;
+  backupStatus.classList.toggle('error', error);
+  renderBackupStatus();
+}
+function renderBackupStatus() {
+  backupStatus.textContent = backupMessage ? t(...backupMessage) : '';
+}
+byId('export-progress').onclick = () => {
+  const now = new Date();
+  const name = progressFileName(now);
+  const blob = new Blob([JSON.stringify(exportProgress(backupCourses, localStorage, now), null, 2)], { type: 'application/json' });
+  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  showBackupStatus([`Saved ${name}. Keep it somewhere safe, such as your school drive.`, `已保存 ${name}。请把文件存放在安全的地方，例如学校网盘。`]);
+};
+const importFile = byId('import-file');
+byId('import-progress').onclick = () => importFile.click();
+importFile.onchange = async () => {
+  const file = importFile.files[0];
+  importFile.value = '';
+  if (!file) return;
+  const notBackup = ['This file is not a progress backup. Choose a file saved with “Save to file”.', '这不是学习进度备份文件。请选择用“保存到文件”保存的文件。'];
+  const problems = {
+    'too-large': ['This file is too large to be a progress backup.', '文件太大，不是学习进度备份。'],
+    'not-json': notBackup,
+    'not-progress': notBackup,
+    'newer-format': ['This file was saved by a newer version of the app. Reload the page and try again.', '此文件由较新版本的应用保存。请刷新页面后再试。'],
+    'no-courses': ['This file has no progress for Chemistry 11 or Physics 11.', '此文件中没有十一年级化学或物理的学习进度。']
+  };
+  let parsed;
+  try {
+    if (file.size > MAX_BYTES) throw Object.assign(new Error(), { code: 'too-large' });
+    parsed = parseProgressFile(await file.text(), backupCourses);
+  } catch (error) {
+    showBackupStatus(problems[error.code] ?? notBackup, true);
+    return;
+  }
+  const lines = backupCourses.filter(course => parsed.courses[course.id]).map(course => {
+    const entry = parsed.courses[course.id];
+    return t(`${course.label[0]}: ${plural(entry.rated, 'card')} rated (${entry.known} Knew it), ${plural(entry.scheduled, 'review record')}`,
+      `${course.label[1]}：已自评 ${entry.rated} 张卡片（记得 ${entry.known} 张），复习记录 ${entry.scheduled} 条`);
+  });
+  const when = parsed.saved ? parsed.saved.toLocaleString(t('en-CA', 'zh-CN'), { dateStyle: 'medium', timeStyle: 'short' }) : t('an unknown date', '未知日期');
+  if (!confirm(t(`Load progress saved on ${when}?\n\n${lines.join('\n')}\n\nThis replaces the progress for these courses in this browser. It cannot be undone.`,
+    `载入 ${when} 保存的学习进度？\n\n${lines.join('\n')}\n\n这会替换本浏览器中这些课程的学习进度，且无法撤销。`))) return;
+  try {
+    applyProgress(parsed, backupCourses, localStorage);
+  } catch {
+    showBackupStatus(['This browser could not save the progress. Check that site storage is allowed.', '浏览器无法保存学习进度。请检查是否允许网站存储数据。'], true);
+    return;
+  }
+  loadProgress();
+  loadReviews();
+  updateProgress();
+  const skipped = Object.values(parsed.courses).reduce((sum, entry) => sum + entry.skipped, 0);
+  showBackupStatus([`Progress loaded.${skipped ? ` Skipped ${skipped} invalid or outdated ${skipped === 1 ? 'entry' : 'entries'}.` : ''}`,
+    `学习进度已载入。${skipped ? `已跳过 ${skipped} 条无效或已过时的记录。` : ''}`]);
 };
 const englishTopic = byId('english-topic');
 byId('start-english').onclick = () => {

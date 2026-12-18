@@ -24,7 +24,8 @@ export const runtimeFiles = [
   'inline-links.js',
   'chemistry-links.js',
   'formulas.js',
-  'diagrams.js'
+  'diagrams.js',
+  'progress-file.js'
 ];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');

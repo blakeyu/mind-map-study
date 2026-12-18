@@ -14,7 +14,7 @@ Read `app.js` first. This is a static BC Grade 11 study app with English and Sim
 | Physics 11 | `/?course=physics` | 8 | 16 | 55 | `physics11-progress` |
 | **Total** | | **16** | **31** | **107** | |
 
-**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams and formula sheets with fill-in diagrams for both courses. V1.7 added cards kp49–kp52 and Physics `error` for gaps found in the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, and a Formulas tab for both courses. The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md). User docs are `README.md` (English) and `README.zh-CN.md` (Simplified Chinese); keep them in step.
+**Next-session handoff (V1.7):** Read [Learning research and proposed roadmap](docs/learning-research.md) before planning practice, mastery or map changes. The current prototypes include Chemistry links, Physics checked practice for `net`, daily review, Rebuild Map, Science in English, mini mock exams, formula sheets with fill-in diagrams for both courses and progress backup files. V1.7 added cards kp49–kp52 and Physics `error` for gaps found in the [Chemistry](docs/chemistry-formulas-review.md) and [Physics](docs/physics-formulas-review.md) formula reviews, and a Formulas tab for both courses. The exams cover six skills per course, not the full curriculum; Chemistry uses only core BC skills. [Teacher review](docs/curriculum-audit.md) and the student pilot are still pending. Check Git and Netlify separately: a local commit does not establish what is deployed. For the prioritized improvement backlog from the December 16, 2026 review, see [Improvement review](docs/improvement-review.md). User docs are `README.md` (English) and `README.zh-CN.md` (Simplified Chinese); keep them in step.
 
 ## Quick commands
 
@@ -28,7 +28,7 @@ npm run build     # copy runtime files into dist/ with ?v= stamps (Netlify publi
 git diff --check  # whitespace checks for unstaged changes
 ```
 
-The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, formula and diagram data for both courses (links, translations, curriculum coverage, diagram arithmetic and placement), the published file list and build version stamps, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
+The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, progress backup files, formula and diagram data for both courses (links, translations, curriculum coverage, diagram arithmetic and placement), the published file list and build version stamps, not browser interactions. Use the browser checklist below. Keep `node_modules/`, `dist/`, `assets/`, `.claude/`, `.DS_Store` and environment files out of Git. Do not depend on local-only files for the published app.
 
 ## Key Files
 
@@ -48,6 +48,7 @@ The Node tests cover scheduling, exam answers, rebuild paths, vocabulary data, f
 | `review.js` | Local calendar days, intervals, queue ordering, performance counters and saved record validation. |
 | `formulas.js` | `formulas[courseId]`: Chemistry 30 (16 core, 7 support, 7 extension) and Physics 54 (49 core, 5 support), each linked to a point ID. Group headings name the course; empty groups are skipped. Reference sheet, print view, session-only self-tests and `diagramAfter` placement. |
 | `diagrams.js` | Original inline SVG diagrams for the formula sheet. Chemistry: mole roadmap (top), ΔH energy diagrams (after `enthalpy`), dilution/mixing beakers (after `mixing`). Physics: v–t graph (after `graph-area`), forces on a ramp (after `incline`), series/parallel circuits (after `parallel`). `diagramAfter` in `formulas.js` places them per course. Each has numbered steps (max 9) and a session-only fill-in task. Uses theme variables; text is escaped; SVG ids are prefixed by diagram id. |
+| `progress-file.js` | Progress backup files: `exportProgress`, `parseProgressFile` (validates against current course IDs and reuses `readReviews`), `applyProgress` and `progressFileName`. One JSON file `{app, format, saved, courses}` for both courses. Pure functions; `app.js` owns the UI. |
 | `inline-links.js` | Chemistry-only relationship branches, prompts and explanations. `map.js` allocates the expanded row and manages selection, zoom and masking. |
 | `map.js` | Responsive tree layout, SVG connections, masking, pan/zoom and status markers |
 | `package.json` | Dev dependency only: `serve` for local server; `build` runs `scripts/build.mjs` |
@@ -79,6 +80,8 @@ chem11-language     zh-Hans
 `known` means **Knew it**, `unknown` means **Needs review**. `saveProgress()` writes to `COURSE_DATA.progressKey`; `updateProgress()` refreshes the ring, list, recall scores and map. Reset must only clear the active course. The retry queue is local to a practice session.
 
 `app.js` stores schedules and counters under `${COURSE_DATA.progressKey}-review-v1`, split into `recall` by point ID and `checked` by stable question ID. Keep these IDs stable across languages. Undated ratings are due without history. Only the first attempt per local day contributes to scores; later misses can shorten the interval. Reset clears both records for the active course.
+
+**Backups:** Recall Mode → **Back up your progress** (`#progress-backup`). **Save to file** writes both courses' ratings and review records (not the language) via `exportProgress()`. **Load from file** runs `parseProgressFile()`, shows a `confirm()` summary, then `applyProgress()` replaces the keys of each course in the file and `app.js` reloads state with `loadProgress()`, `loadReviews()` and `updateProgress()`. Unknown IDs and invalid records are skipped and counted. If you add a course, a storage key or a field to the review record, extend `backupCourses` in `app.js` and bump `FORMAT` only for incompatible changes (older files must still load). Status messages are stored as [English, Chinese] pairs and redrawn on language change.
 
 `i18n.js` shares `chem11-language` (`en` or `zh-Hans`, default English) across both courses. Use `t(en, zh)` for dynamic UI strings and `title(item)` / `answer(point)` for content. Static text uses `data-zh` on text-only elements; use `data-zh-label` and `data-zh-title` for accessible names and tooltips. The language callback rerenders course headings, open details, recall topics and map labels.
 
@@ -138,6 +141,7 @@ Use a fresh browser profile for reset tests. Verify both languages and courses:
 - [ ] Science in English: check paired terms in details, topic selection across language switches, optional hints, English-only retry, Escape and unchanged ratings and reviews.
 - [ ] Formulas tab: both courses (Physics 49/5 with no extension group), Recall link and `/#formulas` open it, three diagrams per course in light/dark and Chinese, fill-in tasks (wrong marks, show answers, back), three groups, Study card opens the right card with its unit expanded, core and all self-tests, retry, print preview from the tab and from another view, Escape, four tabs fit at 360 px in both languages, no storage changes.
 - [ ] Rebuild Map: launch from map and recall, check all three paths, retry, reveal, explain, Escape and confirm no storage changes.
+- [ ] Progress backup: rate cards in both courses, **Save to file**, clear site data, **Load from file** (cancel, then accept), confirm both courses, the ring and Daily review are restored; reject a non-backup file and a newer-format file without storage changes; Chinese status after a language switch.
 - [ ] Daily review: check undated ratings, hint then Escape, same-day retries, next-day due badge, separate scores and reset isolation.
 - [ ] Progress persists after reload (localStorage)
 - [ ] Dark mode works (toggle OS theme)
@@ -159,7 +163,6 @@ Details and status live in [Improvement review](docs/improvement-review.md); kee
 |-------|----------|
 | Teacher sign-off on content, formula reviews, diagrams and exams (gates classroom use) | High |
 | Validate review intervals with students (pilot) | High (v2) |
-| No export/import progress UI; progress is lost when browser data is cleared | Medium |
 | No automated browser tests; use the checklist below (backlog item 4) | Medium |
 | Exam grading uses strict equality; add a tolerance before answers that need rounding (item 7) | Medium |
 | Physics core formula self-test is 49 cards; test by unit | Low |

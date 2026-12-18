@@ -1683,7 +1683,7 @@ body {
 }
 
 /* Physics checked practice shares the recall dialog, not the progress ring. */
-:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) {
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro, .backup-intro) {
   margin-bottom: 2rem;
   padding: 1.25rem;
   border: 1px solid var(--accent);
@@ -1691,8 +1691,8 @@ body {
   background: var(--bg-card);
   text-align: left;
 }
-:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
-:is(#force-check, .rebuild-intro, .english-intro, .exam-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro, .backup-intro) h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+:is(#force-check, .rebuild-intro, .english-intro, .exam-intro, .backup-intro) p { color: var(--text-secondary); margin-bottom: 1rem; }
 #force-form fieldset { border: none; min-width: 0; margin: 1rem 0; }
 #force-form label {
   display: flex;
@@ -1743,6 +1743,11 @@ body {
 #daily-review p, #daily-review li { color: var(--text-secondary); margin-top: .5rem; }
 #daily-review ul { padding-left: 1rem; }
 #daily-review #review-warning:empty { display: none; }
+#progress-backup { border: 1px dashed var(--border-strong); }
+.backup-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.backup-intro #backup-status { margin: .75rem 0 0; color: var(--text-primary); font-weight: 600; }
+.backup-intro #backup-status:empty { display: none; }
+.backup-intro #backup-status.error { color: var(--danger); }
 #due-count:empty { display: none; }
 #due-count {
   background: var(--warning-light);

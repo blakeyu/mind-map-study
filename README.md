@@ -99,16 +99,25 @@ Select **Chemical Bonding ↗** in the course overview. The map expands below th
 
 The ↗ marker appears on linked topics and key points. Use **Practice topic** or **Practice point** inside the expansion to rate your recall. Exploring links never changes a score. Unmarked items and Physics 11 keep the original practice behaviour.
 
+### Back up your progress
+
+Your progress is saved only in this browser, so clearing browser data or switching devices loses it. In **Recall Mode → Back up your progress**:
+
+- **Save to file** downloads one file, such as `grade11-science-progress-2026-12-17.json`, with the ratings and review schedules for both courses. Keep it somewhere safe, such as a school drive.
+- **Load from file** checks the file, shows its date and how many cards each course has rated, and asks before replacing anything. Loading replaces the saved progress for the courses in the file; other courses are unchanged.
+
+The file holds no answers you typed and no language setting. Entries for cards that no longer exist, or that are invalid, are skipped and counted. Loading cannot be undone, so save a new file first if you might want your current progress back.
+
 ### Progress and privacy
 
-The ring shows the percentage of the current course’s key points last rated **Knew it**. The reset button clears ratings, schedules and performance only for the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them. There is no progress import/export interface.
+The ring shows the percentage of the current course’s key points last rated **Knew it**. The reset button clears ratings, schedules and performance only for the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them, so back up your progress to a file now and then.
 
 ## 🚀 Quick Start (Local)
 
 ```bash
 cd mind-map-study
 npm ci               # one-time setup
-npm test             # review, exam, rebuild, vocabulary, formula, diagram and build tests
+npm test             # review, exam, rebuild, vocabulary, formula, diagram, backup and build tests
 npm run build        # copy the runtime files into dist/ with version stamps
 npm run dev          # starts http://localhost:3000
 ```
@@ -117,7 +126,7 @@ Open [Chemistry 11](http://localhost:3000/) or [Physics 11](http://localhost:300
 
 ## Static deployment
 
-No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js` and `diagrams.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
+No backend is required. `npm run build` copies the runtime files into `dist/`: `index.html`, `styles.css`, `app.js`, `map.js`, `i18n.js`, `course-zh.js`, `physics.js`, `review.js`, `exam.js`, `english.js`, `rebuild.js`, `force-check.js`, `inline-links.js`, `chemistry-links.js`, `formulas.js`, `diagrams.js` and `progress-file.js`. The list lives in `scripts/build.mjs`, and `npm test` fails if it no longer matches the files the app loads. Netlify runs the build and publishes only `dist/`, so `docs/`, `tests/` and project notes are not served. For a manual upload, run `npm run build` and upload `dist/`, not the working directory.
 
 The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check both `/` and `/?course=physics` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
@@ -141,8 +150,9 @@ mind-map-study/
 ├── map.js          # Interactive map and diagram layout
 ├── formulas.js     # Chemistry and Physics formula sheets, print view and self-tests
 ├── diagrams.js     # Formula sheet diagrams (Chemistry and Physics) and fill-in tasks
+├── progress-file.js # Save and load progress backup files, with validation
 ├── scripts/build.mjs # Runtime file list; copies it to dist/ with version stamps
-├── tests/          # Node tests for scheduling, exams, vocabulary, formulas, diagrams and the build
+├── tests/          # Node tests for scheduling, exams, vocabulary, formulas, diagrams, backups and the build
 ├── docs/           # Curriculum audit, formula reviews, learning research and improvement backlog
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
 ├── package.json    # Local server, test and build commands
