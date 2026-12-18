@@ -73,6 +73,21 @@ const savedIds = {
     'compare-plans', 'pythagorean', 'trig-ratios', 'similar-triangles', 'missing-side', 'missing-angle',
     'elevation-depression', 'indirect-measurement', 'calculator-mode', 'income-types', 'gross-pay', 'commission',
     'deductions', 'net-pay', 'tax-brackets'],
+  precalc11: [
+    'number-sets', 'repeating-decimals', 'exponent-laws', 'negative-exponents', 'rational-exponents',
+    'power-evaluation', 'variable-bases', 'simplify-radicals', 'order-irrationals', 'add-radicals',
+    'multiply-radicals', 'rationalize', 'radical-restrictions', 'solve-radical', 'extraneous-radical',
+    'graph-radical', 'common-factor', 'simple-trinomial', 'general-trinomial', 'difference-squares',
+    'quadratic-form', 'non-permissible', 'simplify-rational', 'multiply-rational', 'add-rational', 'solve-rational',
+    'extraneous-rational', 'rational-problems', 'parabola-features', 'quadratic-notation', 'quadratic-forms',
+    'second-differences', 'vertex-form', 'stretch-reflect', 'complete-square-form', 'optimization',
+    'solve-factoring', 'square-root-method', 'complete-square-solve', 'quadratic-formula', 'discriminant',
+    'roots-zeros', 'choose-method', 'quadratic-problems', 'solve-linear-inequality', 'interval-notation',
+    'context-restrictions', 'sign-analysis', 'solve-quadratic-inequality', 'graph-inequality',
+    'angle-standard-position', 'reference-angle', 'coterminal-angles', 'terminal-arm', 'quadrant-signs',
+    'special-angles', 'quadrantal-angles', 'trig-equation', 'sine-law', 'cosine-law', 'ambiguous-case',
+    'indirect-measurement', 'compound-interest', 'compounding-frequency', 'doubling-time', 'regular-investments',
+    'loan-payments', 'buy-lease'],
   precalc12: [
     'parent-functions', 'translations', 'stretches', 'reflections', 'combined-transformations', 'inverse',
     'inverse-graph', 'absolute-value', 'reciprocal-graph', 'composition', 'exponential-function',
@@ -117,7 +132,7 @@ test('saved card IDs are never removed or renamed', () => {
 });
 
 // Shipped courses keep their URL id and storage key; a new course needs new, unique ones.
-const shippedKeys = { chemistry: 'chem11-progress', chemistry12: 'chem12-progress', physics: 'physics11-progress', math10: 'math10-progress', precalc12: 'precalc12-progress', physics12: 'physics12-progress' };
+const shippedKeys = { chemistry: 'chem11-progress', chemistry12: 'chem12-progress', physics: 'physics11-progress', math10: 'math10-progress', precalc12: 'precalc12-progress', physics12: 'physics12-progress', precalc11: 'precalc11-progress' };
 test('courses keep their storage keys', () => {
   for (const [id, key] of Object.entries(shippedKeys)) assert.equal(courses.find(course => course.id === id)?.progressKey, key, id);
   assert.equal(new Set(courses.map(course => course.id)).size, courses.length, 'course ids are unique');

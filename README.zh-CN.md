@@ -1,4 +1,4 @@
-# BC 省科学与数学思维导图：十一、十二年级化学，十一、十二年级物理，十年级数学，十二年级预微积分
+# BC 省科学与数学思维导图：十一、十二年级化学，十一、十二年级物理，十年级数学，十一、十二年级预微积分
 
 [English](README.md)
 
@@ -11,10 +11,11 @@
 | 十一年级物理 | 8 | 16 | 55 |
 | 十二年级物理 | 8 | 17 | 64 |
 | 十年级数学 | 8 | 15 | 59 |
+| 十一年级预微积分 | 8 | 18 | 68 |
 | 十二年级预微积分 | 8 | 16 | 66 |
-| **合计** | **46** | **95** | **358** |
+| **合计** | **54** | **113** | **426** |
 
-在顶部菜单选择课程，默认打开十一年级化学。若想下次直接打开其他课程，请收藏网址带有 `?course=chemistry12`、`?course=physics`、`?course=physics12`、`?course=math10` 或 `?course=precalc12` 的页面。十年级数学即 BC 省 Foundations of Mathematics and Pre-calculus 10 课程；十二年级预微积分即 BC 省面向大学理工方向的 Pre-calculus 12 课程。点击顶部的 **中文** 或 **English** 切换语言。浏览器会记住语言选择，中英文版本共用学习进度。重置一门课不会影响其他课程。
+在顶部菜单选择课程，默认打开十一年级化学。若想下次直接打开其他课程，请收藏网址带有 `?course=chemistry12`、`?course=physics`、`?course=physics12`、`?course=math10`、`?course=precalc11` 或 `?course=precalc12` 的页面。十年级数学即 BC 省 Foundations of Mathematics and Pre-calculus 10 课程；十一、十二年级预微积分即 BC 省面向大学理工方向的 Pre-calculus 11 和 Pre-calculus 12 课程。点击顶部的 **中文** 或 **English** 切换语言。浏览器会记住语言选择，中英文版本共用学习进度。重置一门课不会影响其他课程。
 
 ## 学习方法
 
@@ -37,13 +38,13 @@
 
 ### 公式标签页
 
-打开 **公式** 标签页（或直接访问 `/#formulas`、`/?course=chemistry12#formulas`、`/?course=physics#formulas`、`/?course=physics12#formulas`、`/?course=math10#formulas`、`/?course=precalc12#formulas`）查看本课程的所有公式。回忆练习页面也有链接。公式按 BC 课程要求分组：
+打开 **公式** 标签页（或直接访问 `/#formulas`、`/?course=chemistry12#formulas`、`/?course=physics#formulas`、`/?course=physics12#formulas`、`/?course=math10#formulas`、`/?course=precalc11#formulas`、`/?course=precalc12#formulas`）查看本课程的所有公式。回忆练习页面也有链接。公式按 BC 课程要求分组：
 
-- **BC 化学 11 核心公式**、**BC 化学 12 核心公式**、**BC 物理 11 核心公式**、**BC 物理 12 核心公式**、**BC 数学 10 核心公式** 或 **BC 预微积分 12 核心公式：** 课程明确要求。
+- **BC 化学 11 核心公式**、**BC 化学 12 核心公式**、**BC 物理 11 核心公式**、**BC 物理 12 核心公式**、**BC 数学 10 核心公式**、**BC 预微积分 11 核心公式** 或 **BC 预微积分 12 核心公式：** 课程明确要求。
 - **常用补充公式：** 课堂上通常与核心公式一起学习。
 - **超出化学 11 范围**（仅十一年级化学）：本应用涉及，但不在课程内容清单中，请向老师确认是否需要掌握。
 
-十一年级化学共 30 个公式，十二年级化学共 24 个（19 个核心公式和 5 个补充公式），十一年级物理共 54 个（49 个核心公式和 5 个补充公式），十二年级物理共 46 个（42 个核心公式和 4 个补充公式），十年级数学共 28 个（25 个核心公式和 3 个补充公式），十二年级预微积分共 43 个（36 个核心公式、5 个补充公式和 2 个拓展公式）。每个公式都列出符号和单位、使用场景、常见错误，以及指向对应知识点的 **查看知识点** 链接。**打印** 会打印整页公式，不含菜单和按钮。
+十一年级化学共 30 个公式，十二年级化学共 24 个（19 个核心公式和 5 个补充公式），十一年级物理共 54 个（49 个核心公式和 5 个补充公式），十二年级物理共 46 个（42 个核心公式和 4 个补充公式），十年级数学共 28 个（25 个核心公式和 3 个补充公式），十一年级预微积分共 42 个（36 个核心公式、5 个补充公式和 1 个拓展公式），十二年级预微积分共 43 个（36 个核心公式、5 个补充公式和 2 个拓展公式）。每个公式都列出符号和单位、使用场景、常见错误，以及指向对应知识点的 **查看知识点** 链接。**打印** 会打印整页公式，不含菜单和按钮。
 
 每门课各有三幅示意图：
 
@@ -64,6 +65,9 @@
 | 十年级数学 | **斜率与直线方程：** 竖直变化、水平变化、y 轴截距、平行线和垂直线的斜率 | *斜截式* 之后 |
 | 十年级数学 | **面积模型：** 把 (x + 4)(x + 2) 分成四部分 | *两个二项式的积* 之后 |
 | 十年级数学 | **直角三角形：** 对边、邻边、斜边，以及 sin、cos、tan 和角度 | *基本三角比* 之后 |
+| 十一年级预微积分 | **同一条抛物线的三种形式：** y = x² − 4x − 5 的顶点、对称轴、截距和值域 | *交点式* 之后 |
+| 十一年级预微积分 | **解三角形：** 先用余弦定理求边，再用正弦定理求角 | *余弦定理* 之后 |
+| 十一年级预微积分 | **经过一点的角：** P(−3, 4) 的 r、三个三角比、参考角和终边相同的角 | *由一点求三角比* 之后 |
 | 十二年级预微积分 | **单位圆：** π/6、π/4、π/3、π/2 和 5π/6 处的精确坐标，以及参考角 | *精确值* 之后 |
 | 十二年级预微积分 | **指数与对数：** y = 2ˣ 与 y = log₂ x 关于 y = x 对称，标出截距和渐近线 | *对数函数* 之后 |
 | 十二年级预微积分 | **变换后的正弦图像：** y = 3 sin(2(x − π/4)) + 1 的中线、振幅、周期和相位平移 | *正弦型函数* 之后 |
@@ -72,7 +76,7 @@
 
 点击 **自测核心公式** 或 **自测全部公式** 后，会显示公式名称和使用场景。先凭记忆写出公式（不评分），再查看公式，选择 **记住了** 或 **还没记住**。结束后可以重练没记住的公式。
 
-公式自测和示意图填写仅限本次练习，不会改变自评或复习安排。分组依据 [十一年级化学](docs/chemistry-formulas-review.md)、[十二年级化学](docs/chemistry12-curriculum-review.md)、[十一年级物理](docs/physics-formulas-review.md)、[十二年级物理](docs/physics12-curriculum-review.md)、[十年级数学](docs/math10-curriculum-review.md) 和 [十二年级预微积分](docs/precalc12-curriculum-review.md) 审查（英文），仍需老师审核。
+公式自测和示意图填写仅限本次练习，不会改变自评或复习安排。分组依据 [十一年级化学](docs/chemistry-formulas-review.md)、[十二年级化学](docs/chemistry12-curriculum-review.md)、[十一年级物理](docs/physics-formulas-review.md)、[十二年级物理](docs/physics12-curriculum-review.md)、[十年级数学](docs/math10-curriculum-review.md)、[十一年级预微积分](docs/precalc11-curriculum-review.md) 和 [十二年级预微积分](docs/precalc12-curriculum-review.md) 审查（英文），仍需老师审核。
 
 ### 考前练习
 
@@ -84,7 +88,7 @@
 
 ### 用英语学科学
 
-在 **主题列表 → 查看详情** 中，可以看到英文术语与对应的中文术语。358 张卡片各有一组术语。十年级数学和十二年级预微积分也可以使用这个练习。
+在 **主题列表 → 查看详情** 中，可以看到英文术语与对应的中文术语。426 张卡片各有一组术语。十年级数学和十一、十二年级预微积分也可以使用这个练习。
 
 在 **回忆练习 → 用英语学科学** 中选择主题并开始练习。即使界面为中文，题目和解析也保持英文。先用英语口头解释，再查看答案。**中文提示** 只显示一组中英文术语，不显示答案。开始前关闭提示即可进行纯英语练习；结束时也可以不用提示，重练使用过提示的卡片。
 
@@ -138,13 +142,13 @@ npm run build        # 把运行所需文件复制到 dist/，并加上版本号
 npm run dev          # 启动 http://localhost:3000
 ```
 
-在本地服务器上打开 [十一年级化学](http://localhost:3000/)、[十二年级化学](http://localhost:3000/?course=chemistry12)、[十一年级物理](http://localhost:3000/?course=physics)、[十二年级物理](http://localhost:3000/?course=physics12)、[十年级数学](http://localhost:3000/?course=math10) 或 [十二年级预微积分](http://localhost:3000/?course=precalc12)。本应用使用 JavaScript 模块，请通过 HTTP 访问，不要直接打开 `index.html` 文件。
+在本地服务器上打开 [十一年级化学](http://localhost:3000/)、[十二年级化学](http://localhost:3000/?course=chemistry12)、[十一年级物理](http://localhost:3000/?course=physics)、[十二年级物理](http://localhost:3000/?course=physics12)、[十年级数学](http://localhost:3000/?course=math10)、[十一年级预微积分](http://localhost:3000/?course=precalc11) 或 [十二年级预微积分](http://localhost:3000/?course=precalc12)。本应用使用 JavaScript 模块，请通过 HTTP 访问，不要直接打开 `index.html` 文件。
 
 ## 静态部署
 
 不需要后端。`npm run build` 把运行所需的文件复制到 `dist/`：`index.html`、`styles.css`、共用模块和 `courses/` 文件夹。`scripts/build.mjs` 从 `index.html` 出发，沿着各模块的导入找到所需文件，所以只要 `courses/index.js` 导入了新课程，它就会被发布；如果 `courses/` 中有文件从未被导入，`npm test` 会失败。Netlify 运行构建后只发布 `dist/`，因此 `docs/`、`tests/` 和项目说明不会公开。手动上传时，请先运行 `npm run build`，再上传 `dist/`，不要上传整个工作目录。
 
-构建时会给 `dist/` 中每个样式表、脚本和导入地址加上内容哈希版本号（`?v=…`），因此刷新页面时总会取得完整的新版本，而不会混用新旧文件。`index.html` 本身没有版本号，所以每次访问都会重新验证（`max-age=0, must-revalidate`），学生再次访问时即可看到新部署的内容。网站没有兜底重定向，缺失的文件会返回 404。部署后，请在全新的浏览器配置中检查 `/`、`/?course=chemistry12`、`/?course=physics`、`/?course=physics12`、`/?course=math10` 和 `/?course=precalc12`，并打开 **公式**、**考前练习** 和 **用英语学科学**，确认模块已加载。部署后的网站与 localhost 不共享学习进度。
+构建时会给 `dist/` 中每个样式表、脚本和导入地址加上内容哈希版本号（`?v=…`），因此刷新页面时总会取得完整的新版本，而不会混用新旧文件。`index.html` 本身没有版本号，所以每次访问都会重新验证（`max-age=0, must-revalidate`），学生再次访问时即可看到新部署的内容。网站没有兜底重定向，缺失的文件会返回 404。部署后，请在全新的浏览器配置中检查 `/`、`/?course=chemistry12`、`/?course=physics`、`/?course=physics12`、`/?course=math10`、`/?course=precalc11` 和 `/?course=precalc12`，并打开 **公式**、**考前练习** 和 **用英语学科学**，确认模块已加载。部署后的网站与 localhost 不共享学习进度。
 
 ## 📁 项目结构
 
@@ -257,6 +261,22 @@ mind-map-study/
 
 理财部分的工资扣款金额和税率都是示例，因为实际数值每年都会变化。覆盖范围和待确认问题见 [十年级数学审查](docs/math10-curriculum-review.md)（英文）。
 
+## 十一年级预微积分（68 个知识点）
+
+| 单元 | 主题 | 知识点 |
+|------|-----:|-------:|
+| 实数与幂 | 2 | 7 |
+| 根式 | 2 | 9 |
+| 因式分解与有理式 | 3 | 12 |
+| 二次函数 | 2 | 8 |
+| 二次方程 | 2 | 8 |
+| 一次与二次不等式 | 2 | 6 |
+| 三角学 | 3 | 12 |
+| 理财素养 | 2 | 6 |
+| **合计** | **18** | **68** |
+
+角都用度数表示。二次型多项式在课程中属于拓展内容，卡片上也标为拓展。含定期付款的投资和贷款例题使用计算工具完成。覆盖范围和待确认问题见 [十一年级预微积分审查](docs/precalc11-curriculum-review.md)（英文）。
+
 ## 十二年级预微积分（66 个知识点）
 
 | 单元 | 主题 | 知识点 |
@@ -275,9 +295,9 @@ mind-map-study/
 
 单元顺序仅供学习参考，不是官方教学顺序。
 
-参考资料（英文）：[BC 省化学 11 课程](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry)、[BC 省化学 12 课程](https://curriculum.gov.bc.ca/curriculum/science/12/chemistry)、[BC 省物理 11 课程](https://curriculum.gov.bc.ca/curriculum/science/11/physics)、[BC 省物理 12 课程](https://curriculum.gov.bc.ca/curriculum/science/12/physics)、[BC 省数学 10 课程（Foundations of Mathematics and Pre-calculus 10）](https://curriculum.gov.bc.ca/curriculum/mathematics/10/foundations-of-mathematics-and-pre-calculus)、[BC 省预微积分 12 课程](https://curriculum.gov.bc.ca/curriculum/mathematics/12/pre-calculus)、[皇家卑诗博物馆：原住民简单机械](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/)。
+参考资料（英文）：[BC 省化学 11 课程](https://curriculum.gov.bc.ca/curriculum/science/11/chemistry)、[BC 省化学 12 课程](https://curriculum.gov.bc.ca/curriculum/science/12/chemistry)、[BC 省物理 11 课程](https://curriculum.gov.bc.ca/curriculum/science/11/physics)、[BC 省物理 12 课程](https://curriculum.gov.bc.ca/curriculum/science/12/physics)、[BC 省数学 10 课程（Foundations of Mathematics and Pre-calculus 10）](https://curriculum.gov.bc.ca/curriculum/mathematics/10/foundations-of-mathematics-and-pre-calculus)、[BC 省预微积分 11 课程](https://curriculum.gov.bc.ca/curriculum/mathematics/11/pre-calculus)、[BC 省预微积分 12 课程](https://curriculum.gov.bc.ca/curriculum/mathematics/12/pre-calculus)、[皇家卑诗博物馆：原住民简单机械](https://learning.royalbcmuseum.bc.ca/playlist/indigenous-simple-machines/)。
 
-> ⚠️ 本应用是学习辅助工具，不是完整课程。缺漏和抽查结果见 [双语课程审查](docs/curriculum-audit.md)。六门课在课堂使用前仍需老师审核。
+> ⚠️ 本应用是学习辅助工具，不是完整课程。缺漏和抽查结果见 [双语课程审查](docs/curriculum-audit.md)。七门课在课堂使用前仍需老师审核。
 
 ## 学习研究
 

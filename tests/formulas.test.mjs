@@ -43,6 +43,13 @@ const curriculumCore = {
     'difference-squares', 'function-notation', 'slope', 'slope-intercept', 'point-slope', 'general-form',
     'parallel-perpendicular', 'horizontal-vertical', 'general-term', 'pythagorean', 'trig-ratios', 'inverse-trig',
     'gross-pay', 'net-pay'],
+  // docs/precalc11-curriculum-review.md.
+  precalc11: ['exponent-laws', 'negative-exponent', 'rational-exponent', 'simplify-radical', 'radical-product',
+    'rationalize', 'radical-domain', 'radical-equation', 'common-factor', 'trinomial', 'difference-squares',
+    'non-permissible', 'rational-multiply', 'rational-add', 'rational-equation', 'standard-form', 'vertex-form',
+    'factored-form', 'completing-square', 'quadratic-formula', 'discriminant', 'interval-notation', 'sign-analysis',
+    'reference-angle', 'coterminal', 'terminal-ratios', 'cast', 'special-triangles', 'sine-law', 'cosine-law',
+    'ambiguous-case', 'compound-interest'],
   // docs/precalc12-curriculum-review.md.
   precalc12: ['transformation', 'reflection', 'inverse', 'exponential', 'base-e', 'growth', 'geometric-term',
     'geometric-sum', 'infinite-sum', 'sigma', 'log-definition', 'log-laws', 'change-base', 'common-natural',

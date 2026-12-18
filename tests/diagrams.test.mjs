@@ -235,3 +235,44 @@ test('plates field, force and energy use E = ΔV/d, F = qE and W = qΔV', () => 
   assert.equal(answer('force'), `${(e * volts / d / 1e-17).toFixed(1)} × 10⁻¹⁷ N`);
   assert.equal(answer('energy'), `${(e * volts / 1e-17).toFixed(1)} × 10⁻¹⁷ J`);
 });
+
+// Pre-calculus 11: y = x² − 4x − 5; triangle a = 5, b = 8, C = 60°; terminal arm through P(−3, 4).
+test('parabola forms agree with y = x² − 4x − 5', () => {
+  const answer = id => diagrams.parabola.steps.find(step => step.id === id).answer;
+  const f = x => x * x - 4 * x - 5;
+  const p = -(-4) / 2;
+  assert.equal(answer('vertex'), `(${p}, −${-f(p)})`);
+  assert.equal(answer('axis'), `x = ${p}`);
+  assert.equal(answer('range'), `y ≥ −${-f(p)}`);
+  assert.equal(answer('yint'), `(0, −${-f(0)})`);
+  assert.ok(f(-1) === 0 && f(5) === 0 && answer('zeros') === 'x = −1, x = 5');
+  for (const x of [-2, 0, 3, 7]) {
+    assert.equal((x - 2) ** 2 - 9, f(x), 'vertex form');
+    assert.equal((x - 5) * (x + 1), f(x), 'factored form');
+  }
+});
+
+test('oblique triangle follows the cosine and sine laws', () => {
+  const answer = id => diagrams.oblique.steps.find(step => step.id === id).answer;
+  const D = Math.PI / 180;
+  const c2 = 5 ** 2 + 8 ** 2 - 2 * 5 * 8 * Math.cos(60 * D);
+  assert.equal(Number(answer('csq')), Math.round(c2));
+  assert.equal(Number(answer('c')), Math.sqrt(Math.round(c2)));
+  const A = Math.asin(5 * Math.sin(60 * D) / 7) / D;
+  assert.equal(answer('A'), `${A.toFixed(1)}°`);
+  assert.equal(answer('B'), `${(180 - 60 - Number(A.toFixed(1))).toFixed(1)}°`);
+});
+
+test('terminal arm through P(−3, 4) gives its ratios and angles', () => {
+  const answer = id => diagrams.terminal.steps.find(step => step.id === id).answer;
+  const [x, y] = [-3, 4];
+  const r = Math.hypot(x, y);
+  assert.equal(Number(answer('r')), r);
+  assert.equal(answer('sin'), `${y}/${r}`);
+  assert.equal(answer('cos'), `−${-x}/${r}`);
+  assert.equal(answer('tan'), `−${y}/${-x}`);
+  const theta = Math.atan2(y, x) * 180 / Math.PI;
+  assert.equal(answer('ref'), `${(180 - theta).toFixed(1)}°`);
+  assert.equal(answer('theta'), `${theta.toFixed(1)}°`);
+  assert.equal(answer('coterminal'), `−${(360 - theta).toFixed(1)}°`);
+});
