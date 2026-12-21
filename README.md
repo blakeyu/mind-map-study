@@ -21,7 +21,7 @@ Choose a course in the header. Chemistry 11 opens by default. To start with anot
 
 1. **Mind Map:** Select a unit to explore its topics. Hide labels, try to name each item, then select it to check. Select an unmarked topic or key point to practise, or the centre node to practise the whole unit or course. Chemistry 11 nodes marked ↗ open connections first.
 2. **Topics List:** Expand a unit, select a topic and choose **View Details** to read a full explanation.
-3. **Recall Mode:** Pick a topic or **Shuffle** the current course. Answer from memory, reveal the explanation and choose **Knew it** or **Needs review**. At the end, retry points you missed in that session.
+3. **Recall Mode:** Start with **Today**, a short daily set that picks the cards for you (see below). Or pick a topic or **Shuffle** the current course. Answer from memory, reveal the explanation and choose **Knew it** or **Needs review**. At the end, retry points you missed in that session.
 4. **Formulas:** Read the course formula sheet, fill in its diagrams and test yourself on the formulas.
 
 Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to close practice or return from a unit to the overview. The layout adapts to narrow screens and follows your device’s light or dark theme.
@@ -30,7 +30,7 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 
 | Activity | What this browser saves |
 |---|---|
-| Self-recall from the map, a topic, Shuffle, Daily review or Weak areas | Latest rating, review schedule and self-recall counts. Only these ratings change the ring. |
+| Self-recall from Today, the map, a topic, Shuffle, Daily review or Weak areas | Latest rating, review schedule and self-recall counts. Only these ratings change the ring. |
 | Physics checked practice, including due questions | A separate schedule and performance counts, not your typed answers. |
 | Exam practice and its retry, formula self-tests, diagram fill-ins, Science in English, Rebuild Map | Nothing from the session. These activities do not change ratings or due dates. |
 
@@ -106,6 +106,17 @@ Choose **Physics 11 → Recall Mode → Start checked practice**. Four questions
 
 Use **Hint** for a cue. After an incorrect answer, try again or show the worked solution. The summary separates unassisted first-try answers, hinted first-try answers, successful retries and revealed solutions. The summary is session-only. Daily review saves performance counts and scheduling information, not your typed answers. Checked practice never changes the progress ring.
 
+### Today
+
+Open **Recall Mode → Today** for one short session a day, about 10 minutes. You don’t need to pick a topic first.
+
+- **What’s in it:** up to 15 cards. Cards due for review come first, then cards you marked **Needs review** earlier today, then up to 5 new cards a day from the unit you studied last (the first unit if you haven’t started). Cards from different topics are mixed.
+- **Each card:** write your answer in the box, choose **Reveal answer**, tick each key idea of the model answer that you wrote, then choose **Knew it** or **Needs review**. Your typed answer and ticks are not saved; the rating is, as in any self-recall.
+- **Missed cards:** a card you rate **Needs review** comes back 3 cards later in the same session until you rate it **Knew it**, and again tomorrow.
+- **New cards a day:** any card you study for the first time counts, including in topic practice, so Today won’t add more than 5 new cards a day. When Today is done it says so; come back tomorrow.
+
+Key ideas are the model answer split into whole sentences (at most 4 ideas per card), in English or Chinese.
+
 ### Daily review
 
 Open **Recall Mode → Daily review** to practise due items, oldest first. **Review schedule** shows why and when each item returns. Previous ratings without dates appear as due without contributing to performance scores. You can still practise any topic manually.
@@ -171,6 +182,7 @@ mind-map-study/
 ├── english.js      # Science in English practice
 ├── rebuild.js      # Rebuild Map practice, session only
 ├── review.js       # Local-day scheduling, performance and saved record validation
+├── today.js        # Today: the daily set, key ideas and in-session relearning
 ├── checked-practice.js # Auto-checked questions with hints (Physics 11 today)
 ├── inline-links.js # Concept connections on the map (Chemistry 11 today)
 ├── formulas.js     # Formula sheet page, print view and self-tests
@@ -178,7 +190,7 @@ mind-map-study/
 ├── progress-store.js # Saves one card at a time so open tabs never overwrite each other
 ├── progress-file.js # Save and load progress backup files, with validation
 ├── scripts/build.mjs # Finds the runtime files; copies them to dist/ with version stamps
-├── tests/          # Node tests for every course, scheduling, exams, formulas, diagrams, backups and the build
+├── tests/          # Node tests for every course, scheduling, Today, exams, formulas, diagrams, backups and the build
 ├── docs/           # Adding a course or language, curriculum and formula reviews, learning research and improvement backlog
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
 ├── package.json    # Local server, test and build commands

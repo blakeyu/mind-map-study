@@ -14,6 +14,7 @@ import { startCheckedPractice } from './checked-practice.js';
 import { formulaSheet, startExam } from './exam.js';
 import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
+import { startToday, todaySet, TODAY_SIZE, NEW_PER_DAY } from './today.js';
 import { courses, defaultCourse } from './courses/index.js';
 import { createMap } from './map.js';
 import { renderFormulaPage } from './formulas.js';
@@ -347,7 +348,33 @@ function renderReviews() {
   byId('due-count').textContent = dueCount || '';
   byId('due-count').title = t('Reviews due');
   byId('review-warning').textContent = reviewWarning ? t('Review data may not be saved in this browser.') : '';
+  renderToday();
 }
+
+// Today: one daily set of due, missed and new cards (today.js). No topic to pick first.
+const todayButton = byId('start-today');
+function todayCards() {
+  return todaySet(COURSE_DATA.branches, reviews.recall, state.progress, localDay());
+}
+function renderToday() {
+  const set = todayCards();
+  const count = kind => set.cards.filter(card => card.kind === kind).length;
+  todayButton.hidden = !set.cards.length;
+  todayButton.textContent = plural(set.cards.length, 'Start Today · {count} card', 'Start Today · {count} cards');
+  byId('today-summary').textContent = set.cards.length
+    ? t('Due {due} · Review again {again} · New {fresh}', { due: count('due'), again: count('again'), fresh: count('new') })
+    : set.unstudied ? t('You’ve finished Today. New cards are limited to {count} a day, so more come tomorrow.', { count: NEW_PER_DAY })
+      : t('You’ve finished Today. Every card in this course has been started; due cards come back on their review days.');
+  byId('today-how').textContent = t('Up to {size} cards a day: cards due for review first, then cards marked “Needs review”, then up to {count} new cards from the unit you studied last. Write your answer, reveal the model answer, tick the key ideas you wrote, then rate yourself. A card you rate “Needs review” comes back a few cards later until you know it, and again tomorrow.', { size: TODAY_SIZE, count: NEW_PER_DAY });
+}
+todayButton.onclick = () => {
+  dialog.addEventListener('close', () => byId('today-title').focus(), { once: true });
+  startToday(dialog, card, todayCards().cards, (point, rating) => {
+    saveCardRating(point.id, rating);
+    recordReview('recall', point.id, rating);
+    updateProgress();
+  });
+};
 
 // Keep an open tab current across local midnight, including after sleep.
 let midnightTimer;
