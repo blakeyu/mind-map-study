@@ -161,6 +161,14 @@ No backend is required. `npm run build` copies the runtime files into `dist/`: `
 
 The build adds a content-hash version (`?v=…`) to every stylesheet, script and import URL in `dist/`, so a reload always fetches a complete release rather than a mix of old and new files. `index.html` itself is not versioned, so every response is revalidated (`max-age=0, must-revalidate`) and returning students get a new deploy on their next visit. There is no fallback redirect: a missing file returns 404. After deployment, check `/`, `/?course=chemistry12`, `/?course=physics`, `/?course=physics12`, `/?course=math10`, `/?course=precalc11` and `/?course=precalc12` in a fresh browser profile and open **Formulas**, **Exam practice** and **Science in English** to confirm the modules loaded. The deployed site does not share progress with localhost.
 
+### GitHub Pages
+
+`.github/workflows/pages.yml` runs the tests, builds `dist/` and publishes it to GitHub Pages at `https://<owner>.github.io/<repository>/`. Netlify is not affected. Every URL in the app is relative, so the site works in that subfolder with no base path.
+
+- **Plans:** GitHub Free offers Pages only for public repositories. A private repository needs a paid plan such as GitHub Pro. Only GitHub Enterprise Cloud can limit who sees a Pages site, so on other plans the site is open to anyone with the link, while the code can stay private.
+- **Turn it on:** in the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. Then open **Actions → Deploy to GitHub Pages → Run workflow**, or push to `main`. Until Pages is on, pushes skip this workflow.
+- **Differences from Netlify:** GitHub Pages ignores `netlify.toml`, so its own caching and headers apply. The build’s `?v=` stamps still make each release load whole. Each host is its own site, so progress saved on Netlify does not appear on GitHub Pages; use **Back up your progress** to move it.
+
 ## 📁 Project Structure
 
 ```
@@ -195,6 +203,7 @@ mind-map-study/
 ├── AGENTS.md       # Architecture, editing conventions and browser checks
 ├── package.json    # Local server, test and build commands
 ├── netlify.toml    # Netlify build, publish folder, caching and security headers
+├── .github/workflows/pages.yml # Test, build and publish dist/ to GitHub Pages
 ├── README.md       # This file
 └── README.zh-CN.md # Simplified Chinese version of this file
 ```

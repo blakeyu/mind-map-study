@@ -41,3 +41,13 @@ test('the build stamps every local URL with the same content version', async () 
     rmSync(out, { recursive: true, force: true });
   }
 });
+
+// GitHub Pages serves the site from /<repository>/, so a URL starting with "/" would miss it.
+test('every local URL is relative, so the site works in a subfolder', () => {
+  for (const file of runtimeFiles) {
+    const text = readFileSync(new URL(file, root), 'utf8');
+    const pattern = file.endsWith('.html') ? /(?:href|src)="(\/[^"]*)"/g : file.endsWith('.js') ? /from\s+['"](\/[^'"]*)['"]/g : null;
+    if (!pattern) continue;
+    assert.deepEqual([...text.matchAll(pattern)].map(match => match[1]), [], file);
+  }
+});

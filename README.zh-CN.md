@@ -161,6 +161,14 @@ npm run dev          # 启动 http://localhost:3000
 
 构建时会给 `dist/` 中每个样式表、脚本和导入地址加上内容哈希版本号（`?v=…`），因此刷新页面时总会取得完整的新版本，而不会混用新旧文件。`index.html` 本身没有版本号，所以每次访问都会重新验证（`max-age=0, must-revalidate`），学生再次访问时即可看到新部署的内容。网站没有兜底重定向，缺失的文件会返回 404。部署后，请在全新的浏览器配置中检查 `/`、`/?course=chemistry12`、`/?course=physics`、`/?course=physics12`、`/?course=math10`、`/?course=precalc11` 和 `/?course=precalc12`，并打开 **公式**、**考前练习** 和 **用英语学科学**，确认模块已加载。部署后的网站与 localhost 不共享学习进度。
 
+### GitHub Pages
+
+`.github/workflows/pages.yml` 会运行测试、构建 `dist/`，并把它发布到 GitHub Pages：`https://<owner>.github.io/<repository>/`。这不影响 Netlify。应用中的地址都是相对地址，所以放在这个子目录下也不需要设置基础路径。
+
+- **套餐：** GitHub Free 只为公开仓库提供 Pages。私有仓库需要付费套餐，例如 GitHub Pro。只有 GitHub Enterprise Cloud 能限制谁可以访问 Pages 网站，所以在其他套餐下，任何拿到链接的人都能打开网站，但代码仍可以保持私有。
+- **开启方法：** 在仓库中打开 **Settings → Pages**，把 **Source** 设为 **GitHub Actions**。然后打开 **Actions → Deploy to GitHub Pages → Run workflow**，或推送到 `main`。开启 Pages 之前，推送时会跳过这个工作流。
+- **与 Netlify 的区别：** GitHub Pages 不读取 `netlify.toml`，使用它自己的缓存和响应头。构建时加上的 `?v=` 版本号仍能保证每次发布完整加载。两个网站相互独立，在 Netlify 上保存的进度不会出现在 GitHub Pages 上；可以用 **备份学习进度** 转移。
+
 ## 📁 项目结构
 
 ```
@@ -195,6 +203,7 @@ mind-map-study/
 ├── AGENTS.md       # 架构、编辑规范和浏览器检查清单（英文）
 ├── package.json    # 本地服务器、测试和构建命令
 ├── netlify.toml    # Netlify 构建、发布目录、缓存和安全响应头
+├── .github/workflows/pages.yml # 测试、构建并把 dist/ 发布到 GitHub Pages
 ├── README.md       # 英文说明
 └── README.zh-CN.md # 本文件
 ```
