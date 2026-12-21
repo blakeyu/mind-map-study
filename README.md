@@ -303,6 +303,8 @@ References: [BC Chemistry 11 curriculum](https://curriculum.gov.bc.ca/curriculum
 
 See [How to evaluate whether the map helps students learn](docs/learning-research.md) for the competitor comparison, research evidence, proposed improvements and student pilot plan. These ideas have not yet been tested with students in this project.
 
+[Mind maps for studying: research and feature ideas](docs/mind-maps-research.md) (December 21, 2026) summarizes what studies say about building versus studying maps, how maps combine with retrieval practice and spacing, how high school students study, and a ranked list of features with a suggested build order.
+
 ## Contributing
 
 To add a course, follow [Adding a course](docs/adding-a-course.md); to add a language, follow [Language support](docs/adding-a-language.md). Code is English only: translations go in `locales/` files. See [AGENTS.md](AGENTS.md) for course data formats, translation conventions, storage keys and the manual test checklist. Keep key point IDs stable so existing scores remain attached to the right prompts. When you change how the app works, update both `README.md` and `README.zh-CN.md`.
