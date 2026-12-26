@@ -20,7 +20,7 @@
 
 **V1.2 prototype:** Physics 11 → Recall Mode → Start checked practice now offers four bilingual questions for `net`. Results were session-only in V1.2. Next: have a teacher review the questions and try a student explanation task before expanding coverage.
 
-The map helps students find a topic. What we do not yet know is whether students can explain the connections, remember them a week later and use them to solve an unfamiliar problem. **A 100% progress ring currently means every point was last self-rated “Knew it.” It does not mean the student solved a single problem correctly.**
+The map helps students find a topic. What we do not yet know is whether students can explain the connections, remember them a week later and use them to solve an unfamiliar problem. **A 100% progress ring currently means every point was last self-rated “Knew it.” It does not mean the student solved a single problem correctly.** (Since December 26, 2026 the ring shows progress levels from dated reviews instead; the ratings behind them are still the student’s own.)
 
 ## Prototype update: Chemistry map connections
 

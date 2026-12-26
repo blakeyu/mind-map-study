@@ -1,5 +1,6 @@
 import { createLinks } from './inline-links.js';
-import { t, title, score, courseName } from './i18n.js';
+import { t, title, courseName } from './i18n.js';
+import { countLevels, levelStops, levelText } from './levels.js';
 
 // Unit colours by position; each course supplies its own icons (courses/<id>/icons.js).
 const colors = ['#5865df', '#8d51ce', '#008e82', '#1685d0', '#d47b13', '#de5756', '#259358', '#ce4588'];
@@ -202,11 +203,10 @@ export function createMap(course, state, practice) {
   function refresh() {
     leaves.forEach(({leaf, child}) => {
       const items = child.keyPoints || [child];
-      const scores = items.map(item => state.progress[item.id]);
-      const count = scores.filter(s => s === 'known').length;
-      leaf.dataset.status = scores.includes('unknown') ? 'review' : count === items.length ? 'known' : count ? 'partial' : 'new';
-      leaf.style.setProperty('--known', `${count / items.length * 100}%`);
-      leaf.title = `${score(count, items.length)} · ${leaf.classList.contains('linked') ? t('Explore connections') : scores.includes('unknown') ? t('Needs review') : t('Practice recall')}`;
+      const flagged = items.some(item => state.progress[item.id] === 'unknown');
+      const counts = countLevels(items, state.levelOf);
+      for (const [name, stop] of Object.entries(levelStops(counts))) leaf.style.setProperty(name, stop);
+      leaf.title = `${levelText(counts)} · ${leaf.classList.contains('linked') ? t('Explore connections') : flagged ? t('Needs review') : t('Practice recall')}`;
     });
   }
   mask.onclick = () => {

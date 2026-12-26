@@ -19,7 +19,7 @@ Ask pilot students which situations occur, how often, whether school accounts pe
 ## Current behavior and constraints
 
 - [app.js](../app.js) reads and writes browser-local ratings and review records. [The course registry](../courses/index.js) supplies stable course IDs and progress keys. Preserve those keys, point IDs, checked question IDs and the shared `chem11-language` preference. Do not key records by translated labels.
-- [review.js](../review.js) stores summaries, not a complete attempt history. Only the first attempt per item per local day counts toward performance. Later misses can shorten the interval. Only self-ratings affect the progress ring; checked practice is separate. A hint can count even when the student exits immediately.
+- [review.js](../review.js) stores summaries, not a complete attempt history. Only the first attempt per item per local day counts toward performance. Later misses can shorten the interval. Only self-ratings affect the progress ring and levels; checked practice is separate. A hint can count even when the student exits immediately.
 - [progress-file.js](../progress-file.js) exports nonempty courses. A confirmed import **replaces** included courses, not individual cards. Older files can include empty courses; writes can fail partway through. A backup is not a sync protocol.
 - Keep the static HTML/CSS/ES module app and bilingual catalogs. Cloud sync would introduce a new service boundary, not require a frontend rewrite. Keep exams, Rebuild, formula tasks and English practice session-only. See [learning research](learning-research.md) for the distinction between self-ratings and demonstrated recall.
 

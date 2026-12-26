@@ -14,6 +14,19 @@ export function dayLabel(day, locale) {
   return new Date(day * DAY).toLocaleDateString(locale, { timeZone: 'UTC', month: 'short', day: 'numeric' });
 }
 
+// The day of the last success that advanced the schedule: a first success or one on a due day.
+const lastSuccess = entry => entry.due - intervals[entry.step];
+// The latest day the current run of successes can have started. Each step needed a wait
+// of at least the interval before it, so this holds for records saved without `since`.
+const latestStart = entry => lastSuccess(entry) - intervals.slice(1, entry.step).reduce((sum, days) => sum + days, 0);
+
+// Days the saved record proves between the first success in the current run (no miss
+// since) and the last success on a due day. Records saved before `since` was added
+// give the shortest span their schedule allows, so they never prove too much.
+export function successSpan(entry) {
+  return entry.step ? lastSuccess(entry) - (entry.since ?? latestStart(entry)) : 0;
+}
+
 // One observation per item per day. A later miss can shorten the interval,
 // but an immediate retry cannot erase a miss or count as delayed recall.
 export function record(previous, outcome, today = localDay()) {
@@ -33,6 +46,9 @@ export function record(previous, outcome, today = localDay()) {
   next.step = success ? Math.min(item.step + 1, intervals.length - 1) : 0;
   next.due = today + intervals[next.step];
   next.outcome = outcome;
+  // The day this run of successes started; a miss ends the run.
+  if (!success) delete next.since;
+  else next.since = item.step ? item.since ?? latestStart(item) : today;
   return next;
 }
 
@@ -69,6 +85,9 @@ export function readReviews(raw) {
       if (entry.step >= intervals.length || entry.due > entry.last + intervals[entry.step]) continue;
       if (entry.due <= entry.last || entry.due > 100000000 || entry.successes > entry.attempts ||
           entry.retained > entry.returns || entry.returns > entry.attempts) continue;
+      // `since` is optional (older records have none). Drop one the schedule contradicts.
+      if ('since' in entry && !(entry.step && Number.isSafeInteger(entry.since) && entry.since >= 0 &&
+          entry.since <= latestStart(entry))) delete entry.since;
       reviews[mode][id] = entry;
     }
   }

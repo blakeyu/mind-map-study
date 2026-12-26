@@ -30,7 +30,7 @@ Drag the map to pan. Use `+` and `-` to zoom, `0` to fit the map and `Esc` to cl
 
 | Activity | What this browser saves |
 |---|---|
-| Self-recall from Today, the map, a topic, Shuffle, Daily review or Weak areas | Latest rating, review schedule and self-recall counts. Only these ratings change the ring. |
+| Self-recall from Today, the map, a topic, Shuffle, Daily review or Weak areas | Latest rating, review schedule and self-recall counts. Only these ratings change the ring and the [progress levels](#progress-levels). |
 | Physics checked practice, including due questions | A separate schedule and performance counts, not your typed answers. |
 | Exam practice and its retry, formula self-tests, diagram fill-ins, Science in English, Rebuild Map | Nothing from the session. These activities do not change ratings or due dates. |
 
@@ -117,12 +117,30 @@ Open **Recall Mode → Today** for one short session a day, about 10 minutes. Yo
 
 Key ideas are the model answer split into whole sentences (at most 4 ideas per card), in English or Chinese.
 
+### Progress levels
+
+Every card has a level that comes from its saved reviews, not from how sure you felt last time. See the totals in **Recall Mode → Progress levels**, on the ring, on the map and beside each topic, and each card’s own level in **Topics List**.
+
+| Level | What it takes |
+|---|---|
+| **Not started** | Nothing saved for this card yet. |
+| **Learning** | You have rated it, but have not known it again on a later review day, or you missed it last time. |
+| **Developing** | You knew it again on a review day, 3 or more days after you first knew it, with no miss since. |
+| **Mastered** | You knew it on a review day at least 7 days after you first knew it, with no miss since. |
+
+- **Only review days count.** Practising a card before it is due does not raise its level. If you review on time, a card is Developing on day 3 and Mastered on day 10; if you come back late, it can be Mastered from day 7.
+- **A miss** moves the card back to Learning, and the 7 days start again the next time you know it.
+- **Confidence and result** shows how many cards you last rated **Knew it** beside how many you knew again on a later review day, and how often you still knew a card when it came due again.
+- **Progress saved earlier** keeps its ratings and schedule. A card shows as Mastered only if its saved reviews prove it: three successes in a row on review days take at least 10 days. Otherwise it shows a lower level until its next review. Ratings without dates count as Learning.
+
+Levels still depend on your own rating, so write your answer before you reveal the model answer. Physics 11 checked questions and exams do not change them.
+
 ### Daily review
 
 Open **Recall Mode → Daily review** to practise due items, oldest first. **Review schedule** shows why and when each item returns. Previous ratings without dates appear as due without contributing to performance scores. You can still practise any topic manually.
 
 - Misses, hints, retries and viewed solutions bring the item back tomorrow. A successful self-rating or independent checked answer starts a three-day interval. Success on due dates increases the interval to 7, 14, then 30 days. Early successes don’t advance it.
-- Each item contributes one first attempt per local day, even if you retry. Opening a hint in Physics checked practice counts as assisted practice, even if you close the question. Chinese vocabulary hints in Science in English do not affect reviews. Retention counts only due reviews following a success, separately for self-ratings and checked answers. These scores do not establish mastery.
+- Each item contributes one first attempt per local day, even if you retry. Opening a hint in Physics checked practice counts as assisted practice, even if you close the question. Chinese vocabulary hints in Science in English do not affect reviews. Retention counts only due reviews following a success, separately for self-ratings and checked answers. These scores do not establish mastery; see [Progress levels](#progress-levels).
 
 ### Chemistry 11: explore connections on the map
 
@@ -141,7 +159,7 @@ The file holds no answers you typed and no language setting. Entries for cards t
 
 ### Progress and privacy
 
-The ring shows the percentage of the current course’s key points last rated **Knew it**. The reset button clears ratings, schedules and performance only for the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them, so back up your progress to a file now and then.
+The number in the ring is the percentage of the current course’s key points that are **Mastered**; its colours show Mastered (green), Developing (blue) and Learning (orange). The reset button clears ratings, schedules and performance only for the selected course after confirmation. Scores and language are stored in this browser for this site, not synced across devices. Clearing site data removes them, so back up your progress to a file now and then.
 
 ## 🚀 Quick Start (Local)
 
@@ -190,6 +208,7 @@ mind-map-study/
 ├── english.js      # Science in English practice
 ├── rebuild.js      # Rebuild Map practice, session only
 ├── review.js       # Local-day scheduling, performance and saved record validation
+├── levels.js       # Progress levels from saved reviews, and confidence beside result
 ├── today.js        # Today: the daily set, key ideas and in-session relearning
 ├── checked-practice.js # Auto-checked questions with hints (Physics 11 today)
 ├── inline-links.js # Concept connections on the map (Chemistry 11 today)

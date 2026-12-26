@@ -14,6 +14,7 @@ import { startCheckedPractice } from './checked-practice.js';
 import { formulaSheet, startExam } from './exam.js';
 import { startEnglish, termPair } from './english.js';
 import { startRebuild } from './rebuild.js';
+import { LEVELS, cardLevel, confidence, countLevels, levelNames, levelScore, levelStops, levelText, nextStep } from './levels.js';
 import { startToday, todaySet, TODAY_SIZE, NEW_PER_DAY } from './today.js';
 import { courses, defaultCourse } from './courses/index.js';
 import { createMap } from './map.js';
@@ -47,6 +48,9 @@ courseSelect.onchange = () => {
 const topics = COURSE_DATA.branches.flatMap(branch => branch.topics);
 const points = topics.flatMap(topic => topic.keyPoints);
 const state = { currentTopic: null, currentBranch: null, progress: {} };
+// A card's progress level comes from its review record, not from its latest rating alone.
+state.levelOf = id => cardLevel(reviews.recall[id], state.progress[id]);
+const levelsOf = items => countLevels(items, state.levelOf);
 
 // Load progress from localStorage
 function loadProgress() {
@@ -103,32 +107,25 @@ function renderSidebar() {
   let html = '';
 
   branches.forEach(branch => {
-
-    const completedCount = branch.topics.reduce((sum, topic) => {
-      return sum + topic.keyPoints.filter(kp => state.progress[kp.id] === 'known').length;
-    }, 0);
-    const totalKeyPoints = branch.topics.reduce((sum, topic) => sum + topic.keyPoints.length, 0);
-
     html += `
       <div class="nav-section">
         <div class="nav-branch">
           <button aria-expanded="false" class="nav-branch-header" data-branch="${branch.id}">
             <span class="nav-branch-icon">${branch.icon}</span>
             <span class="nav-branch-title">${title(branch)}</span>
-            <span class="nav-branch-count">${completedCount}/${totalKeyPoints}</span>
+            <span class="nav-branch-count">${levelScore(levelsOf(branch.topics.flatMap(topic => topic.keyPoints)))}</span>
           </button>
           <ul class="nav-topics" id="topics-${branch.id}">
     `;
 
     branch.topics.forEach(topic => {
-      const kpTotal = topic.keyPoints.length;
-      const kpKnown = topic.keyPoints.filter(kp => state.progress[kp.id] === 'known').length;
+      const counts = levelsOf(topic.keyPoints);
       const isActive = state.currentTopic === topic.id;
 
       html += `
         <li><button class="nav-topic ${isActive ? 'active' : ''}" data-topic="${topic.id}" data-branch="${branch.id}">
           <span>${title(topic)}</span>
-          <span class="nav-topic-progress ${kpKnown === kpTotal && kpTotal > 0 ? 'complete' : ''}">${kpKnown}/${kpTotal}</span>
+          <span class="nav-topic-progress ${counts.mastered === counts.total ? 'complete' : ''}">${levelScore(counts)}</span>
         </button></li>
       `;
     });
@@ -202,12 +199,14 @@ function renderKeyPoints(topic) {
         <div class="key-point-header">
           <span class="key-point-number">${t('KP')} ${index + 1}</span>
           <h3 class="key-point-title">${title(kp)}</h3>
+          <span class="level-chip" data-card-level="${kp.id}"></span>
         </div>
         <p class="key-point-preview">${answer(kp)}</p>
         <button class="btn btn-primary btn-sm" data-keypoint="${kp.id}">${t('View Details')}</button>
       </article>`;
   });
   elements.keyPoints.innerHTML = html;
+  renderCardLevels();
   elements.keyPoints.querySelectorAll('button').forEach(btn => {
     btn.onclick = () => showKeyPointDetail(btn.dataset.keypoint);
   });
@@ -237,8 +236,14 @@ function showKeyPointDetail(kpId) {
   elements.detailContent.innerHTML = `
     <h3>${title(kp)}</h3>
     ${termPair(COURSE_DATA, kp)}
+    <dl class="card-progress">
+      <div><dt>${t('Your last rating')}</dt><dd id="card-rating"></dd></div>
+      <div><dt>${t('Level')}</dt><dd><span class="level-chip" data-card-level="${kp.id}"></span></dd></div>
+    </dl>
+    <p class="card-next" id="card-next"></p>
     <div class="answer">${answer(kp)}</div>
   `;
+  renderCardLevels();
 
   elements.topicView.classList.add('hidden');
   elements.keyPointDetail.classList.remove('hidden');
@@ -256,7 +261,6 @@ function showWelcome() {
   document.querySelectorAll('.nav-topic').forEach(el => el.classList.remove('active'));
 }
 
-const known = items => items.filter(p => state.progress[p.id] === 'known').length;
 const dialog = byId('practice');
 const card = byId('card-body');
 const reviewKey = `${COURSE_DATA.progressKey}-review-v1`;
@@ -349,6 +353,45 @@ function renderReviews() {
   byId('due-count').title = t('Reviews due');
   byId('review-warning').textContent = reviewWarning ? t('Review data may not be saved in this browser.') : '';
   renderToday();
+  renderLevels();
+  renderCardLevels();
+}
+
+// Progress levels (levels.js): the course total, and confidence beside result.
+function renderLevels() {
+  const counts = levelsOf(points);
+  const names = levelNames();
+  const meanings = {
+    mastered: t('Known on a review day at least 7 days after you first knew it.'),
+    developing: t('Known again on a later review day, at least 3 days after you first knew it.'),
+    learning: t('Started, but not known again on a later review day yet, or missed last time.'),
+    new: t('Not studied yet.')
+  };
+  const bar = byId('levels-bar');
+  for (const [name, stop] of Object.entries(levelStops(counts))) bar.style.setProperty(name, stop);
+  bar.setAttribute('aria-label', levelText(counts));
+  byId('levels-list').innerHTML = [...LEVELS].reverse().map(level => `<li><span class="level-chip" data-level="${level}">${names[level]}</span>
+    <strong>${counts[level]}</strong><span>${meanings[level]}</span></li>`).join('');
+  const { known, held, untested, returns, retained } = confidence(points, reviews.recall, state.progress);
+  const row = (label, count) => `<div><dt>${label}</dt><dd>${count} / ${points.length}</dd><dd class="level-meter" aria-hidden="true"><span style="width:${count / points.length * 100}%"></span></dd></div>`;
+  byId('levels-confidence').innerHTML = row(t('Confidence: last rated “Knew it”'), known) + row(t('Result: known again on a later review day'), held);
+  byId('levels-gap').textContent = [
+    untested ? plural(untested, '{count} card you rated “Knew it” hasn’t passed a later review day yet.', '{count} cards you rated “Knew it” haven’t passed a later review day yet.') : '',
+    returns ? t('When a card you knew came due again, you still knew it {retained} of {returns} times.', { retained, returns }) : ''
+  ].filter(Boolean).join(' ');
+}
+// Fill in the level of every card on show in the Topics List.
+function renderCardLevels() {
+  const names = levelNames();
+  document.querySelectorAll('[data-card-level]').forEach(chip => {
+    chip.dataset.level = state.levelOf(chip.dataset.cardLevel);
+    chip.textContent = names[chip.dataset.level];
+  });
+  const id = state.currentKeyPoint;
+  if (!id) return;
+  const ratings = { known: t('Knew it'), unknown: t('Needs review') };
+  byId('card-rating').textContent = ratings[state.progress[id]] ?? t('Not rated yet');
+  byId('card-next').textContent = nextStep(reviews.recall[id], state.levelOf(id), localDay(), day => dayLabel(day, document.documentElement.lang));
 }
 
 // Today: one daily set of due, missed and new cards (today.js). No topic to pick first.
@@ -445,18 +488,25 @@ function updateProgress() {
   const weakCount = weakCards().length;
   weakButton.disabled = !weakCount;
   weakButton.textContent = weakCount ? t('Practise flagged cards · {weakCount}', { weakCount }) : t('No cards flagged');
-  const count = known(points);
-  const ratio = count / points.length;
-  byId('progress-ring-fill').style.strokeDashoffset = 125.66 * (1 - ratio);
-  byId('progress-ring-text').textContent = `${Math.round(ratio * 100)}%`;
-  const ring = document.querySelector('.progress-ring');
-  ring.setAttribute('aria-valuenow', count);
-  ring.setAttribute('aria-valuemax', points.length);
-  byId('known-count').textContent = score(count, points.length);
-  byId('stat-mastered').textContent = count;
+  const counts = levelsOf(points);
+  // Ring segments, clockwise from the top: mastered, developing, learning. The rest is not started.
+  let start = 0;
+  for (const level of ['mastered', 'developing', 'learning']) {
+    const length = 125.66 * counts[level] / points.length;
+    const segment = byId(`ring-${level}`);
+    segment.style.strokeDasharray = `${length} 125.66`;
+    segment.style.strokeDashoffset = -start;
+    start += length;
+  }
+  byId('progress-ring-text').textContent = `${Math.round(counts.mastered / points.length * 100)}%`;
+  const ring = byId('progress-ring');
+  ring.setAttribute('aria-label', t('Progress levels: {levels}', { levels: levelText(counts) }));
+  ring.title = levelText(counts);
+  byId('mastered-count').textContent = t('{count} / {total} mastered', { count: counts.mastered, total: points.length });
+  byId('stat-mastered').textContent = counts.mastered;
   renderSidebar();
   topics.forEach(topic => {
-    byId(`score-${topic.id}`).textContent = `${known(topic.keyPoints)}/${topic.keyPoints.length}`;
+    byId(`score-${topic.id}`).innerHTML = levelScore(levelsOf(topic.keyPoints));
   });
   map.refresh();
   renderReviews();

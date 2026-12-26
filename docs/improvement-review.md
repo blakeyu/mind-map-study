@@ -20,7 +20,7 @@ At review time, `npm test` passed 17/17 and `git diff --check` was clean. The ap
 
 **The progress ring measures confidence, not knowledge.** 100% means every card was last self-rated *Knew it*.
 
-- [ ] Replace the single ring with levels based on evidence: *Not started → Learning → Developing → Mastered*. Example rule: "Mastered" needs a correct answer without a hint on a review at least 7 days after the first. Define the rule before showing the label.
+- [x] **Done December 26, 2026** (`levels.js`; the rule is in the README under Progress levels). Replace the single ring with levels based on evidence: *Not started → Learning → Developing → Mastered*. Example rule: "Mastered" needs a correct answer without a hint on a review at least 7 days after the first. Define the rule before showing the label.
 - [ ] Ask for a short typed answer before **Reveal answer**, even if ungraded, to make self-ratings more honest.
 
 **Checked practice covers very little.** Only the Physics `net` point has answer-checked questions, and the exams have six questions per course.

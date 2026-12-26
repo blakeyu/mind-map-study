@@ -112,7 +112,7 @@ The research supports the Today session as the first build, with two changes: mi
 6. **Install and offline** (idea 9), any time; it is independent.
 7. **Link prompts and numeracy situations** (ideas 8 and 10), as content work alongside teacher review.
 
-Decided for Today (December 21, 2026): 15 cards a set (about 10 minutes) and 5 new cards a day. Ideas 1 and 2 are built in `today.js` (first version: key ideas are the model answer split by sentence; the browser tests are still to come). After Today ships, the student pilot plan in [learning-research.md](learning-research.md) (a 7-day delayed test without hints) is the right way to check whether any of this helps.
+Decided for Today (December 21, 2026): 15 cards a set (about 10 minutes) and 5 new cards a day. Idea 4 is built in `levels.js` (December 26, 2026): Mastered needs a success on a due review day at least 7 days after the first success, with no miss since; ratings are still the student’s own. Ideas 1 and 2 are built in `today.js` (first version: key ideas are the model answer split by sentence; the browser tests are still to come). After Today ships, the student pilot plan in [learning-research.md](learning-research.md) (a 7-day delayed test without hints) is the right way to check whether any of this helps.
 
 ## Sources
 
